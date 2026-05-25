@@ -1,0 +1,157 @@
+<?php
+/**
+ * AP Family Trees - Field Values Table
+ *
+ * CRUD for apft_field_values: custom field values stored per person.
+ *
+ * @package    APFT_Family_Trees
+ * @subpackage APFT_Family_Trees/includes/db
+ * @since      0.6.9
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Data access for the apft_field_values table.
+ *
+ * @since 0.6.9
+ */
+class ANFT_Field_Values_Table {
+
+	/**
+	 * Return the fully qualified table name.
+	 *
+	 * @since  0.6.9
+	 * @return string
+	 */
+	public static function table() {
+		return ANFT_DB::field_values();
+	}
+
+	/**
+	 * Return all custom field values for a person as a key => value map.
+	 *
+	 * @since  0.6.9
+	 * @param  string $gedcom   Tree identifier.
+	 * @param  string $personID Person ID.
+	 * @return array            Associative array of field_key => field_value.
+	 */
+	public static function get_for_person( $gedcom, $personID ) {
+		global $wpdb;
+		$t = self::table();
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$rows = $wpdb->get_results(
+			$wpdb->prepare( "SELECT field_key, field_value FROM {$t} WHERE gedcom = %s AND personID = %s", $gedcom, $personID )
+		);
+		// phpcs:enable
+		$map = array();
+		foreach ( (array) $rows as $row ) {
+			$map[ $row->field_key ] = $row->field_value;
+		}
+		return $map;
+	}
+
+	/**
+	 * Upsert (insert or update) a custom field value for a person.
+	 *
+	 * @since  0.6.9
+	 * @param  string $gedcom    Tree identifier.
+	 * @param  string $personID  Person ID.
+	 * @param  string $field_key Field key slug.
+	 * @param  string $value     Field value (may be empty string to clear).
+	 * @return bool
+	 */
+	public static function upsert( $gedcom, $personID, $field_key, $value ) {
+		global $wpdb;
+		$now    = ANFT_DB::now();
+		$uid    = get_current_user_id();
+		$exists = self::get_for_person( $gedcom, $personID );
+
+		if ( isset( $exists[ $field_key ] ) ) {
+			return (bool) $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				self::table(),
+				array( 'field_value' => $value, 'updated_at' => $now ),
+				array( 'gedcom' => $gedcom, 'personID' => $personID, 'field_key' => $field_key )
+			);
+		}
+
+		return (bool) $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			self::table(),
+			array(
+				'gedcom'             => $gedcom,
+				'personID'           => $personID,
+				'field_key'          => $field_key,
+				'field_value'        => $value,
+				'created_by_user_id' => $uid,
+				'created_at'         => $now,
+				'updated_at'         => $now,
+			)
+		);
+	}
+
+	/**
+	 * Delete all values for a specific field key within a tree.
+	 * Called when a field definition is deleted.
+	 *
+	 * @since  0.6.9
+	 * @param  string $gedcom    Tree identifier.
+	 * @param  string $field_key Field key slug.
+	 * @return void
+	 */
+	public static function delete_by_field( $gedcom, $field_key ) {
+		global $wpdb;
+		$wpdb->delete( self::table(), array( 'gedcom' => $gedcom, 'field_key' => $field_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+	}
+
+	/**
+	 * Delete all custom field values for a person.
+	 * Called when a person record is deleted.
+	 *
+	 * @since  0.6.9
+	 * @param  string $gedcom   Tree identifier.
+	 * @param  string $personID Person ID.
+	 * @return void
+	 */
+	public static function delete_by_person( $gedcom, $personID ) {
+		global $wpdb;
+		$wpdb->delete( self::table(), array( 'gedcom' => $gedcom, 'personID' => $personID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+	}
+
+	/**
+	 * Delete all custom field values for a tree.
+	 * Called when a tree is deleted.
+	 *
+	 * @since  0.6.9
+	 * @param  string $gedcom Tree identifier.
+	 * @return void
+	 */
+	public static function delete_by_gedcom( $gedcom ) {
+		global $wpdb;
+		$wpdb->delete( self::table(), array( 'gedcom' => $gedcom ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+	}
+
+	/**
+	 * Return all field values for a tree, indexed by personID then field_key.
+	 * Used by the GEDCOM exporter for bulk export.
+	 *
+	 * @since  0.6.9
+	 * @param  string $gedcom Tree identifier.
+	 * @return array          Nested array: personID => [ field_key => field_value ]
+	 */
+	public static function get_all_for_tree( $gedcom ) {
+		global $wpdb;
+		$t = self::table();
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$rows = $wpdb->get_results(
+			$wpdb->prepare( "SELECT personID, field_key, field_value FROM {$t} WHERE gedcom = %s ORDER BY personID ASC", $gedcom )
+		);
+		// phpcs:enable
+		$map = array();
+		foreach ( (array) $rows as $row ) {
+			$map[ $row->personID ][ $row->field_key ] = $row->field_value;
+		}
+		return $map;
+	}
+}

@@ -1,0 +1,18 @@
+{
+    "name": "apfamilytrees/family-trees",
+    "description": "AP Family Trees WordPress Plugin",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.0"
+    },
+    "require-dev": {},
+    "extra": {
+        "bundled-libraries": {
+            "php-gedcom": {
+                "license": "MIT",
+                "url": "https://github.com/PhpGedcom/PhpGedcom"
+            }
+        }
+    }
+}

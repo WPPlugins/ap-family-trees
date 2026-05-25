@@ -1,0 +1,2958 @@
+# AP Family Trees
+# Copyright (C) 2025 AncestorPress
+# This file is distributed under the same license as the AP Family Trees package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: AP Family Trees 0.7.5\n"
+"Report-Msgid-Bugs-To: https://ancestorpress.com/support/\n"
+"POT-Creation-Date: 2025-05-17T00:00:00+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ap-family-trees\n"
+
+#: admin/partials/apft-admin-trees.php:77
+#: admin/partials/apft-admin-trees.php:77
+msgid "%d families"
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:51
+#: admin/partials/apft-admin-family-info.php:51
+msgid "%d families found."
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:62
+#: admin/partials/apft-admin-member-info.php:62
+msgid "%d members found."
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:70
+#: admin/partials/apft-admin-trees.php:70
+msgid "%d people"
+msgstr ""
+
+#: admin/partials/apft-admin-member-add.php:29
+#: admin/partials/apft-admin-member-add.php:29
+msgid "&larr; All Members"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:36
+#: admin/partials/apft-admin-member-edit.php:36
+msgid "&larr; Back to Members"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:120
+msgid "&mdash; None (use default) &mdash;"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:194
+msgid "(Unknown)"
+msgstr ""
+
+#: admin/js/apft-chart-block.js:103
+msgid "(Untitled chart)"
+msgstr ""
+
+#: includes/class-apft.php:305
+#: includes/class-apft.php:306
+msgid "(Untitled)"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:157
+#: admin/partials/apft-admin-member-families.php:157
+msgid "(no spouse recorded)"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:28
+#: admin/partials/apft-admin-member-families.php:28
+msgid "(not recorded)"
+msgstr ""
+
+#: public/class-apft-public.php:1760
+#: public/class-apft-public.php:1769
+#: public/class-apft-public.php:1860
+msgid "(unknown)"
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:89
+#: admin/partials/apft-admin-member-edit.php:34
+msgid "(unnamed)"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:189
+#: admin/partials/apft-admin-member-families.php:189
+msgid "+ Add Child"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:227
+#: admin/partials/apft-admin-member-families.php:227
+msgid "+ Add Marriage"
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:17
+#: admin/partials/apft-admin-member-info.php:17
+msgid "+ Add Member"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:111
+#: admin/partials/apft-admin-member-families.php:111
+msgid "+ Link to Parent Family"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:22
+#: admin/partials/apft-admin-member-edit.php:307
+#: admin/partials/apft-admin-member-edit.php:307
+msgid "-- Select --"
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:26
+#: admin/partials/apft-admin-family-info.php:26
+#: admin/partials/apft-admin-export.php:59
+msgid "-- Select a tree --"
+msgstr ""
+
+#: public/js/apft-profile-block.js:35
+msgid "-- Select person --"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:100
+#: admin/partials/apft-admin-chart-settings.php:100
+#: public/js/apft-profile-block.js:25
+msgid "-- Select tree --"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:154
+#: admin/partials/apft-admin-chart-settings.php:154
+msgid "2 generations"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:155
+#: admin/partials/apft-admin-chart-settings.php:155
+msgid "3 generations"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:156
+#: admin/partials/apft-admin-chart-settings.php:156
+msgid "4 generations"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:157
+#: admin/partials/apft-admin-chart-settings.php:157
+msgid "5 generations"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:158
+#: admin/partials/apft-admin-chart-settings.php:158
+msgid "6 generations"
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:39
+#: admin/partials/apft-admin-import.php:39
+msgid "A friendly name for this tree. Optional - defaults to the GEDCOM filename."
+msgstr ""
+
+#: public/class-apft-public.php:1581
+#: public/class-apft-public.php:1581
+msgid "A tree identifier is required. Use [apft-family-tree family=your-tree-slug]"
+msgstr ""
+
+#: includes/class-apft-import.php:55
+msgid "A tree with the identifier \"%s\" already exists. Delete it first or choose a different name."
+msgstr ""
+
+#: admin/class-apft-admin.php:381
+#: admin/class-apft-admin.php:382
+#: admin/class-apft-admin.php:1227
+msgid "AP Family Trees"
+msgstr ""
+
+#: admin/partials/apft-admin-account.php:17
+#: admin/partials/apft-admin-account.php:17
+msgid "AP Family Trees Account"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:14
+#: admin/partials/apft-admin-display.php:14
+msgid "AP Family Trees Dashboard"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:20
+#: admin/partials/apft-admin-options.php:20
+msgid "AP Family Trees Options"
+msgstr ""
+
+#: admin/js/apft-chart-block.js:64
+#: admin/js/apft-chart-block.js:111
+msgid "AP Family Trees: Chart"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:27
+#: admin/js/apft-search-block.js:46
+msgid "AP Family Trees: Member Search"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:122
+#: includes/class-apft-search-widget.php:122
+msgid "AP Family Trees: Select a family tree in the widget/block settings."
+msgstr ""
+
+#: admin/class-apft-admin.php:94
+#: admin/class-apft-admin.php:94
+#: admin/class-apft-admin.php:123
+msgid "Actions"
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:95
+#: admin/partials/apft-admin-trees.php:95
+msgid "Active"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:55
+#: admin/partials/apft-admin-display.php:55
+msgid "Active tree"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:216
+#: admin/partials/apft-admin-member-families.php:216
+msgid "Add Child"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:114
+#: admin/partials/apft-admin-custom-fields.php:114
+#: admin/partials/apft-admin-custom-fields.php:121
+msgid "Add Custom Field"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:344
+#: admin/partials/apft-admin-member-edit.php:344
+msgid "Add Custom Fields"
+msgstr ""
+
+#: admin/partials/apft-admin-member-add.php:27
+#: admin/partials/apft-admin-member-add.php:27
+#: admin/partials/apft-admin-member-add.php:178
+msgid "Add Member"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:407
+#: admin/partials/apft-admin-member-edit.php:407
+msgid "Add Photo"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:400
+msgid "Add a caption&hellip;"
+msgstr ""
+
+#: admin/partials/apft-admin-member-add.php:38
+#: admin/partials/apft-admin-member-add.php:38
+msgid "Add a member to an existing tree. All fields except Tree and First or Last Name are optional - you can fill in dates on the Edit Member page after saving."
+msgstr ""
+
+#: public/class-apft-public.php:1186
+#: public/class-apft-public.php:1186
+msgid "Additional Information"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:230
+#: admin/partials/apft-admin-chart-settings.php:230
+msgid "Admin-only testing tool. Uncheck before publishing."
+msgstr ""
+
+#: admin/partials/apft-admin-member-add.php:183
+#: admin/partials/apft-admin-member-add.php:183
+msgid "After saving you will be taken to the full Edit Member page where you can add more details and link family relationships."
+msgstr ""
+
+#: admin/class-apft-admin.php:394
+#: admin/class-apft-admin.php:394
+#: admin/partials/apft-admin-chart-settings.php:359
+msgid "All Charts"
+msgstr ""
+
+#: admin/class-apft-admin.php:393
+#: admin/class-apft-admin.php:393
+#: admin/partials/apft-admin-family-info.php:14
+msgid "All Families"
+msgstr ""
+
+#: admin/class-apft-admin.php:392
+#: admin/class-apft-admin.php:392
+#: admin/partials/apft-admin-member-info.php:15
+msgid "All Members"
+msgstr ""
+
+#: admin/class-apft-admin.php:391
+#: admin/class-apft-admin.php:391
+#: admin/partials/apft-admin-trees.php:13
+msgid "All Trees"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:153
+#: admin/partials/apft-admin-chart-settings.php:153
+msgid "All generations"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:168
+#: admin/partials/apft-admin-member-edit.php:168
+msgid "Alt. Birth Date"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:178
+#: admin/partials/apft-admin-member-edit.php:178
+msgid "Alt. Birth Place"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:168
+msgid "Ancestor (Horizontal)"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:73
+msgid "Ancestor - Horizontal"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:45
+#: includes/class-apft-chart-types.php:164
+msgid "Ancestor / Pedigree"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:81
+msgid "Ancestors to the left, root in the centre, descendants to the right. Requires both parents and children to be recorded."
+msgstr ""
+
+#: admin/class-apft-admin.php:200
+#: admin/class-apft-admin.php:200
+msgid "Any person born within this many years of today is automatically flagged as potentially living. Living persons have their personal details hidden on the public-facing tree. Default is 100 years. The flag can also be set manually per person in the member edit form."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:228
+#: admin/partials/apft-admin-chart-settings.php:228
+msgid "Apply all privacy rules as if viewing publicly (hides private and living members even for admins)"
+msgstr ""
+
+#: public/js/apft-profile-block.js:143
+msgid "Background"
+msgstr ""
+
+#: public/class-apft-public.php:962
+msgid "Baptism"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:250
+#: admin/partials/apft-admin-member-edit.php:250
+msgid "Baptism Date"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:260
+#: admin/partials/apft-admin-member-edit.php:260
+msgid "Baptism Place"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:157
+#: admin/partials/apft-admin-member-edit.php:157
+msgid "Birth"
+msgstr ""
+
+#: admin/partials/apft-admin-member-add.php:131
+#: admin/partials/apft-admin-member-add.php:131
+msgid "Birth &amp; Death"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:163
+#: admin/partials/apft-admin-member-edit.php:163
+#: admin/partials/apft-admin-member-add.php:137
+msgid "Birth Date"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:174
+#: admin/partials/apft-admin-member-edit.php:174
+#: admin/partials/apft-admin-member-add.php:144
+msgid "Birth Place"
+msgstr ""
+
+#: admin/class-apft-admin.php:87
+#: admin/class-apft-admin.php:87
+msgid "Birth date as recorded in the GEDCOM. May be approximate (ABT), estimated (EST), before (BEF), or after (AFT) a given year. Blank means no birth date was recorded."
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:75
+msgid "Birth date from the GEDCOM file. May be approximate (ABT), estimated (EST), or bounded (BEF/AFT). Blank means not recorded."
+msgstr ""
+
+#: public/js/apft-profile-block.js:148
+msgid "Border"
+msgstr ""
+
+#: admin/class-apft-admin.php:86
+#: admin/class-apft-admin.php:86
+#: public/class-apft-public.php:1073
+msgid "Born"
+msgstr ""
+
+#: public/class-apft-public.php:1041
+#: public/class-apft-public.php:1041
+msgid "Born %s"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:300
+#: admin/partials/apft-admin-chart-settings.php:300
+msgid "Box background"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:304
+#: admin/partials/apft-admin-chart-settings.php:304
+msgid "Box border colour"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:322
+#: admin/partials/apft-admin-chart-settings.php:322
+msgid "Box border width (px)"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:324
+#: admin/partials/apft-admin-chart-settings.php:324
+msgid "Box corner radius (px)"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:429
+#: admin/partials/apft-admin-member-edit.php:429
+msgid "Branch"
+msgstr ""
+
+#: public/class-apft-public.php:2075
+#: public/class-apft-public.php:2075
+#: public/class-apft-public.php:2127
+msgid "Building chart..."
+msgstr ""
+
+#: public/class-apft-public.php:961
+#: admin/partials/apft-admin-member-edit.php:23
+#: admin/partials/apft-admin-member-edit.php:213
+msgid "Burial"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:219
+#: admin/partials/apft-admin-member-edit.php:219
+msgid "Burial / Cremation Date"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:233
+#: admin/partials/apft-admin-member-edit.php:233
+msgid "Burial / Cremation Place"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:135
+#: admin/partials/apft-admin-member-families.php:135
+#: admin/partials/apft-admin-member-families.php:218
+msgid "Cancel"
+msgstr ""
+
+#: admin/class-apft-admin.php:321
+msgid "Caption (optional)"
+msgstr ""
+
+#: public/class-apft-public.php:963
+msgid "Census"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:252
+#: includes/class-apft-search-widget.php:252
+msgid "Chart"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:252
+msgid "Chart #"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:287
+#: admin/partials/apft-admin-chart-settings.php:287
+#: admin/partials/apft-admin-chart-settings.php:347
+msgid "Chart Appearance"
+msgstr ""
+
+#: admin/js/apft-chart-block.js:84
+msgid "Chart Settings"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:298
+#: admin/partials/apft-admin-chart-settings.php:298
+msgid "Chart background"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:54
+#: admin/partials/apft-admin-chart-settings.php:54
+msgid "Chart could not be saved. Make sure a tree is selected, then try again."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:48
+#: admin/partials/apft-admin-chart-settings.php:48
+msgid "Chart created (ID %d). It now appears in All Charts below."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:58
+#: admin/partials/apft-admin-chart-settings.php:58
+msgid "Chart deleted."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:86
+#: admin/partials/apft-admin-chart-settings.php:86
+msgid "Chart name"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:50
+#: admin/partials/apft-admin-chart-settings.php:50
+msgid "Chart saved."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:114
+#: admin/partials/apft-admin-chart-settings.php:114
+msgid "Chart style"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:173
+msgid "Chart style %d"
+msgstr ""
+
+#: admin/class-apft-admin.php:1265
+#: admin/class-apft-admin.php:1265
+#: admin/partials/apft-admin-chart-settings.php:37
+msgid "Charts"
+msgstr ""
+
+#: admin/class-apft-admin.php:135
+#: admin/class-apft-admin.php:135
+msgid "Charts are interactive family tree visualisations that you embed on any WordPress page or post using a shortcode. Each chart is saved with its own settings: the tree it displays, the root person, chart style, name and date formats, and display options."
+msgstr ""
+
+#: public/class-apft-public.php:1134
+#: public/class-apft-public.php:1134
+#: admin/partials/apft-admin-member-families.php:205
+msgid "Child"
+msgstr ""
+
+#: admin/class-apft-admin.php:1825
+msgid "Child added."
+msgstr ""
+
+#: admin/class-apft-admin.php:1812
+msgid "Child not found in this tree."
+msgstr ""
+
+#: admin/class-apft-admin.php:1841
+msgid "Child removed from family."
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:169
+#: admin/partials/apft-admin-member-families.php:169
+msgid "Children"
+msgstr ""
+
+#: public/class-apft-public.php:971
+msgid "Christening"
+msgstr ""
+
+#: public/class-apft-public.php:1233
+msgid "Close"
+msgstr ""
+
+#: public/js/apft-profile-block.js:139
+#: public/js/apft-profile-block.js:156
+msgid "Colour"
+msgstr ""
+
+#: admin/class-apft-admin.php:78
+#: admin/class-apft-admin.php:111
+#: admin/class-apft-admin.php:141
+msgid "Column guide"
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:93
+#: admin/partials/apft-admin-migrate.php:93
+msgid "Coming soon"
+msgstr ""
+
+#: public/js/apft-profile-block.js:117
+msgid "Compact card"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:254
+#: admin/partials/apft-admin-member-edit.php:254
+msgid "Confirmation Date"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:264
+#: admin/partials/apft-admin-member-edit.php:264
+msgid "Confirmation Place"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:306
+#: admin/partials/apft-admin-chart-settings.php:306
+msgid "Connector colour"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:328
+#: admin/partials/apft-admin-chart-settings.php:328
+msgid "Connector width (px)"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:179
+#: admin/partials/apft-admin-chart-settings.php:179
+msgid "Contained (2.5%)"
+msgstr ""
+
+#: admin/class-apft-admin.php:198
+#: admin/class-apft-admin.php:198
+msgid "Controls the pixel dimensions of profile photos shown in the tree chart boxes."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:368
+msgid "Copy and paste into any page or post to display this chart. The ID in the shortcode matches the chart ID column."
+msgstr ""
+
+#: admin/class-apft-admin.php:150
+#: admin/class-apft-admin.php:150
+msgid "Copy and paste this into any page or post to display the chart. The ID in the shortcode matches the chart ID column."
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:88
+#: admin/partials/apft-admin-trees.php:88
+msgid "Copy search shortcode"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:85
+msgid "Copy shortcode"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:100
+msgid "Copy to clipboard"
+msgstr ""
+
+#: includes/class-apft-import.php:87
+msgid "Could not create the tree record. Please try again."
+msgstr ""
+
+#: includes/class-apft-migrator.php:138
+msgid "Could not create tree record for \"%s\"."
+msgstr ""
+
+#: includes/class-apft-exporter.php:164
+msgid "Could not open in-memory stream for export."
+msgstr ""
+
+#: includes/class-apft-import.php:69
+msgid "Could not parse the GEDCOM file. Please check it is a valid .ged file."
+msgstr ""
+
+#: includes/class-apft-exporter.php:196
+msgid "Could not read generated GEDCOM content."
+msgstr ""
+
+#: admin/class-apft-admin.php:1147
+msgid "Could not save field."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:352
+msgid "Create Chart"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:242
+#: admin/partials/apft-admin-member-families.php:242
+msgid "Create Marriage Record"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:74
+#: admin/partials/apft-admin-chart-settings.php:74
+msgid "Create New Chart"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:106
+#: admin/partials/apft-admin-display.php:106
+msgid "Create a WordPress page and add the shortcode shown above."
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:125
+#: admin/partials/apft-admin-options.php:125
+msgid "Create a WordPress page, add [apft-profile] as its content, then select it here. Required for Divi, Elementor, and other page builders to render member profiles correctly."
+msgstr ""
+
+#: admin/js/apft-chart-block.js:91
+msgid "Create and configure charts in AP Family Trees → Charts."
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:130
+#: admin/partials/apft-admin-options.php:130
+msgid "Credit link"
+msgstr ""
+
+#: public/class-apft-public.php:972
+#: admin/partials/apft-admin-member-edit.php:24
+msgid "Cremation"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:61
+#: admin/partials/apft-admin-member-edit.php:61
+msgid "Current DB status:"
+msgstr ""
+
+#: admin/class-apft-admin.php:398
+#: admin/class-apft-admin.php:398
+#: admin/partials/apft-admin-member-edit.php:283
+msgid "Custom Fields"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:47
+#: admin/partials/apft-admin-custom-fields.php:47
+msgid "Custom Fields is available on Pro and Pro+ plans."
+msgstr ""
+
+#: admin/class-apft-admin.php:1104
+#: admin/class-apft-admin.php:1173
+#: admin/class-apft-admin.php:1203
+msgid "Custom Fields require an AP Family Trees Pro or Pro+ licence."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:348
+#: admin/partials/apft-admin-chart-settings.php:348
+msgid "Customise box colours, connector style, fonts and more. Available on the Professional plan."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:288
+#: admin/partials/apft-admin-chart-settings.php:288
+msgid "Customise colours and dimensions for this chart. Defaults use the AncestorPress brand palette."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:434
+#: admin/partials/apft-admin-member-edit.php:434
+msgid "DB ID"
+msgstr ""
+
+#: admin/class-apft-admin.php:390
+#: admin/class-apft-admin.php:390
+msgid "Dashboard"
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:33
+#: admin/partials/apft-admin-migrate.php:33
+msgid "Data detected"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:34
+#: admin/partials/apft-admin-custom-fields.php:136
+#: admin/partials/apft-admin-custom-fields.php:136
+msgid "Date"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:312
+#: admin/partials/apft-admin-chart-settings.php:312
+msgid "Date colour"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:30
+msgid "Date of birth"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:206
+#: admin/partials/apft-admin-chart-settings.php:206
+msgid "Dates"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:189
+#: admin/partials/apft-admin-member-edit.php:189
+msgid "Death"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:195
+#: admin/partials/apft-admin-member-edit.php:195
+#: admin/partials/apft-admin-member-add.php:152
+msgid "Death Date"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:202
+#: admin/partials/apft-admin-member-edit.php:202
+#: admin/partials/apft-admin-member-add.php:159
+msgid "Death Place"
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:76
+msgid "Death date from the GEDCOM file. Blank for living persons or where no death date was recorded."
+msgstr ""
+
+#: admin/class-apft-admin.php:89
+#: admin/class-apft-admin.php:89
+msgid "Death date from the GEDCOM. Blank for living persons or where no death date exists in the source data."
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:70
+#: admin/partials/apft-admin-custom-fields.php:70
+msgid "Define extra fields for person records in this tree. Fields appear in the Edit Member form and in public profile displays. Deleting a field also deletes all stored values for it."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:396
+#: admin/partials/apft-admin-chart-settings.php:396
+#: admin/partials/apft-admin-family-info.php:96
+msgid "Delete"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:200
+#: admin/partials/apft-admin-member-families.php:200
+msgid "Delete Marriage"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:225
+msgid "Delete field and all its stored values? This cannot be undone."
+msgstr ""
+
+#: admin/class-apft-admin.php:124
+#: admin/class-apft-admin.php:124
+msgid "Delete permanently removes this family record. Deleting a family does not delete the individual member records for the parents or children."
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:66
+msgid "Delete removes this family record. The individual member records for parents and children are not affected."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:394
+msgid "Delete this chart?"
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:102
+msgid "Delete this entire tree and all its data? This cannot be undone."
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:95
+msgid "Delete this family record?"
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:112
+msgid "Delete this member?"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:163
+msgid "Descendant"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:169
+msgid "Descendant (Compact Text)"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:167
+msgid "Descendant (Horizontal)"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:166
+msgid "Descendant (Inline Spouse)"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:66
+msgid "Descendant - Compact Text"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:59
+msgid "Descendant - Horizontal"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:38
+msgid "Descendant - Vertical"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:60
+msgid "Descendants flow left to right. Better for wide families with many siblings."
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:52
+#: admin/partials/apft-admin-trees.php:52
+msgid "Details"
+msgstr ""
+
+#: admin/class-apft-admin.php:88
+#: admin/class-apft-admin.php:88
+#: public/class-apft-public.php:1079
+msgid "Died"
+msgstr ""
+
+#: public/class-apft-public.php:1044
+#: public/class-apft-public.php:1044
+msgid "Died %s"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:34
+#: admin/partials/apft-admin-options.php:34
+msgid "Display"
+msgstr ""
+
+#: public/js/apft-profile-block.js:41
+msgid "Display a family member profile card or full profile. Pro feature."
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:89
+msgid "Display a family tree"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:92
+msgid "Display a saved chart"
+msgstr ""
+
+#: public/js/apft-profile-block.js:129
+msgid "Display all profile photos below the main content."
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:90
+msgid "Display from a specific root"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:89
+#: admin/partials/apft-admin-custom-fields.php:287
+msgid "Drag to reorder"
+msgstr ""
+
+#: admin/class-apft-admin.php:164
+#: admin/class-apft-admin.php:164
+msgid "Each card on this page represents a supported source plugin. A detection badge shows whether that plugin's data exists on this site."
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:74
+#: admin/partials/apft-admin-import.php:74
+msgid "Each import creates a new tree. To replace an existing tree, delete it first from All Trees."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:390
+#: admin/partials/apft-admin-chart-settings.php:390
+#: admin/partials/apft-admin-member-info.php:102
+msgid "Edit"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:66
+#: admin/partials/apft-admin-chart-settings.php:66
+msgid "Edit Chart #%d"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:196
+msgid "Edit Custom Field"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:33
+#: admin/partials/apft-admin-member-edit.php:33
+msgid "Edit Member"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:369
+msgid "Edit changes chart settings. Delete removes the chart permanently - any page embedding it will show a not-found message."
+msgstr ""
+
+#: admin/class-apft-admin.php:152
+#: admin/class-apft-admin.php:152
+msgid "Edit opens the chart settings form. Delete removes the chart record permanently. Any page with the deleted chart's shortcode will show a not-found message."
+msgstr ""
+
+#: admin/class-apft-admin.php:95
+#: admin/class-apft-admin.php:95
+msgid "Edit opens the member edit form where you can correct names, dates, places, flags, and the profile photo. Delete permanently removes this person record from the database."
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:79
+msgid "Edit opens the member edit form. Delete permanently removes this record from the database."
+msgstr ""
+
+#: public/class-apft-public.php:973
+msgid "Education"
+msgstr ""
+
+#: admin/js/apft-chart-block.js:65
+msgid "Embed a saved family tree chart. Configure the chart in AP Family Trees → Charts first."
+msgstr ""
+
+#: public/class-apft-public.php:964
+msgid "Emigration"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:237
+#: admin/partials/apft-admin-chart-settings.php:237
+msgid "Enable toolbar overlay on each person box"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:146
+#: admin/partials/apft-admin-custom-fields.php:146
+msgid "Enter one option per line. These become the dropdown choices."
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:251
+msgid "Error."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:148
+#: admin/partials/apft-admin-member-edit.php:148
+msgid "Excluded from all public displays regardless of living status."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:250
+#: admin/partials/apft-admin-chart-settings.php:250
+msgid "Excluded from this Chart"
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:67
+#: admin/partials/apft-admin-migrate.php:67
+msgid "Existing AP Family Trees records with matching GEDCOM references are updated rather than duplicated. Your original TreePress posts are never touched."
+msgstr ""
+
+#: admin/partials/apft-admin-export.php:72
+#: admin/partials/apft-admin-export.php:72
+msgid "Export GEDCOM"
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:71
+#: admin/partials/apft-admin-import.php:71
+msgid "Export GEDCOM from your genealogy software using File > Export > GEDCOM."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:119
+#: admin/partials/apft-admin-migrate.php:119
+msgid "Export a GEDCOM from TNG via its own admin panel, then import that file into AP Family Trees."
+msgstr ""
+
+#: admin/partials/apft-admin-export.php:40
+#: admin/partials/apft-admin-export.php:40
+msgid "Export a family tree as a GEDCOM 5.5.1 file, compatible with Ancestry, MacFamilyTree, Gramps, and other genealogy software."
+msgstr ""
+
+#: admin/class-apft-admin.php:1697
+#: admin/class-apft-admin.php:1750
+msgid "Failed to create family record."
+msgstr ""
+
+#: admin/class-apft-admin.php:1507
+msgid "Failed to create member."
+msgstr ""
+
+#: admin/class-apft-admin.php:1457
+msgid "Failed to save the member. Please try again."
+msgstr ""
+
+#: admin/class-apft-admin.php:1264
+#: admin/class-apft-admin.php:1264
+#: admin/partials/apft-admin-migrate.php:51
+msgid "Families"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:34
+#: public/js/apft-member-index-block.js:108
+msgid "Family Member Index"
+msgstr ""
+
+#: public/js/apft-profile-block.js:40
+#: public/js/apft-profile-block.js:169
+msgid "Family Member Profile"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:78
+#: admin/partials/apft-admin-member-families.php:78
+msgid "Family Relationships"
+msgstr ""
+
+#: admin/js/apft-search-block.js:73
+msgid "Family Tree"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:77
+#: includes/class-apft-search-widget.php:77
+msgid "Family Tree:"
+msgstr ""
+
+#: admin/class-apft-admin.php:1259
+#: admin/class-apft-admin.php:1259
+msgid "Family Trees"
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:18
+#: admin/partials/apft-admin-family-info.php:18
+msgid "Family deleted."
+msgstr ""
+
+#: public/class-apft-public.php:175
+#: public/class-apft-public.php:175
+#: public/class-apft-public.php:1426
+msgid "Family member not found."
+msgstr ""
+
+#: admin/class-apft-admin.php:1263
+#: admin/class-apft-admin.php:1263
+msgid "Family members"
+msgstr ""
+
+#: admin/class-apft-admin.php:1766
+#: admin/class-apft-admin.php:1787
+#: admin/class-apft-admin.php:1808
+msgid "Family not found."
+msgstr ""
+
+#: admin/class-apft-admin.php:107
+#: admin/class-apft-admin.php:107
+msgid "Family records do not hold the full details of each parent - they link to individual member records. A person may appear as a spouse in multiple families (blended families, remarriages) and as a child in one family."
+msgstr ""
+
+#: public/class-apft-public.php:1095
+#: public/class-apft-public.php:1095
+#: admin/partials/apft-admin-member-families.php:91
+msgid "Father"
+msgstr ""
+
+#: admin/class-apft-admin.php:1671
+msgid "Father must be in the same tree."
+msgstr ""
+
+#: public/class-apft-public.php:1055
+#: admin/partials/apft-admin-member-edit.php:17
+#: admin/partials/apft-admin-member-add.php:22
+msgid "Female"
+msgstr ""
+
+#: admin/class-apft-admin.php:1150
+msgid "Field created."
+msgstr ""
+
+#: admin/class-apft-admin.php:1185
+msgid "Field deleted."
+msgstr ""
+
+#: admin/class-apft-admin.php:1124
+msgid "Field not found."
+msgstr ""
+
+#: admin/class-apft-admin.php:1131
+msgid "Field updated."
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:36
+#: admin/partials/apft-admin-family-info.php:36
+#: admin/partials/apft-admin-member-info.php:47
+msgid "Filter"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:88
+#: admin/partials/apft-admin-member-edit.php:88
+#: admin/partials/apft-admin-member-add.php:93
+msgid "First / Given Name"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:28
+msgid "First name (A-Z)"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:169
+#: admin/partials/apft-admin-chart-settings.php:169
+msgid "First name only"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:381
+#: admin/partials/apft-admin-member-edit.php:381
+msgid "First photo is used in chart boxes. Add captions to describe people or context."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:181
+#: admin/partials/apft-admin-chart-settings.php:181
+msgid "Fixed panel (10%)"
+msgstr ""
+
+#: admin/class-apft-admin.php:60
+#: admin/class-apft-admin.php:60
+msgid "For more information:"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:35
+msgid "Full alphabetical index of family members with links to profiles. Pro Plus feature."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:210
+#: admin/partials/apft-admin-chart-settings.php:210
+msgid "Full date"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:168
+#: admin/partials/apft-admin-chart-settings.php:168
+msgid "Full name"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:29
+msgid "Full name (A-Z)"
+msgstr ""
+
+#: admin/class-apft-admin.php:83
+#: admin/class-apft-admin.php:83
+msgid "Full name as stored in the GEDCOM file. Surname appears in brackets per GEDCOM convention."
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:73
+msgid "Full name from the GEDCOM file. Surname shown in brackets per GEDCOM convention."
+msgstr ""
+
+#: public/js/apft-profile-block.js:120
+msgid "Full profile."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:178
+#: admin/partials/apft-admin-chart-settings.php:178
+msgid "Full width"
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:72
+#: admin/partials/apft-admin-import.php:72
+msgid "GEDCOM 5.5 and 5.5.1 are supported. GEDCOM 7.0 support is in development."
+msgstr ""
+
+#: admin/partials/apft-admin-data-tools.php:17
+msgid "GEDCOM Export"
+msgstr ""
+
+#: admin/partials/apft-admin-data-tools.php:16
+msgid "GEDCOM Import"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:421
+#: admin/partials/apft-admin-member-edit.php:421
+msgid "GEDCOM Ref."
+msgstr ""
+
+#: admin/partials/apft-admin-export.php:28
+#: admin/partials/apft-admin-export.php:28
+msgid "GEDCOM export is available on Pro and Pro+ plans."
+msgstr ""
+
+#: admin/class-apft-admin.php:1061
+#: admin/class-apft-admin.php:1061
+msgid "GEDCOM export requires an AP Family Trees Pro or Pro+ licence."
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:43
+#: admin/partials/apft-admin-import.php:43
+msgid "GEDCOM file (.ged)"
+msgstr ""
+
+#: includes/class-apft-import.php:42
+msgid "GEDCOM file not found."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:165
+#: admin/partials/apft-admin-member-edit.php:165
+msgid "GEDCOM format, e.g. 14 JAN 1923 or ABT 1920."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:197
+#: admin/partials/apft-admin-member-edit.php:197
+msgid "GEDCOM format, e.g. 3 MAR 1987."
+msgstr ""
+
+#: admin/class-apft-admin.php:92
+#: admin/class-apft-admin.php:92
+#: admin/class-apft-admin.php:121
+msgid "GEDCOM ref"
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:62
+msgid "GEDCOM reference of the husband or first parent (e.g. I0045). Links to their member record. Blank if not recorded."
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:63
+msgid "GEDCOM reference of the wife or second parent. Links to their member record. Blank if not recorded."
+msgstr ""
+
+#: public/class-apft-public.php:1215
+#: public/class-apft-public.php:1215
+msgid "Gallery"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:217
+#: admin/partials/apft-admin-chart-settings.php:217
+msgid "Gender"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:318
+#: admin/partials/apft-admin-chart-settings.php:318
+msgid "Gender colour - female"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:316
+#: admin/partials/apft-admin-chart-settings.php:316
+msgid "Gender colour - male"
+msgstr ""
+
+#: admin/class-apft-admin.php:172
+#: admin/class-apft-admin.php:172
+#: admin/partials/apft-admin-migrate.php:92
+msgid "Genealogical Tree"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:150
+#: admin/partials/apft-admin-chart-settings.php:150
+msgid "Generations"
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:132
+#: admin/partials/apft-admin-migrate.php:132
+msgid "Go to Import"
+msgstr ""
+
+#: public/class-apft-public.php:966
+msgid "Graduation"
+msgstr ""
+
+#: admin/partials/apft-admin-page-header.php:48
+#: admin/partials/apft-admin-page-header.php:48
+msgid "Help"
+msgstr ""
+
+#: admin/partials/apft-admin-page-header.php:47
+msgid "Help for this page"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:52
+#: includes/class-apft-chart-types.php:80
+#: includes/class-apft-chart-types.php:165
+msgid "Hourglass"
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:62
+#: admin/partials/apft-admin-family-info.php:62
+msgid "Husband"
+msgstr ""
+
+#: admin/class-apft-admin.php:115
+#: admin/class-apft-admin.php:115
+msgid "Husband (personID)"
+msgstr ""
+
+#: admin/class-apft-admin.php:80
+#: admin/class-apft-admin.php:80
+#: admin/class-apft-admin.php:113
+msgid "ID"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:67
+#: admin/partials/apft-admin-display.php:67
+msgid "Identifier"
+msgstr ""
+
+#: public/class-apft-public.php:965
+msgid "Immigration"
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:51
+#: admin/partials/apft-admin-import.php:51
+msgid "Import"
+msgstr ""
+
+#: admin/class-apft-admin.php:1268
+#: admin/class-apft-admin.php:1268
+#: admin/partials/apft-admin-display.php:17
+msgid "Import GEDCOM"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:30
+#: admin/partials/apft-admin-display.php:30
+msgid "Import a GEDCOM file"
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:29
+#: admin/partials/apft-admin-import.php:29
+msgid "Import a GEDCOM file exported from any genealogy software such as Ancestry, MacFamilyTree, Gramps, Family Tree Maker, Heredis, and others."
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:101
+#: admin/partials/apft-admin-display.php:101
+msgid "Import a GEDCOM file from your genealogy software (Ancestry, MacFamilyTree, Gramps, etc.)."
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:29
+#: admin/partials/apft-admin-display.php:29
+msgid "Import a GEDCOM file to get started."
+msgstr ""
+
+#: admin/class-apft-admin.php:1032
+msgid "Import complete. %1$d people and %2$d families imported."
+msgstr ""
+
+#: includes/class-apft-import.php:101
+msgid "Import encountered an error: %s"
+msgstr ""
+
+#: admin/class-apft-admin.php:327
+msgid "Import failed."
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:51
+#: admin/partials/apft-admin-trees.php:51
+msgid "Imported"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:60
+#: admin/partials/apft-admin-display.php:60
+msgid "Imported on %s"
+msgstr ""
+
+#: admin/class-apft-admin.php:325
+#: admin/partials/apft-admin-import.php:57
+#: admin/partials/apft-admin-import.php:57
+msgid "Importing... this may take a moment for large trees."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:101
+#: admin/partials/apft-admin-migrate.php:101
+msgid "In the meantime, if you have a GEDCOM file exported from Genealogical Tree's Pro version, you can import it directly using the AP Family Trees Import page."
+msgstr ""
+
+#: includes/class-apft-chart-types.php:67
+msgid "Indented text list of all descendants. Ideal for printing or sharing large trees."
+msgstr ""
+
+#: public/js/apft-member-index-block.js:63
+msgid "Index Settings"
+msgstr ""
+
+#: admin/class-apft-admin.php:144
+#: admin/class-apft-admin.php:144
+#: admin/partials/apft-admin-chart-settings.php:364
+msgid "Internal chart record number, also used in the shortcode."
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:61
+msgid "Internal database record number."
+msgstr ""
+
+#: admin/class-apft-admin.php:81
+#: admin/class-apft-admin.php:81
+#: admin/class-apft-admin.php:114
+msgid "Internal database record number. Not shown on the public site."
+msgstr ""
+
+#: admin/class-apft-admin.php:985
+msgid "Invalid file upload."
+msgstr ""
+
+#: admin/class-apft-admin.php:534
+#: admin/class-apft-admin.php:534
+msgid "Invalid member ID."
+msgstr ""
+
+#: admin/class-apft-admin.php:1208
+msgid "Invalid order data."
+msgstr ""
+
+#: admin/class-apft-admin.php:1181
+msgid "Invalid request."
+msgstr ""
+
+#: public/class-apft-public.php:2675
+msgid "Jump to section"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:78
+#: admin/partials/apft-admin-custom-fields.php:78
+msgid "Key"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:77
+#: admin/partials/apft-admin-custom-fields.php:77
+#: admin/partials/apft-admin-custom-fields.php:127
+msgid "Label"
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:73
+#: admin/partials/apft-admin-import.php:73
+msgid "Large trees (5,000+ individuals) may take 30-60 seconds to import."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:103
+#: admin/partials/apft-admin-member-edit.php:103
+#: admin/partials/apft-admin-member-add.php:108
+msgid "Last / Surname"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:115
+#: admin/partials/apft-admin-display.php:115
+msgid "Learn more in our documentation"
+msgstr ""
+
+#: public/class-apft-public.php:1146
+#: public/class-apft-public.php:1146
+msgid "Life Events"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:160
+#: admin/partials/apft-admin-chart-settings.php:160
+msgid "Limit how many generations are shown. Useful for large trees."
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:134
+#: admin/partials/apft-admin-member-families.php:134
+msgid "Link"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:91
+msgid "List all members"
+msgstr ""
+
+#: admin/class-apft-admin.php:90
+#: admin/class-apft-admin.php:90
+#: admin/partials/apft-admin-member-info.php:77
+msgid "Living"
+msgstr ""
+
+#: admin/class-apft-admin.php:199
+#: admin/class-apft-admin.php:199
+#: admin/partials/apft-admin-options.php:63
+msgid "Living person year cutoff"
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:74
+msgid "M = Male, F = Female, U = Unknown or not recorded in the source file."
+msgstr ""
+
+#: admin/class-apft-admin.php:85
+#: admin/class-apft-admin.php:85
+msgid "M = Male, F = Female, U = Unknown or not recorded."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:390
+#: admin/partials/apft-admin-member-edit.php:390
+msgid "Make Primary"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:390
+msgid "Make this the primary photo"
+msgstr ""
+
+#: public/class-apft-public.php:1053
+#: admin/partials/apft-admin-member-edit.php:16
+#: admin/partials/apft-admin-member-add.php:21
+msgid "Male"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:330
+#: admin/partials/apft-admin-member-edit.php:330
+msgid "Manage custom field definitions"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:129
+#: admin/partials/apft-admin-display.php:129
+msgid "Manage families"
+msgstr ""
+
+#: admin/partials/apft-admin-account.php:19
+#: admin/partials/apft-admin-account.php:19
+msgid "Manage your AP Family Trees licence and account details."
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:113
+#: admin/partials/apft-admin-trees.php:113
+msgid "Manage your imported family trees. You can import multiple trees and switch between them in your pages and charts."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:143
+#: admin/partials/apft-admin-member-edit.php:143
+msgid "Mark as living"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:147
+#: admin/partials/apft-admin-member-edit.php:147
+msgid "Mark as private"
+msgstr ""
+
+#: admin/class-apft-admin.php:201
+#: admin/class-apft-admin.php:201
+#: admin/partials/apft-admin-options.php:74
+msgid "Mark new imports as private by default"
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:64
+msgid "Marriage date from the GEDCOM file. Blank means no date was recorded - the family record still links parents and children."
+msgstr ""
+
+#: admin/class-apft-admin.php:120
+#: admin/class-apft-admin.php:120
+msgid "Marriage date from the GEDCOM file. Blank means no marriage date was recorded in the source data. The family record still links parents and children even with no marriage date."
+msgstr ""
+
+#: admin/class-apft-admin.php:1752
+msgid "Marriage record created."
+msgstr ""
+
+#: admin/class-apft-admin.php:1793
+msgid "Marriage record deleted."
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:142
+#: admin/partials/apft-admin-member-families.php:142
+msgid "Marriages & Children"
+msgstr ""
+
+#: admin/class-apft-admin.php:119
+#: admin/class-apft-admin.php:119
+#: admin/partials/apft-admin-family-info.php:64
+msgid "Married"
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:45
+#: admin/partials/apft-admin-import.php:45
+msgid "Maximum file size: 32MB. GEDCOM 5.5 and 5.5.1 supported."
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:52
+#: admin/partials/apft-admin-options.php:52
+msgid "Medium (300px)"
+msgstr ""
+
+#: admin/js/apft-search-block.js:91
+msgid "Member Search"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:45
+#: admin/partials/apft-admin-member-edit.php:45
+msgid "Member created. Complete their details and use the Family Relationships panel below to link parents, spouses, and children."
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:22
+#: admin/partials/apft-admin-member-info.php:22
+msgid "Member deleted."
+msgstr ""
+
+#: admin/class-apft-admin.php:539
+#: admin/class-apft-admin.php:539
+#: admin/class-apft-admin.php:1588
+msgid "Member not found."
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:113
+#: admin/partials/apft-admin-options.php:113
+msgid "Member profile page"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:51
+#: admin/partials/apft-admin-member-edit.php:51
+msgid "Member updated."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:50
+#: admin/partials/apft-admin-migrate.php:50
+msgid "Members"
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:104
+#: admin/partials/apft-admin-migrate.php:104
+msgid "Migrate from Genealogical Tree"
+msgstr ""
+
+#: admin/partials/apft-admin-data-tools.php:18
+msgid "Migrate from Plugin"
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:73
+#: admin/partials/apft-admin-migrate.php:73
+msgid "Migrate from TreePress"
+msgstr ""
+
+#: admin/class-apft-admin.php:171
+#: admin/class-apft-admin.php:171
+msgid "Migrates members, families, and charts from TreePress custom post types. TreePress must still be installed (active or inactive) for the migration tool to detect its data."
+msgstr ""
+
+#: admin/class-apft-admin.php:396
+#: admin/class-apft-admin.php:396
+#: admin/partials/apft-admin-data-tools.php:23
+msgid "Migration Tools"
+msgstr ""
+
+#: admin/class-apft-admin.php:163
+#: admin/class-apft-admin.php:163
+msgid "Migration Tools moves data from other WordPress genealogy plugins into AP Family Trees. All migrations are non-destructive - source data is read but never modified or deleted."
+msgstr ""
+
+#: admin/partials/apft-admin-data-tools.php:26
+msgid "Migration Tools sections"
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:20
+#: admin/partials/apft-admin-migrate.php:20
+msgid "Migration complete. %1$d people and %2$d families migrated into AP Family Trees."
+msgstr ""
+
+#: admin/class-apft-admin.php:168
+msgid "Migration sources"
+msgstr ""
+
+#: admin/class-apft-admin.php:173
+#: admin/class-apft-admin.php:173
+msgid "Migration tool in development. Users with the Pro version can export a GEDCOM file and import it into AP Family Trees in the meantime."
+msgstr ""
+
+#: admin/class-apft-admin.php:1717
+msgid "Missing family reference."
+msgstr ""
+
+#: admin/class-apft-admin.php:1838
+msgid "Missing required data."
+msgstr ""
+
+#: public/class-apft-public.php:1101
+#: public/class-apft-public.php:1101
+#: admin/partials/apft-admin-member-families.php:95
+msgid "Mother"
+msgstr ""
+
+#: admin/class-apft-admin.php:1674
+msgid "Mother must be in the same tree."
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:38
+msgid "My Family Tree"
+msgstr ""
+
+#: public/class-apft-public.php:796
+#: public/class-apft-public.php:796
+msgid "N/A"
+msgstr ""
+
+#: admin/class-apft-admin.php:82
+#: admin/class-apft-admin.php:82
+#: admin/partials/apft-admin-chart-settings.php:365
+msgid "Name"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:82
+#: admin/partials/apft-admin-member-edit.php:82
+msgid "Name & Identity"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:310
+#: admin/partials/apft-admin-chart-settings.php:310
+msgid "Name colour"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:165
+#: admin/partials/apft-admin-chart-settings.php:165
+msgid "Name format"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:180
+#: admin/partials/apft-admin-chart-settings.php:180
+msgid "Narrow (5%)"
+msgstr ""
+
+#: public/class-apft-public.php:967
+msgid "Naturalization"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:70
+#: admin/partials/apft-admin-chart-settings.php:70
+msgid "New Chart"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:97
+#: admin/partials/apft-admin-member-edit.php:97
+msgid "Nickname"
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:80
+#: admin/partials/apft-admin-migrate.php:80
+msgid "No TreePress data found on this site."
+msgstr ""
+
+#: public/class-apft-public.php:2116
+#: public/class-apft-public.php:2116
+msgid "No ancestor data found for this person. Add parents in the family members section to see the chart."
+msgstr ""
+
+#: admin/js/apft-chart-block.js:94
+msgid "No charts found. Create one in AP Family Trees → Charts first."
+msgstr ""
+
+#: admin/js/apft-chart-block.js:114
+msgid "No charts found. Go to AP Family Trees → Charts to create one."
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:184
+#: admin/partials/apft-admin-member-families.php:184
+msgid "No children in this marriage."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:342
+#: admin/partials/apft-admin-member-edit.php:342
+msgid "No custom fields defined for this tree yet."
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:85
+#: admin/partials/apft-admin-custom-fields.php:85
+#: admin/partials/apft-admin-custom-fields.php:273
+msgid "No custom fields defined yet. Click Add Field to create one."
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:41
+#: admin/partials/apft-admin-family-info.php:41
+msgid "No family records found."
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:28
+#: admin/partials/apft-admin-display.php:28
+msgid "No family trees yet"
+msgstr ""
+
+#: admin/class-apft-admin.php:970
+msgid "No file uploaded."
+msgstr ""
+
+#: includes/class-apft-migrator.php:102
+msgid "No legacy data found to migrate."
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:145
+#: admin/partials/apft-admin-member-families.php:145
+msgid "No marriages recorded."
+msgstr ""
+
+#: includes/class-apft-search-widget.php:163
+#: includes/class-apft-search-widget.php:163
+msgid "No members found for &ldquo;%s&rdquo;."
+msgstr ""
+
+#: public/class-apft-public.php:1599
+#: public/class-apft-public.php:1599
+msgid "No members found in this tree."
+msgstr ""
+
+#: public/class-apft-public.php:2360
+#: public/class-apft-public.php:2360
+#: public/class-apft-public.php:2603
+msgid "No members found."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:112
+#: admin/partials/apft-admin-migrate.php:112
+msgid "No migration tool needed?"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:85
+#: admin/partials/apft-admin-member-families.php:85
+msgid "No parent family linked."
+msgstr ""
+
+#: public/class-apft-public.php:1992
+#: public/class-apft-public.php:1992
+msgid "No tree data found."
+msgstr ""
+
+#: admin/class-apft-admin.php:1066
+#: admin/class-apft-admin.php:1066
+msgid "No tree selected."
+msgstr ""
+
+#: admin/partials/apft-admin-member-add.php:60
+#: admin/partials/apft-admin-member-add.php:60
+msgid "No trees found. Import a GEDCOM file first, or create a tree manually from All Trees."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:108
+#: admin/partials/apft-admin-chart-settings.php:108
+#: admin/partials/apft-admin-export.php:44
+msgid "No trees found. Import a GEDCOM file first."
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:32
+#: admin/partials/apft-admin-trees.php:32
+msgid "No trees found. Import a GEDCOM file to create one."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:35
+#: admin/partials/apft-admin-migrate.php:35
+msgid "Not found"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:40
+#: admin/partials/apft-admin-member-edit.php:40
+msgid "Note: edits made here will be overwritten if this tree is re-imported from a GEDCOM file. Use edits for minor corrections only; fix the source GEDCOM file for permanent changes."
+msgstr ""
+
+#: admin/partials/apft-admin-member-add.php:39
+#: admin/partials/apft-admin-member-add.php:39
+msgid "Note: re-importing a GEDCOM file into the same tree will overwrite all records, including manually added members. Consider creating a separate tree for manual additions."
+msgstr ""
+
+#: public/class-apft-public.php:1162
+#: public/class-apft-public.php:1162
+msgid "Notes"
+msgstr ""
+
+#: public/class-apft-public.php:974
+msgid "Occupation"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:136
+#: admin/partials/apft-admin-options.php:136
+msgid "Off by default. Enable if you would like to credit the plugin on your site."
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:145
+msgid "One option per line"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:431
+#: admin/partials/apft-admin-member-edit.php:431
+msgid "Optional label for a branch of the tree."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:92
+#: admin/partials/apft-admin-chart-settings.php:92
+msgid "Optional. Helps identify this chart in the list below."
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:111
+#: admin/partials/apft-admin-display.php:111
+msgid "Optionally create a chart in All Charts to customise the display."
+msgstr ""
+
+#: admin/class-apft-admin.php:397
+#: admin/class-apft-admin.php:397
+#: admin/partials/apft-admin-custom-fields.php:143
+msgid "Options"
+msgstr ""
+
+#: admin/class-apft-admin.php:70
+#: admin/class-apft-admin.php:104
+#: admin/class-apft-admin.php:133
+msgid "Overview"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:82
+#: admin/partials/apft-admin-member-families.php:82
+msgid "Parents"
+msgstr ""
+
+#: public/class-apft-public.php:1089
+#: public/class-apft-public.php:1089
+msgid "Parents &amp; Siblings"
+msgstr ""
+
+#: admin/class-apft-admin.php:1704
+msgid "Parents linked."
+msgstr ""
+
+#: includes/class-apft-chart-types.php:74
+msgid "Pedigree chart reading right to left: root person on the right, ancestors branching leftward."
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:72
+#: admin/partials/apft-admin-display.php:72
+msgid "People"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:64
+#: admin/partials/apft-admin-options.php:64
+msgid "People born within this many years of today are considered potentially living and suppressed in public view. Default: 100."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:251
+#: admin/partials/apft-admin-chart-settings.php:251
+msgid "People hidden from this chart only - their data and visibility on other charts is unchanged. Excluding a person removes their entire branch. Right-click any person box on the chart to exclude them visually."
+msgstr ""
+
+#: admin/class-apft-admin.php:966
+#: admin/class-apft-admin.php:1057
+#: admin/class-apft-admin.php:1057
+msgid "Permission denied."
+msgstr ""
+
+#: public/js/apft-profile-block.js:110
+msgid "Person"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:144
+#: admin/partials/apft-admin-member-edit.php:144
+msgid "Personal details hidden on the public tree."
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:232
+msgid "Please enter a label."
+msgstr ""
+
+#: admin/class-apft-admin.php:1426
+msgid "Please enter at least a first name or last name."
+msgstr ""
+
+#: admin/class-apft-admin.php:1488
+msgid "Please provide at least a name."
+msgstr ""
+
+#: admin/class-apft-admin.php:324
+msgid "Please select a GEDCOM file."
+msgstr ""
+
+#: admin/class-apft-admin.php:1424
+msgid "Please select a tree."
+msgstr ""
+
+#: admin/class-apft-admin.php:1665
+msgid "Please select at least one parent."
+msgstr ""
+
+#: admin/class-apft-admin.php:980
+msgid "Please upload a GEDCOM file (.ged or .gedcom)."
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:137
+#: admin/partials/apft-admin-display.php:137
+msgid "Plugin options"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:387
+#: admin/partials/apft-admin-chart-settings.php:387
+msgid "Preview"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:224
+#: admin/partials/apft-admin-chart-settings.php:224
+msgid "Preview as visitor"
+msgstr ""
+
+#: admin/class-apft-admin.php:322
+#: admin/partials/apft-admin-member-edit.php:388
+#: admin/partials/apft-admin-member-edit.php:388
+msgid "Primary"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:59
+#: admin/partials/apft-admin-options.php:59
+msgid "Privacy"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:138
+#: admin/partials/apft-admin-member-edit.php:138
+msgid "Privacy Flags"
+msgstr ""
+
+#: public/class-apft-public.php:1750
+#: admin/partials/apft-admin-member-info.php:91
+#: admin/partials/apft-admin-member-info.php:91
+msgid "Private"
+msgstr ""
+
+#: admin/partials/apft-admin-page-header.php:53
+msgid "Pro"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:123
+#: admin/partials/apft-admin-chart-settings.php:123
+msgid "Pro required"
+msgstr ""
+
+#: admin/partials/apft-admin-page-header.php:53
+msgid "Pro+"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:122
+#: admin/partials/apft-admin-chart-settings.php:122
+msgid "Pro+ required"
+msgstr ""
+
+#: public/class-apft-public.php:970
+msgid "Probate"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:378
+#: admin/partials/apft-admin-member-edit.php:378
+msgid "Profile Photo &amp; Gallery"
+msgstr ""
+
+#: public/js/apft-profile-block.js:95
+msgid "Profile Settings"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:120
+#: admin/partials/apft-admin-display.php:120
+msgid "Quick actions"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:97
+#: admin/partials/apft-admin-display.php:97
+msgid "Quick start"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:415
+#: admin/partials/apft-admin-member-edit.php:415
+msgid "Reference"
+msgstr ""
+
+#: public/class-apft-public.php:975
+msgid "Religion"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:244
+#: admin/partials/apft-admin-member-edit.php:244
+msgid "Religious Events"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:392
+msgid "Remove"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:194
+#: admin/partials/apft-admin-member-families.php:194
+msgid "Remove Spouse"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:102
+#: admin/partials/apft-admin-member-families.php:102
+msgid "Remove from this family"
+msgstr ""
+
+#: admin/class-apft-admin.php:1720
+msgid "Removed from parent family."
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:257
+msgid "Request failed."
+msgstr ""
+
+#: admin/class-apft-admin.php:328
+msgid "Request failed. Please try again."
+msgstr ""
+
+#: public/class-apft-public.php:976
+msgid "Residence"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:299
+#: admin/partials/apft-admin-chart-settings.php:301
+#: admin/partials/apft-admin-chart-settings.php:305
+msgid "Restore default"
+msgstr ""
+
+#: public/class-apft-public.php:968
+msgid "Retirement"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:142
+#: admin/partials/apft-admin-chart-settings.php:142
+msgid "Root person ID"
+msgstr ""
+
+#: includes/class-apft-chart-types.php:53
+msgid "Root person in the centre - ancestors branch left, descendants branch right. The complete picture in one chart."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:361
+#: admin/partials/apft-admin-member-edit.php:361
+#: admin/partials/apft-admin-member-add.php:175
+msgid "Save"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:352
+msgid "Save Chart"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:152
+#: admin/partials/apft-admin-custom-fields.php:152
+msgid "Save Field"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:141
+#: admin/partials/apft-admin-options.php:141
+msgid "Save Options"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:109
+#: admin/partials/apft-admin-options.php:109
+msgid "Save Settings"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:280
+#: admin/partials/apft-admin-chart-settings.php:280
+msgid "Save the chart with a tree selected to enable person exclusions."
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:233
+msgid "Saving\\u2026"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:142
+msgid "Search"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:62
+msgid "Search Members"
+msgstr ""
+
+#: admin/js/apft-search-block.js:66
+msgid "Search Settings"
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:120
+#: admin/partials/apft-admin-member-families.php:128
+#: admin/partials/apft-admin-member-families.php:207
+msgid "Search by name"
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:42
+msgid "Search by name..."
+msgstr ""
+
+#: includes/class-apft-search-widget.php:141
+msgid "Search family members"
+msgstr ""
+
+#: admin/js/apft-search-block.js:47
+msgid "Search family members by name with links to their profile pages."
+msgstr ""
+
+#: includes/class-apft-search-widget.php:29
+msgid "Search family members by name with links to their profile pages. Pro+ feature."
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:116
+#: admin/partials/apft-admin-member-families.php:116
+msgid "Search for the father and/or mother then click Link. Both fields are optional."
+msgstr ""
+
+#: admin/partials/apft-admin-member-families.php:232
+#: admin/partials/apft-admin-member-families.php:232
+msgid "Search for the spouse. Leave blank to create a marriage with no spouse."
+msgstr ""
+
+#: includes/class-apft-search-widget.php:140
+msgid "Search members…"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:153
+msgid "Search results"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:36
+msgid "Select"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:138
+#: admin/partials/apft-admin-custom-fields.php:138
+msgid "Select (dropdown)"
+msgstr ""
+
+#: admin/js/apft-chart-block.js:87
+msgid "Select Chart"
+msgstr ""
+
+#: admin/class-apft-admin.php:319
+msgid "Select Profile Photo"
+msgstr ""
+
+#: public/js/apft-profile-block.js:177
+msgid "Select a person in the block settings \\u2192"
+msgstr ""
+
+#: admin/js/apft-chart-block.js:113
+msgid "Select a saved chart from the block settings panel on the right."
+msgstr ""
+
+#: admin/js/apft-search-block.js:96
+msgid "Select a tree in block settings \\u2192"
+msgstr ""
+
+#: admin/partials/apft-admin-member-add.php:70
+#: admin/partials/apft-admin-member-add.php:70
+msgid "Select tree"
+msgstr ""
+
+#: admin/partials/apft-admin-export.php:55
+#: admin/partials/apft-admin-export.php:55
+msgid "Select tree to export"
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:104
+msgid "Set Private"
+msgstr ""
+
+#: admin/class-apft-admin.php:1272
+#: admin/class-apft-admin.php:1272
+#: admin/class-apft-admin.php:1286
+msgid "Settings"
+msgstr ""
+
+#: admin/class-apft-admin.php:193
+msgid "Settings guide"
+msgstr ""
+
+#: admin/class-apft-admin.php:941
+#: admin/partials/apft-admin-options.php:25
+#: admin/partials/apft-admin-options.php:25
+msgid "Settings saved."
+msgstr ""
+
+#: admin/class-apft-admin.php:84
+#: admin/class-apft-admin.php:84
+#: admin/partials/apft-admin-member-info.php:74
+msgid "Sex"
+msgstr ""
+
+#: admin/class-apft-admin.php:149
+#: admin/class-apft-admin.php:149
+#: admin/partials/apft-admin-chart-settings.php:368
+msgid "Shortcode"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:85
+#: admin/partials/apft-admin-options.php:85
+msgid "Shortcode Reference"
+msgstr ""
+
+#: admin/class-apft-admin.php:203
+#: admin/class-apft-admin.php:203
+msgid "Shortcodes"
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:134
+#: admin/partials/apft-admin-options.php:134
+msgid "Show \"Powered by AP Family Trees\" link below charts"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:239
+#: admin/partials/apft-admin-chart-settings.php:239
+msgid "Show 'Make tree root' button in toolbar"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:208
+#: admin/partials/apft-admin-chart-settings.php:208
+msgid "Show birth and death dates in tree boxes"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:83
+msgid "Show birth year"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:89
+msgid "Show death year"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:219
+#: admin/partials/apft-admin-chart-settings.php:219
+msgid "Show gender indicator in tree boxes"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:201
+#: admin/partials/apft-admin-chart-settings.php:201
+msgid "Show only first spouse (for people with multiple marriages)"
+msgstr ""
+
+#: public/js/apft-profile-block.js:128
+msgid "Show photo gallery"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:238
+#: admin/partials/apft-admin-chart-settings.php:238
+msgid "Show profile link in toolbar"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:193
+#: admin/partials/apft-admin-chart-settings.php:193
+msgid "Show profile photos in tree boxes"
+msgstr ""
+
+#: admin/class-apft-admin.php:195
+#: admin/class-apft-admin.php:195
+#: admin/partials/apft-admin-options.php:38
+msgid "Show profile thumbnails in tree"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:200
+#: admin/partials/apft-admin-chart-settings.php:200
+msgid "Show spouse alongside each person"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:191
+#: admin/partials/apft-admin-chart-settings.php:191
+msgid "Show thumbnails"
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:53
+#: admin/partials/apft-admin-family-info.php:53
+#: admin/partials/apft-admin-member-info.php:64
+msgid "Showing all results."
+msgstr ""
+
+#: public/class-apft-public.php:1107
+#: public/class-apft-public.php:1107
+msgid "Sibling"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:175
+#: admin/partials/apft-admin-chart-settings.php:175
+msgid "Side padding"
+msgstr ""
+
+#: admin/class-apft-admin.php:189
+#: admin/class-apft-admin.php:189
+msgid "Site-wide settings that apply to all trees and charts. Individual chart settings (root person, style, date format, etc.) are set per chart on the All Charts page."
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:50
+#: admin/partials/apft-admin-trees.php:50
+msgid "Slug / GEDCOM ID"
+msgstr ""
+
+#: public/js/apft-profile-block.js:119
+msgid "Small photo + name + dates card."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:115
+#: admin/partials/apft-admin-migrate.php:115
+msgid "Some plugins work with GEDCOM files directly. If you used one of these, you already have your data in a portable format - just import the GEDCOM file into AP Family Trees:"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:76
+msgid "Sort order"
+msgstr ""
+
+#: public/class-apft-public.php:1125
+#: public/class-apft-public.php:1125
+#: admin/partials/apft-admin-chart-settings.php:198
+msgid "Spouse"
+msgstr ""
+
+#: public/class-apft-public.php:1119
+#: public/class-apft-public.php:1119
+msgid "Spouse &amp; Children"
+msgstr ""
+
+#: admin/class-apft-admin.php:1773
+msgid "Spouse removed."
+msgstr ""
+
+#: includes/class-apft-chart-types.php:39
+msgid "Starts from a root person and flows downward through generations."
+msgstr ""
+
+#: includes/class-apft-chart-types.php:46
+msgid "Starts from a root person and flows upward through their ancestors."
+msgstr ""
+
+#: admin/class-apft-admin.php:147
+#: admin/class-apft-admin.php:147
+#: admin/partials/apft-admin-chart-settings.php:367
+msgid "Style"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:114
+#: admin/partials/apft-admin-member-edit.php:114
+msgid "Suffix"
+msgstr ""
+
+#: admin/class-apft-admin.php:62
+#: admin/class-apft-admin.php:62
+msgid "Support forums"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:27
+msgid "Surname (A-Z)"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:92
+#: admin/partials/apft-admin-member-edit.php:92
+#: admin/partials/apft-admin-member-add.php:99
+msgid "Surname Prefix"
+msgstr ""
+
+#: admin/class-apft-admin.php:174
+#: admin/class-apft-admin.php:174
+msgid "TNG and GedShow"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:32
+msgid "Text"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:134
+#: admin/partials/apft-admin-custom-fields.php:134
+msgid "Text (single line)"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:33
+msgid "Textarea"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:135
+#: admin/partials/apft-admin-custom-fields.php:135
+msgid "Textarea (multi-line)"
+msgstr ""
+
+#: includes/class-apft-import.php:74
+msgid "The GEDCOM file appears to be empty or invalid."
+msgstr ""
+
+#: admin/class-apft-admin.php:116
+#: admin/class-apft-admin.php:116
+msgid "The GEDCOM reference of the husband or first parent (e.g. I0045). This links to the corresponding member record. Blank means the GEDCOM source did not record a husband for this family."
+msgstr ""
+
+#: admin/class-apft-admin.php:118
+#: admin/class-apft-admin.php:118
+msgid "The GEDCOM reference of the wife or second parent. Blank if not recorded."
+msgstr ""
+
+#: admin/class-apft-admin.php:146
+#: admin/class-apft-admin.php:146
+#: admin/partials/apft-admin-chart-settings.php:366
+msgid "The GEDCOM tree this chart displays."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:98
+#: admin/partials/apft-admin-migrate.php:98
+msgid "The Genealogical Tree plugin (wordpress.org/plugins/genealogical-tree/) stores members and families as WordPress custom post types. A migration tool for this plugin is in development."
+msgstr ""
+
+#: admin/class-apft-admin.php:148
+#: admin/class-apft-admin.php:148
+msgid "The chart layout (e.g. Descendant). Different styles arrange the tree differently. More styles may be added in future versions."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:367
+msgid "The chart layout style (e.g. Descendant). Controls how the tree is arranged visually."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:145
+#: admin/partials/apft-admin-chart-settings.php:145
+msgid "The database ID (apft_people.id). Leave blank to auto-detect."
+msgstr ""
+
+#: admin/partials/apft-admin-export.php:78
+#: admin/partials/apft-admin-export.php:78
+msgid "The exported file includes all people, families, events, and notes. Living person privacy flags are preserved in the exported file."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:66
+#: admin/partials/apft-admin-migrate.php:66
+msgid "The migration is safe to run more than once."
+msgstr ""
+
+#: admin/class-apft-admin.php:204
+#: admin/class-apft-admin.php:204
+msgid "The shortcode reference at the bottom of the Options page lists all available shortcodes. The most common is the chart shortcode generated automatically on the All Charts page."
+msgstr ""
+
+#: admin/class-apft-admin.php:122
+#: admin/class-apft-admin.php:122
+msgid "The unique family identifier from the source GEDCOM file (e.g. F0012). Used internally to link children to their parents."
+msgstr ""
+
+#: admin/class-apft-admin.php:93
+#: admin/class-apft-admin.php:93
+msgid "The unique person identifier from the source GEDCOM file (e.g. I0045). Used internally to link family relationships. Also shown in the Reference section of the member edit form."
+msgstr ""
+
+#: admin/class-apft-admin.php:175
+#: admin/class-apft-admin.php:175
+msgid "These plugins work with GEDCOM files directly. Export a GEDCOM from the source software and import it into AP Family Trees - no migration tool needed."
+msgstr ""
+
+#: admin/class-apft-admin.php:1790
+msgid "This family does not belong to this member."
+msgstr ""
+
+#: admin/class-apft-admin.php:106
+#: admin/class-apft-admin.php:106
+msgid "This page lists every family unit in the selected tree. A family record represents the relationship between two parents and their children. Family records are created from the FAM records in your GEDCOM file."
+msgstr ""
+
+#: admin/class-apft-admin.php:72
+#: admin/class-apft-admin.php:72
+msgid "This page lists every individual person record in the selected tree. Member records are created automatically when a GEDCOM file is imported, and can be edited individually using the Edit action."
+msgstr ""
+
+#: admin/class-apft-admin.php:1817
+msgid "This person is already a child in this family."
+msgstr ""
+
+#: admin/class-apft-admin.php:1682
+msgid "This person is already linked to that father."
+msgstr ""
+
+#: admin/class-apft-admin.php:1685
+msgid "This person is already linked to that mother."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:127
+#: admin/partials/apft-admin-migrate.php:127
+msgid "This plugin uses standard WordPress posts. A migration tool may be added in a future release."
+msgstr ""
+
+#: public/class-apft-public.php:178
+#: public/class-apft-public.php:178
+#: public/class-apft-public.php:1429
+msgid "This record is private."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:66
+#: admin/partials/apft-admin-member-edit.php:66
+msgid "This updates only when you click Update Member below."
+msgstr ""
+
+#: admin/partials/apft-admin-options.php:51
+#: admin/partials/apft-admin-options.php:51
+msgid "Thumbnail (150px)"
+msgstr ""
+
+#: admin/class-apft-admin.php:197
+#: admin/class-apft-admin.php:197
+#: admin/partials/apft-admin-options.php:48
+msgid "Thumbnail size"
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:143
+#: admin/partials/apft-admin-display.php:143
+msgid "Tip:"
+msgstr ""
+
+#: admin/class-apft-admin.php:74
+#: admin/class-apft-admin.php:74
+msgid "Tip: re-importing a GEDCOM file will overwrite any manual edits made to member records. Make corrections in your genealogy software and re-import, or edit here and do not re-import."
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:68
+#: admin/partials/apft-admin-import.php:68
+msgid "Tips for a successful import"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:107
+#: admin/partials/apft-admin-member-edit.php:107
+msgid "Title / Prefix"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:68
+#: includes/class-apft-search-widget.php:68
+msgid "Title:"
+msgstr ""
+
+#: admin/class-apft-admin.php:137
+#: admin/class-apft-admin.php:137
+msgid "To display a chart: copy its shortcode and paste it into any page, post, or widget area that supports blocks or classic editor shortcodes."
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:235
+#: admin/partials/apft-admin-chart-settings.php:235
+msgid "Toolbar"
+msgstr ""
+
+#: admin/partials/apft-admin-page-header.php:41
+#: admin/partials/apft-admin-page-header.php:41
+msgid "Tools for Family History"
+msgstr ""
+
+#: admin/class-apft-admin.php:145
+#: admin/class-apft-admin.php:145
+#: admin/partials/apft-admin-chart-settings.php:97
+msgid "Tree"
+msgstr ""
+
+#: admin/class-apft-admin.php:1114
+msgid "Tree and field label are required."
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:28
+#: admin/partials/apft-admin-trees.php:28
+msgid "Tree deleted."
+msgstr ""
+
+#: admin/partials/apft-admin-import.php:36
+#: admin/partials/apft-admin-import.php:36
+msgid "Tree name"
+msgstr ""
+
+#: admin/class-apft-admin.php:1430
+#: admin/class-apft-admin.php:1493
+#: includes/class-apft-exporter.php:112
+msgid "Tree not found."
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:58
+#: admin/partials/apft-admin-custom-fields.php:58
+msgid "Tree:"
+msgstr ""
+
+#: admin/class-apft-admin.php:170
+#: admin/class-apft-admin.php:170
+msgid "TreePress"
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:81
+#: admin/partials/apft-admin-migrate.php:81
+msgid "TreePress must be installed (active or inactive) with existing member and family posts for migration to work."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:41
+#: admin/partials/apft-admin-migrate.php:41
+msgid "TreePress stored family trees as WordPress custom post types. This tool reads those posts and converts them into AP Family Trees's relational database."
+msgstr ""
+
+#: admin/class-apft-admin.php:1262
+#: admin/class-apft-admin.php:1262
+#: admin/partials/apft-admin-migrate.php:49
+msgid "Trees"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:223
+#: admin/partials/apft-admin-member-edit.php:223
+#: admin/partials/apft-admin-custom-fields.php:79
+msgid "Type"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:273
+msgid "Type a name to find and exclude&hellip;"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:35
+#: admin/partials/apft-admin-custom-fields.php:137
+#: admin/partials/apft-admin-custom-fields.php:137
+msgid "URL"
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:65
+msgid "Unique family identifier from the source GEDCOM file (e.g. F0012). Used internally to link children to their parents."
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:78
+msgid "Unique person identifier from the source GEDCOM file (e.g. I0045). Used internally to link family relationships."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:18
+#: admin/partials/apft-admin-trees.php:91
+#: admin/partials/apft-admin-member-add.php:20
+msgid "Unknown"
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:104
+msgid "Unset Private"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:364
+msgid "Update Member"
+msgstr ""
+
+#: admin/class-apft-admin.php:1287
+#: admin/class-apft-admin.php:1287
+msgid "Upgrade"
+msgstr ""
+
+#: admin/partials/apft-admin-account.php:24
+#: admin/partials/apft-admin-account.php:24
+#: admin/partials/apft-admin-export.php:33
+msgid "Upgrade to Pro or Pro+"
+msgstr ""
+
+#: admin/partials/apft-admin-trees.php:22
+#: admin/partials/apft-admin-trees.php:22
+msgid "Upgrade to Pro or Pro+ for multiple trees"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:48
+#: admin/partials/apft-admin-custom-fields.php:48
+msgid "Upgrade to define extra data fields on person records."
+msgstr ""
+
+#: admin/partials/apft-admin-export.php:29
+#: admin/partials/apft-admin-export.php:29
+msgid "Upgrade to export your tree as a GEDCOM 5.5.1 file, compatible with Ancestry, MacFamilyTree, Gramps, and other genealogy software."
+msgstr ""
+
+#: admin/class-apft-admin.php:1005
+msgid "Upload failed."
+msgstr ""
+
+#: admin/partials/apft-admin-display.php:146
+#: admin/partials/apft-admin-display.php:146
+msgid "Use %s to create and save custom chart views for different branches or research focuses."
+msgstr ""
+
+#: admin/class-apft-admin.php:320
+msgid "Use This Photo"
+msgstr ""
+
+#: public/js/apft-profile-block.js:160
+msgid "Use shortcode attributes border=\"#hex\" and background=\"#hex\" to set colours."
+msgstr ""
+
+#: admin/class-apft-admin.php:73
+#: admin/class-apft-admin.php:73
+msgid "Use the tree selector to switch between trees. If only one tree is imported the list loads automatically."
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:369
+#: admin/partials/apft-admin-member-edit.php:369
+msgid "View Profile"
+msgstr ""
+
+#: public/class-apft-public.php:774
+msgid "View family tree"
+msgstr ""
+
+#: public/class-apft-public.php:767
+msgid "View information"
+msgstr ""
+
+#: admin/class-apft-admin.php:1270
+#: admin/class-apft-admin.php:1270
+#: admin/partials/apft-admin-display.php:125
+msgid "View members"
+msgstr ""
+
+#: admin/class-apft-admin.php:326
+msgid "View trees"
+msgstr ""
+
+#: public/class-apft-public.php:1069
+#: public/class-apft-public.php:1069
+msgid "Vital Records"
+msgstr ""
+
+#: admin/class-apft-admin.php:196
+#: admin/class-apft-admin.php:196
+msgid "When enabled, a profile photo appears in each person box on the chart if one has been uploaded. Photos are added via the member edit form."
+msgstr ""
+
+#: admin/class-apft-admin.php:202
+#: admin/class-apft-admin.php:202
+msgid "When enabled, every person imported from a GEDCOM file is marked private until you explicitly make them public. Useful if you want to review records before publishing."
+msgstr ""
+
+#: admin/js/apft-search-block.js:68
+msgid "Widget Title"
+msgstr ""
+
+#: admin/partials/apft-admin-family-info.php:63
+#: admin/partials/apft-admin-family-info.php:63
+msgid "Wife"
+msgstr ""
+
+#: admin/class-apft-admin.php:117
+#: admin/class-apft-admin.php:117
+msgid "Wife (personID)"
+msgstr ""
+
+#: public/class-apft-public.php:969
+msgid "Will"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:211
+#: admin/partials/apft-admin-chart-settings.php:211
+msgid "Year only"
+msgstr ""
+
+#: admin/partials/apft-admin-member-info.php:77
+msgid "Yes means personal details are hidden on the public tree. Set automatically by the year cutoff in Options, or toggled manually on the member edit form."
+msgstr ""
+
+#: admin/class-apft-admin.php:91
+#: admin/class-apft-admin.php:91
+msgid "Yes means this person is flagged as potentially living and their personal details are hidden on the public tree. The flag is set automatically based on the living person year cutoff in Options, and can be toggled manually in the member edit form."
+msgstr ""
+
+#: admin/partials/apft-admin-migrate.php:123
+#: admin/partials/apft-admin-migrate.php:123
+msgid "You already have a GEDCOM file. Import it into AP Family Trees directly."
+msgstr ""
+
+#: admin/class-apft-admin.php:136
+#: admin/class-apft-admin.php:136
+msgid "You can create as many charts as you like from the same tree, each with different settings. For example, one chart showing the full tree and a second starting from a different ancestor."
+msgstr ""
+
+#: admin/class-apft-admin.php:1397
+#: admin/class-apft-admin.php:1397
+msgid "You do not have permission to add members."
+msgstr ""
+
+#: admin/class-apft-admin.php:528
+#: admin/class-apft-admin.php:528
+msgid "You do not have permission to edit members."
+msgstr ""
+
+#: public/class-apft-public.php:2472
+#: public/class-apft-public.php:2472
+msgid "You do not have permission to preview charts."
+msgstr ""
+
+#: public/class-apft-public.php:2555
+#: public/class-apft-public.php:2555
+msgid "apft-member-index: specify tree=\"your-tree-slug\""
+msgstr ""
+
+#: public/class-apft-public.php:2721
+#: public/class-apft-public.php:2721
+msgid "b.%s"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:112
+msgid "birth"
+msgstr ""
+
+#: public/js/apft-profile-block.js:174
+msgid "compact card"
+msgstr ""
+
+#: public/class-apft-public.php:2724
+#: public/class-apft-public.php:2724
+msgid "d.%s"
+msgstr ""
+
+#: public/js/apft-member-index-block.js:113
+msgid "death"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:322
+msgid "e.g. 14 JAN 1842"
+msgstr ""
+
+#: admin/partials/apft-admin-member-add.php:141
+msgid "e.g. 14 JAN 1923"
+msgstr ""
+
+#: admin/partials/apft-admin-member-add.php:156
+msgid "e.g. 3 MAR 1987"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:109
+#: admin/partials/apft-admin-member-edit.php:109
+msgid "e.g. Dr., Rev., Sir"
+msgstr ""
+
+#: admin/partials/apft-admin-chart-settings.php:90
+msgid "e.g. James I Descendants"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:116
+#: admin/partials/apft-admin-member-edit.php:116
+msgid "e.g. Jr., Sr., III"
+msgstr ""
+
+#: admin/partials/apft-admin-custom-fields.php:128
+msgid "e.g. Military Service"
+msgstr ""
+
+#: admin/partials/apft-admin-member-edit.php:94
+#: admin/partials/apft-admin-member-edit.php:94
+#: admin/partials/apft-admin-member-add.php:103
+msgid "e.g. van, de, von"
+msgstr ""
+
+#: public/js/apft-profile-block.js:175
+msgid "full profile"
+msgstr ""
+
+#: public/js/apft-profile-block.js:176
+msgid "no gallery"
+msgstr ""
+
+#: public/class-apft-public.php:2526
+#: public/class-apft-public.php:2526
+msgid "requires a Pro Plus licence."
+msgstr ""
+
+#: admin/js/apft-chart-block.js:30
+msgid "— Select chart —"
+msgstr ""
+
+#: includes/class-apft-search-widget.php:82
+#: includes/class-apft-search-widget.php:82
+#: admin/js/apft-search-block.js:32
+msgid "— Select tree —"
+msgstr ""

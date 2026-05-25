@@ -1,0 +1,1556 @@
+/**
+ * AP Family Trees - Brand Administration Styles
+ *
+ * Applies the AncestorPress brand system (Ink, Paper, Verdant, Stone, Amber)
+ * to all plugin admin pages. Loaded only on AncestorPress screens via
+ * APFT_Admin::enqueue_brand_styles().
+ *
+ * Colour palette:
+ *   Ink:     #1A1A18  primary near-black
+ *   Paper:   #F4F2EC  warm off-white background
+ *   Verdant: #2F4A3F  deep forest green, primary brand colour
+ *   Stone:   #6B6E6C  muted grey, supporting use
+ *   Amber:   #C4831A  accent - CTAs, highlights, badges only
+ *
+ * Typography:
+ *   Headings: Libre Baskerville Bold (loaded via Google Fonts)
+ *   UI:       Inter Regular / Medium
+ */
+
+/* ── Variables ─────────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin {
+    --apft-ink:        #1A1A18;
+    --apft-paper:      #F4F2EC;
+    --apft-verdant:    #2F4A3F;
+    --apft-stone:      #6B6E6C;
+    --apft-amber:      #C4831A;
+    --apft-border:     rgba(26, 26, 24, 0.10);
+    --apft-border-med: rgba(26, 26, 24, 0.18);
+    --apft-white:      #ffffff;
+}
+
+/* ── Page wrapper ───────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin {
+    background: var(--apft-paper);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--apft-ink);
+}
+
+/* ── Plugin header ──────────────────────────────────────────────────────────── */
+
+.apft-plugin-header {
+    background: var(--apft-ink);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 2px solid var(--apft-amber);
+    /* Fill the wrap's natural width exactly - no breakout.
+       WordPress .wrap has margin: 10px 20px 0 2px so pulling to
+       its edges gives consistent equal alignment with all page content. */
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: -10px;
+    margin-bottom: 24px;
+    padding: 0 22px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Inter', sans-serif;
+}
+
+.apft-ph-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.apft-ph-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--apft-verdant);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+}
+
+.apft-ph-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.apft-ph-wordmark {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--apft-paper);
+    letter-spacing: -0.02em;
+    display: block;
+}
+
+.apft-ph-tagline {
+    font-size: 9px;
+    color: rgba(244, 242, 236, 0.60);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: block;
+}
+
+.apft-ph-plan {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+}
+
+.apft-ph-plan-label {
+    color: rgba(244, 242, 236, 0.70);
+}
+
+.apft-ph-plan-unlimited {
+    color: var(--apft-amber);
+    font-weight: 500;
+}
+
+.apft-ph-help {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(244, 242, 236, 0.65);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border: 1px solid rgba(244, 242, 236, 0.22);
+    border-radius: 3px;
+    cursor: pointer;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.15s;
+}
+
+.apft-ph-help:hover {
+    color: var(--apft-paper);
+    border-color: rgba(244, 242, 236, 0.45);
+    background: rgba(244, 242, 236, 0.07);
+}
+
+.apft-ph-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.apft-ph-upgrade {
+    color: var(--apft-amber);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.apft-ph-upgrade:hover {
+    text-decoration: underline;
+    color: var(--apft-amber);
+}
+
+/* ── Page heading ───────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .wp-heading-inline {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--apft-ink);
+    letter-spacing: -0.025em;
+}
+
+.wrap.apft-admin .wp-header-end {
+    margin-bottom: 16px;
+    border-top-color: var(--apft-border-med);
+}
+
+.wrap.apft-admin h2 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    color: var(--apft-ink);
+    letter-spacing: -0.02em;
+}
+
+/* ── Postboxes (cards) ──────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .postbox {
+    border: 1px solid var(--apft-border-med);
+    border-radius: 5px;
+    box-shadow: none;
+    background: var(--apft-white);
+}
+
+.wrap.apft-admin .postbox .postbox-header {
+    background: var(--apft-verdant);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    padding: 0;
+    min-height: 0;
+}
+
+.wrap.apft-admin .postbox .postbox-header h2.hndle {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--apft-paper);
+    letter-spacing: -0.01em;
+    padding: 10px 16px;
+    cursor: default;
+    width: 100%;
+}
+
+.wrap.apft-admin .postbox .postbox-header .hndle-settings {
+    display: none;
+}
+
+.wrap.apft-admin .postbox .inside {
+    padding: 16px;
+    margin: 0;
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin table.widefat,
+.wrap.apft-admin .apft-data-table {
+    border: none;
+    box-shadow: none;
+    background: var(--apft-white);
+}
+
+.wrap.apft-admin table.widefat th,
+.wrap.apft-admin .apft-data-table th {
+    background: var(--apft-paper);
+    color: var(--apft-stone);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 9px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--apft-border-med);
+    white-space: nowrap;
+}
+
+.wrap.apft-admin table.widefat th abbr,
+.wrap.apft-admin .apft-data-table th abbr {
+    text-decoration: underline dotted;
+    text-underline-offset: 2px;
+    cursor: help;
+}
+
+.wrap.apft-admin table.widefat td,
+.wrap.apft-admin .apft-data-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(26, 26, 24, 0.05);
+    color: var(--apft-ink);
+    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+    vertical-align: middle;
+    background: transparent;
+}
+
+.wrap.apft-admin table.widefat tr:last-child td,
+.wrap.apft-admin .apft-data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.wrap.apft-admin table.widefat tr:hover td,
+.wrap.apft-admin .apft-data-table tr:hover td {
+    background: rgba(47, 74, 63, 0.03);
+}
+
+/* ── GEDCOM reference monospace chips ───────────────────────────────────────── */
+
+.wrap.apft-admin .apft-gedcom-ref {
+    font-family: monospace;
+    font-size: 10px;
+    color: var(--apft-stone);
+    background: var(--apft-paper);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--apft-border);
+}
+
+/* ── Living person dot ──────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-living-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--apft-amber);
+    vertical-align: middle;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .button-primary,
+.wrap.apft-admin input[type="submit"].button-primary {
+    background: var(--apft-verdant);
+    border-color: var(--apft-verdant);
+    color: var(--apft-paper);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    text-shadow: none;
+    box-shadow: none;
+    border-radius: 4px;
+}
+
+.wrap.apft-admin .button-primary:hover,
+.wrap.apft-admin input[type="submit"].button-primary:hover {
+    background: #243d33;
+    border-color: #243d33;
+    color: var(--apft-paper);
+    box-shadow: none;
+}
+
+.wrap.apft-admin .button-primary:focus,
+.wrap.apft-admin input[type="submit"].button-primary:focus {
+    box-shadow: 0 0 0 2px rgba(47, 74, 63, 0.35);
+    border-color: var(--apft-verdant);
+    outline: none;
+}
+
+.wrap.apft-admin .button-secondary {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    border-radius: 4px;
+    background: transparent;
+    border-color: var(--apft-border-med);
+    color: var(--apft-ink);
+}
+
+.wrap.apft-admin .button-secondary:hover {
+    background: rgba(26, 26, 24, 0.04);
+    border-color: var(--apft-stone);
+    color: var(--apft-ink);
+}
+
+/* ── Form inputs ─────────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin input[type="text"],
+.wrap.apft-admin input[type="number"],
+.wrap.apft-admin input[type="email"],
+.wrap.apft-admin input[type="url"],
+.wrap.apft-admin input[type="search"],
+.wrap.apft-admin input[type="file"],
+.wrap.apft-admin select,
+.wrap.apft-admin textarea {
+    font-family: 'Inter', sans-serif;
+    border-color: var(--apft-border-med);
+    background: var(--apft-white);
+    color: var(--apft-ink);
+    border-radius: 4px;
+}
+
+.wrap.apft-admin input[type="text"]:focus,
+.wrap.apft-admin input[type="number"]:focus,
+.wrap.apft-admin select:focus,
+.wrap.apft-admin textarea:focus {
+    border-color: var(--apft-verdant);
+    box-shadow: 0 0 0 2px rgba(47, 74, 63, 0.15);
+    outline: none;
+}
+
+.wrap.apft-admin .form-table th {
+    color: var(--apft-ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.wrap.apft-admin .form-table .description,
+.wrap.apft-admin p.description {
+    color: var(--apft-stone);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+}
+
+/* ── Filter bar ──────────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: var(--apft-white);
+    border: 1px solid var(--apft-border-med);
+    border-radius: 5px;
+}
+
+.wrap.apft-admin .apft-filter-bar select,
+.wrap.apft-admin .apft-filter-bar input[type="text"],
+.wrap.apft-admin .apft-filter-bar input[type="search"] {
+    font-size: 11px;
+    padding: 5px 8px;
+    background: var(--apft-paper);
+}
+
+.wrap.apft-admin .apft-filter-bar select {
+    min-width: 180px;
+}
+
+.wrap.apft-admin .apft-filter-count {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--apft-stone);
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Notices ─────────────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-notice-verdant {
+    background: rgba(47, 74, 63, 0.07);
+    border: none;
+    border-left: 3px solid var(--apft-verdant);
+    border-radius: 0 4px 4px 0;
+    padding: 9px 14px;
+    font-size: 11px;
+    color: var(--apft-verdant);
+    font-weight: 500;
+    margin-bottom: 14px;
+    box-shadow: none;
+}
+
+.wrap.apft-admin .apft-notice-amber {
+    background: rgba(196, 131, 26, 0.08);
+    border: none;
+    border-left: 3px solid var(--apft-amber);
+    border-radius: 0 4px 4px 0;
+    padding: 9px 14px;
+    font-size: 11px;
+    color: #7a5410;
+    margin-bottom: 14px;
+    box-shadow: none;
+}
+
+/* ── Section dividers ────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 14px;
+}
+
+.wrap.apft-admin .apft-section-divider span {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--apft-stone);
+    white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.apft-admin .apft-section-divider hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid var(--apft-border-med);
+    margin: 0;
+}
+
+/* ── Migration Tools specifics ───────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-migrate-summary.widefat {
+    width: auto;
+    margin-bottom: 16px;
+}
+
+.wrap.apft-admin .apft-migrate-summary th,
+.wrap.apft-admin .apft-migrate-summary td {
+    text-align: center;
+    padding: 8px 20px;
+}
+
+.wrap.apft-admin .apft-migration-stat-grid {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    max-width: 360px;
+}
+
+.wrap.apft-admin .apft-migration-stat {
+    flex: 1;
+    background: var(--apft-paper);
+    border: 1px solid var(--apft-border-med);
+    border-radius: 5px;
+    padding: 10px 12px;
+    text-align: center;
+}
+
+.wrap.apft-admin .apft-migration-stat .n {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--apft-ink);
+    display: block;
+    line-height: 1.2;
+}
+
+.wrap.apft-admin .apft-migration-stat .l {
+    font-size: 9px;
+    color: var(--apft-stone);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Action links in tables ──────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-action-edit {
+    color: var(--apft-verdant);
+    font-weight: 500;
+    font-size: 11px;
+}
+
+.wrap.apft-admin .apft-action-edit:hover {
+    color: #243d33;
+}
+
+.wrap.apft-admin .apft-action-delete {
+    color: #b33;
+    font-size: 11px;
+}
+
+/* ── Member edit save bar ────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-save-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--apft-border-med);
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.wrap.apft-admin .apft-save-bar .apft-ref-meta {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--apft-stone);
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Checkbox rows ───────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin input[type="checkbox"] {
+    accent-color: var(--apft-verdant);
+}
+
+/* ── Navigation tabs (Migration Tools) ──────────────────────────────────────── */
+
+.wrap.apft-admin .nav-tab-wrapper {
+    border-bottom-color: var(--apft-border-med);
+    background: transparent;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.wrap.apft-admin .nav-tab {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--apft-stone);
+    border-color: transparent;
+    background: transparent;
+    margin-bottom: -1px;
+}
+
+.wrap.apft-admin .nav-tab:hover {
+    color: var(--apft-ink);
+    background: transparent;
+}
+
+.wrap.apft-admin .nav-tab-active,
+.wrap.apft-admin .nav-tab-active:hover {
+    color: var(--apft-verdant);
+    border-bottom-color: var(--apft-verdant);
+    background: transparent;
+}
+
+/* ── Upgrade badge (Unlimited) ───────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-unlimited-badge {
+    display: inline-block;
+    background: var(--apft-amber);
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Tab content padding ─────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-tab-content {
+    padding-top: 18px;
+}
+
+/* ── Hide the WordPress native Help button ───────────────────────────────────
+   Our plugin header provides a Help button that opens the same panel.
+   Hiding the native WP button prevents duplication. Loaded only on
+   AncestorPress screens via enqueue_brand_styles(). */
+#contextual-help-link-wrap {
+    display: none !important;
+}
+
+/* ── Section cards ────────────────────────────────────────────────────────────
+   Clean white bordered cards. Section headings (.apft-section-heading) sit
+   above the card as plain h2 elements - no Verdant header bar inside the card.
+   Postboxes (Edit Member etc.) keep their Verdant header treatment separately. */
+
+.wrap.apft-admin .apft-section-card {
+    background: var(--apft-white);
+    border: 1px solid var(--apft-border-med);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.wrap.apft-admin .apft-table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.wrap.apft-admin .apft-section-heading {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--apft-ink);
+    letter-spacing: -0.02em;
+    margin: 20px 0 10px;
+}
+
+.wrap.apft-admin .apft-section-card .form-table {
+    margin: 0;
+}
+
+.wrap.apft-admin .apft-section-card .form-table th {
+    padding-left: 0;
+    width: 160px;
+}
+
+.wrap.apft-admin .apft-section-card .form-table tr {
+    border-bottom: 1px solid rgba(26,26,24,0.06);
+}
+
+.wrap.apft-admin .apft-section-card .form-table tr:last-child {
+    border-bottom: none;
+}
+
+/* ── Intro card (icon + description) ─────────────────────────────────────── */
+
+.wrap.apft-admin .apft-intro-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--apft-white);
+    border: 1px solid var(--apft-border-med);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+.wrap.apft-admin .apft-intro-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--apft-verdant);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.wrap.apft-admin .apft-intro-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--apft-stone);
+    line-height: 1.6;
+}
+
+/* ── Stacked field layout ────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-field-group {
+    margin-bottom: 18px;
+}
+
+.wrap.apft-admin .apft-field-group:last-of-type {
+    margin-bottom: 0;
+}
+
+.wrap.apft-admin .apft-field-label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--apft-ink);
+    margin-bottom: 6px;
+}
+
+.wrap.apft-admin .apft-field-input {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    padding: 7px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    border: 1px solid var(--apft-border-med);
+    border-radius: 4px;
+    background: var(--apft-white);
+    color: var(--apft-ink);
+}
+
+.wrap.apft-admin .apft-field-input:focus {
+    border-color: var(--apft-verdant);
+    box-shadow: 0 0 0 2px rgba(47,74,63,0.15);
+    outline: none;
+}
+
+.wrap.apft-admin input.apft-file-input {
+    display: block;
+    max-width: 480px;
+    padding: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    border: 1px solid var(--apft-border-med);
+    border-radius: 4px;
+    background: var(--apft-white);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.wrap.apft-admin .apft-field-desc {
+    font-size: 11px;
+    color: var(--apft-stone);
+    margin: 5px 0 0;
+}
+
+/* ── Button with icon ────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-btn-upload {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ── Tips card ────────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-tips-card {
+    background: var(--apft-paper);
+    border: 1px solid var(--apft-border-med);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-top: 16px;
+}
+
+.wrap.apft-admin .apft-tips-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.wrap.apft-admin .apft-tips-circle-i {
+    width: 22px;
+    height: 22px;
+    background: var(--apft-verdant);
+    color: var(--apft-paper);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.wrap.apft-admin .apft-tips-card-title {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--apft-ink);
+    letter-spacing: -0.01em;
+}
+
+.wrap.apft-admin .apft-tips-check-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wrap.apft-admin .apft-tips-check-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    font-size: 12px;
+    color: var(--apft-stone);
+    margin-bottom: 7px;
+    line-height: 1.5;
+}
+
+.wrap.apft-admin .apft-tips-check-list li::before {
+    content: '\2713';
+    color: var(--apft-verdant);
+    font-weight: 700;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* ── Nav tabs: increase specificity to override WP defaults ──────────────── */
+
+#wpbody .wrap.apft-admin .nav-tab-wrapper .nav-tab-active,
+#wpbody .wrap.apft-admin .nav-tab-wrapper .nav-tab-active:hover {
+    color: var(--apft-verdant);
+    border-bottom: 2px solid var(--apft-verdant);
+    background: transparent;
+    outline: none;
+}
+
+/* ── All Members filter bar ──────────────────────────────────────────────── */
+
+.wrap.apft-admin form.apft-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--apft-white);
+    border: 1px solid var(--apft-border-med);
+    border-radius: 5px;
+    margin-bottom: 8px !important;
+}
+
+.wrap.apft-admin form.apft-filter-bar select,
+.wrap.apft-admin form.apft-filter-bar input[type="search"],
+.wrap.apft-admin form.apft-filter-bar input[type="text"] {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    padding: 5px 9px;
+    border-color: var(--apft-border-med);
+    background: var(--apft-paper);
+    color: var(--apft-ink);
+    border-radius: 4px;
+}
+
+/* ── Charts: table inside section card ───────────────────────────────────── */
+
+.wrap.apft-admin .apft-section-card .wp-list-table.widefat {
+    border: none;
+    border-radius: 0;
+    margin: 0;
+}
+
+/* ── Filter card ─────────────────────────────────────────────────────────────
+   Replaces the old .apft-filter-bar. Labels sit above each field. */
+
+.wrap.apft-admin .apft-filter-card {
+    background: var(--apft-white);
+    border: 1px solid var(--apft-border-med);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.wrap.apft-admin .apft-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.wrap.apft-admin .apft-filter-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--apft-ink);
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.apft-admin .apft-filter-field select {
+    min-width: 200px;
+    padding: 7px 10px;
+    font-size: 12px;
+    border: 1px solid var(--apft-border-med);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    background: var(--apft-white);
+    color: var(--apft-ink);
+}
+
+.wrap.apft-admin .apft-filter-search {
+    flex: 1;
+}
+
+.wrap.apft-admin .apft-search-wrap {
+    position: relative;
+}
+
+.wrap.apft-admin .apft-search-wrap svg {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--apft-stone);
+    pointer-events: none;
+}
+
+.wrap.apft-admin .apft-search-wrap input {
+    width: 100%;
+    padding: 7px 10px 7px 30px;
+    font-size: 12px;
+    border: 1px solid var(--apft-border-med);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    background: var(--apft-white);
+    color: var(--apft-ink);
+    box-sizing: border-box;
+}
+
+.wrap.apft-admin .apft-filter-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+/* ── Count row ───────────────────────────────────────────────────────────────
+   Icon circle + "X found" summary line. */
+
+.wrap.apft-admin .apft-count-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.wrap.apft-admin .apft-count-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(47, 74, 63, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--apft-verdant);
+}
+
+.wrap.apft-admin .apft-count-strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--apft-ink);
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.apft-admin .apft-count-sub {
+    font-size: 12px;
+    color: var(--apft-stone);
+    margin-left: 6px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Page title action button (primary style) ────────────────────────────── */
+
+.wrap.apft-admin a.page-title-action.apft-btn-primary {
+    background: var(--apft-verdant);
+    border: 1px solid var(--apft-verdant);
+    color: var(--apft-paper);
+    text-shadow: none;
+    box-shadow: none;
+    border-radius: 4px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    vertical-align: middle;
+}
+
+.wrap.apft-admin a.page-title-action.apft-btn-primary:hover {
+    background: #243d33;
+    border-color: #243d33;
+    color: var(--apft-paper);
+}
+
+/* ── Options cards ───────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-options-card {
+    background: var(--apft-white);
+    border: 1px solid var(--apft-border-med);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.wrap.apft-admin .apft-options-section-title {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--apft-ink);
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--apft-border);
+}
+
+.wrap.apft-admin .apft-options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--apft-border);
+    gap: 20px;
+}
+
+.wrap.apft-admin .apft-options-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.wrap.apft-admin .apft-options-label-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.wrap.apft-admin .apft-options-label {
+    font-size: 13px;
+    color: var(--apft-ink);
+    font-family: 'Inter', sans-serif;
+    display: block;
+}
+
+.wrap.apft-admin .apft-options-desc {
+    font-size: 11px;
+    color: var(--apft-stone);
+    margin-top: 3px;
+    display: block;
+    line-height: 1.5;
+}
+
+/* ── Toggle switch ───────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-toggle {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.wrap.apft-admin .apft-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.wrap.apft-admin .apft-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #ccc;
+    border-radius: 24px;
+    transition: background 0.25s;
+}
+
+.wrap.apft-admin .apft-toggle-slider::before {
+    position: absolute;
+    content: '';
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.25s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.wrap.apft-admin .apft-toggle input:checked + .apft-toggle-slider {
+    background: var(--apft-verdant);
+}
+
+.wrap.apft-admin .apft-toggle input:checked + .apft-toggle-slider::before {
+    transform: translateX(20px);
+}
+
+.wrap.apft-admin .apft-toggle input:focus + .apft-toggle-slider {
+    box-shadow: 0 0 0 2px rgba(47, 74, 63, 0.3);
+}
+
+/* ── Shortcode reference rows ─────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-shortcode-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--apft-border);
+}
+
+.wrap.apft-admin .apft-shortcode-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.wrap.apft-admin .apft-shortcode-label {
+    font-size: 12px;
+    color: var(--apft-stone);
+    min-width: 200px;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.apft-admin .apft-shortcode-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+}
+
+.wrap.apft-admin input.apft-shortcode-input {
+    flex: 1;
+    font-family: monospace;
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--apft-border-med);
+    border-radius: 4px;
+    background: var(--apft-paper);
+    color: var(--apft-ink);
+    cursor: text;
+}
+
+.wrap.apft-admin .apft-copy-btn {
+    background: transparent;
+    border: 1px solid var(--apft-border-med);
+    border-radius: 4px;
+    padding: 5px 7px;
+    cursor: pointer;
+    color: var(--apft-stone);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+
+.wrap.apft-admin .apft-copy-btn:hover {
+    border-color: var(--apft-verdant);
+    color: var(--apft-verdant);
+}
+
+/* ── Freemius page header (appears via admin_notices) ─────────────────────── */
+
+.apft-freemius-header {
+    --apft-ink:     #1A1A18;
+    --apft-paper:   #F4F2EC;
+    --apft-verdant: #2F4A3F;
+    --apft-stone:   #6B6E6C;
+    --apft-amber:   #C4831A;
+    margin: -5px -20px 0;
+}
+
+.apft-freemius-header .apft-plugin-header {
+    width: 100%;
+    margin: 0;
+}
+
+/* ── Dashboard ────────────────────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-dashboard-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.wrap.apft-admin .apft-dashboard-title {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--apft-ink);
+    letter-spacing: -0.03em;
+    margin: 0;
+}
+
+.wrap.apft-admin .apft-btn-lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 20px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+/* Tree overview card */
+.wrap.apft-admin .apft-tree-overview-card {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.wrap.apft-admin .apft-tree-overview-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    flex: 2;
+}
+
+.wrap.apft-admin .apft-tree-overview-identity > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.wrap.apft-admin .apft-tree-overview-name {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 17px;
+    color: var(--apft-ink);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+.wrap.apft-admin .apft-tree-overview-date {
+    font-size: 11px;
+    color: var(--apft-stone);
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.apft-admin .apft-tree-overview-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 20px 24px;
+    border-left: 1px solid var(--apft-border);
+    flex: 1;
+}
+
+.wrap.apft-admin .apft-tree-overview-shortcode {
+    flex: 2.5;
+}
+
+.wrap.apft-admin .apft-stat-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--apft-stone);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.apft-admin .apft-stat-number {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--apft-ink);
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+/* Dashboard two-column grid */
+.wrap.apft-admin .apft-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+/* Quick start steps */
+.wrap.apft-admin .apft-quickstart-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    font-size: 13px;
+    color: var(--apft-ink);
+    line-height: 1.5;
+}
+
+.wrap.apft-admin .apft-step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--apft-paper);
+    border: 1px solid var(--apft-border-med);
+    color: var(--apft-stone);
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.apft-admin .apft-quickstart-divider {
+    height: 1px;
+    background: var(--apft-border);
+    margin: 0;
+}
+
+.wrap.apft-admin .apft-doc-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--apft-verdant);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.wrap.apft-admin .apft-doc-link:hover {
+    text-decoration: underline;
+    color: var(--apft-verdant);
+}
+
+/* Quick actions */
+.wrap.apft-admin .apft-quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.wrap.apft-admin .apft-quick-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 8px;
+    background: var(--apft-paper);
+    border: 1px solid var(--apft-border-med);
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 11px;
+    color: var(--apft-ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.15s;
+}
+
+.wrap.apft-admin .apft-quick-action-btn svg {
+    color: var(--apft-verdant);
+}
+
+.wrap.apft-admin .apft-quick-action-btn:hover {
+    background: var(--apft-white);
+    border-color: var(--apft-verdant);
+    color: var(--apft-verdant);
+}
+
+/* Tip box inside Quick actions */
+.wrap.apft-admin .apft-tip-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--apft-paper);
+    border: 1px solid var(--apft-border-med);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--apft-stone);
+    line-height: 1.6;
+}
+
+.wrap.apft-admin .apft-tip-box .apft-tips-circle-i {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.wrap.apft-admin .apft-tip-box p {
+    margin: 0;
+}
+
+.wrap.apft-admin .apft-tip-box a {
+    color: var(--apft-verdant);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* ── All Trees enhancements ──────────────────────────────────────────────── */
+
+.wrap.apft-admin .apft-tree-badges {
+    display: flex;
+    gap: 6px;
+    margin-top: 5px;
+}
+
+.wrap.apft-admin .apft-tree-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: var(--apft-stone);
+    background: var(--apft-paper);
+    border: 1px solid var(--apft-border);
+    border-radius: 10px;
+    padding: 2px 7px;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.apft-admin .apft-status-active {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--apft-verdant);
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.apft-admin .apft-info-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--apft-stone);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+}
+
+/* ── Two-column form grid (Charts, Edit Member) ─────────────────────────────
+   Responsive: single column below 640px, two/three columns above. */
+
+.wrap.apft-admin .apft-form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+    align-items: start;
+}
+
+.wrap.apft-admin .apft-form-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 24px;
+    align-items: start;
+}
+
+.wrap.apft-admin .apft-form-col {
+    min-width: 0;
+}
+
+/* form-table inside a grid column - remove WP's min-width so it fits */
+.wrap.apft-admin .apft-form-col .form-table {
+    width: 100%;
+}
+
+.wrap.apft-admin .apft-form-col .form-table th {
+    width: auto;
+    padding-left: 0;
+    padding-right: 12px;
+}
+
+/* Row spanning - for fields that should take full width */
+.wrap.apft-admin .apft-col-span-2 {
+    grid-column: span 2;
+}
+
+/* Responsive collapse */
+@media (max-width: 720px) {
+    .wrap.apft-admin .apft-form-grid-2,
+    .wrap.apft-admin .apft-form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .wrap.apft-admin .apft-col-span-2 {
+        grid-column: span 1;
+    }
+}
+
+/* Fieldset-style group within a postbox - replaces form-table rows */
+.wrap.apft-admin .apft-field-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(26,26,24,0.06);
+    font-size: 13px;
+}
+
+.wrap.apft-admin .apft-field-row:last-child {
+    border-bottom: none;
+}
+
+.wrap.apft-admin .apft-field-row-label {
+    flex: 0 0 160px;
+    font-weight: 500;
+    color: var(--apft-ink);
+    padding-top: 6px;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.apft-admin .apft-field-row-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.wrap.apft-admin .apft-field-row-control input[type="text"],
+.wrap.apft-admin .apft-field-row-control input[type="number"],
+.wrap.apft-admin .apft-field-row-control select {
+    width: 100%;
+    max-width: 360px;
+}
+
+/* Compact checkbox row */
+.wrap.apft-admin .apft-check-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--apft-ink);
+    cursor: pointer;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.wrap.apft-admin .apft-check-label:last-child {
+    margin-bottom: 0;
+}
+
+.wrap.apft-admin .apft-check-label input[type="checkbox"] {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+    .wrap.apft-admin .apft-field-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+    .wrap.apft-admin .apft-field-row-label {
+        flex: none;
+        padding-top: 0;
+    }
+}
