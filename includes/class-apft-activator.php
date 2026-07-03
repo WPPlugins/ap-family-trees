@@ -17,7 +17,11 @@ class APFT_Activator {
 	public static function activate() {
 		self::create_tables();
 		ANFT_Event_Types_Table::seed();
-		update_option( ANFT_DB::SCHEMA_VERSION_OPTION, ANFT_DB::SCHEMA_VERSION );
+		// Stamp the DB-version option with APFT_VERSION so this agrees with the
+		// plugins_loaded upgrade check (single owner); previously the activator
+		// wrote SCHEMA_VERSION and the loader wrote APFT_VERSION, forcing a
+		// redundant full dbDelta pass on the first request after every activation.
+		update_option( ANFT_DB::SCHEMA_VERSION_OPTION, APFT_VERSION );
 		update_option( 'apft_ft_version', APFT_VERSION );
 		update_option( 'apft_ft_activation_time', time() );
 	}

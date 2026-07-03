@@ -220,7 +220,9 @@ class ANFT_DB {
 	 * @return bool
 	 */
 	public static function schema_is_current() {
-		return get_option( self::SCHEMA_VERSION_OPTION ) === self::SCHEMA_VERSION;
+		// The DB-version option is stamped with APFT_VERSION (see the activator
+		// and the plugins_loaded upgrade check), not SCHEMA_VERSION.
+		return get_option( self::SCHEMA_VERSION_OPTION ) === APFT_VERSION;
 	}
 
 	/**

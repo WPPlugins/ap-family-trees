@@ -57,7 +57,7 @@ $apft_sex_options = array(
 						<div class="inside">
 							<?php if ( empty( $trees ) ) : ?>
 							<div class="notice notice-info inline" style="margin:0 0 12px;">
-								<p><?php esc_html_e( 'No lineages yet. Enter a name below to create your first one â it will be set up automatically when you save this member.', 'ap-family-trees' ); ?></p>
+								<p><?php esc_html_e( 'No lineages yet. Enter a name below to create your first one — it will be set up automatically when you save this member.', 'ap-family-trees' ); ?></p>
 							</div>
 							<div class="apft-field-group">
 								<label class="apft-field-label" for="apft-new-lineage-name"><?php esc_html_e( 'New Lineage Name', 'ap-family-trees' ); ?> <span class="required">*</span></label>

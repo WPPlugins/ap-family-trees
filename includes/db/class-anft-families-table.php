@@ -71,6 +71,39 @@ class ANFT_Families_Table {
 	}
 
 	/**
+	 * Delete a family and its dependent rows: child links, family-level events
+	 * and note links. Prevents orphaned rows pointing at a deleted familyID.
+	 *
+	 * @param  int $id Family row ID.
+	 * @return int|false Rows deleted from the families table, or false if not found.
+	 */
+	public static function delete_cascade( $id ) {
+		$fam = self::get( $id );
+		if ( ! $fam ) {
+			return false;
+		}
+		ANFT_Children_Table::delete_by_family( $fam->gedcom, $fam->familyID );
+		ANFT_Events_Table::delete_by_persfam( $fam->gedcom, $fam->familyID );
+		ANFT_Note_Links_Table::delete_by_persfam( $fam->gedcom, $fam->familyID );
+		return self::delete( $id );
+	}
+
+	/**
+	 * Detach a person from every family that records them as a spouse, clearing
+	 * the husband/wife reference. Used when a person is deleted so no family row
+	 * points at a nonexistent personID.
+	 *
+	 * @param  string $gedcom   Tree slug.
+	 * @param  string $personID Person GEDCOM ID.
+	 * @return void
+	 */
+	public static function detach_person( $gedcom, $personID ) {
+		global $wpdb;
+		$wpdb->update( self::table(), array( 'husband' => '' ), array( 'gedcom' => $gedcom, 'husband' => $personID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$wpdb->update( self::table(), array( 'wife' => '' ), array( 'gedcom' => $gedcom, 'wife' => $personID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	}
+
+	/**
 	 * Generate the next available manual family ID for a tree.
 	 * Manual IDs use the prefix MAN- to avoid collision with GEDCOM IDs.
 	 *

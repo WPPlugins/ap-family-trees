@@ -180,13 +180,20 @@
             modal:    true,
             buttons: {
                 Add: function() {
-                    var val = $("#dialog-chil").find('.select_children').val();
+                    var $sel = $("#dialog-chil").find('.select_children');
+                    var val  = $sel.val();
                     if (val) {
-                        var name = $("#dialog-chil").find('.select_children option:selected').attr('data-name');
-                        var url  = $("#dialog-chil").find('.select_children option:selected').attr('data-url');
-                        var html = '<input type="hidden" name="apft[family][chil][]" value="' + val + '"><a href="' + url + '">' + name + '</a><br/>';
-                        $('td.chils').append(html);
-                        $("#dialog-chil").find('.select_children').val('');
+                        // Build via DOM APIs, not HTML concatenation: option data-*
+                        // attributes come from person records (which may originate
+                        // from an untrusted GEDCOM file), so a name/URL containing
+                        // markup must never be interpolated into an HTML string.
+                        var name = $sel.find('option:selected').attr('data-name') || '';
+                        var url  = $sel.find('option:selected').attr('data-url') || '';
+                        $('td.chils')
+                            .append($('<input>', { type: 'hidden', name: 'apft[family][chil][]', value: val }))
+                            .append($('<a>', { href: url, text: name }))
+                            .append($('<br/>'));
+                        $sel.val('');
                     }
                 },
                 Close: function() {
@@ -375,20 +382,28 @@
                 $( '#apft-import-progress' ).hide();
                 $( '#apft-import-btn' ).prop( 'disabled', false );
                 if ( response.success ) {
-                    $( '#apft-import-result' ).html(
-                        '<div class="notice notice-success inline"><p>' +
-                        response.data.message +
-                        ' <a href="' + apftAdmin.trees_url + '">' +
-                        apftAdmin.importStrings.viewTrees +
-                        '</a></p></div>'
-                    ).show();
+                    // Build with DOM APIs so the server message (which can echo an
+                    // uploaded file/tree name) is inserted as text, never as HTML.
+                    var $p = $( '<p>' ).text( ( response.data && response.data.message ) || '' );
+                    $p.append( ' ' ).append(
+                        $( '<a>', { href: apftAdmin.trees_url, text: apftAdmin.importStrings.viewTrees } )
+                    );
+                    $( '#apft-import-result' )
+                        .empty()
+                        .append( $( '<div class="notice notice-success inline">' ).append( $p ) )
+                        .show();
                 } else {
                     var msg = ( response.data && response.data.message )
                         ? response.data.message
                         : apftAdmin.importStrings.failed;
-                    $( '#apft-import-result' ).html(
-                        '<div class="notice notice-error inline"><p>' + msg + '</p></div>'
-                    ).show();
+                    $( '#apft-import-result' )
+                        .empty()
+                        .append(
+                            $( '<div class="notice notice-error inline">' ).append(
+                                $( '<p>' ).text( msg )
+                            )
+                        )
+                        .show();
                 }
             },
             error: function () {

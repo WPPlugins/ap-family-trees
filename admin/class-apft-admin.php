@@ -425,7 +425,7 @@ class APFT_Admin {
         if ( 'delete' === $apft_action && isset( $_GET['id'] ) ) {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             check_admin_referer( 'apft_delete_person' );
-            ANFT_People_Table::delete( absint( wp_unslash( $_GET['id'] ) ) );
+            ANFT_People_Table::delete_cascade( absint( wp_unslash( $_GET['id'] ) ) );
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- integer cast.
             wp_safe_redirect( admin_url( 'admin.php?page=apft-people&deleted=1' ) );
             exit;
@@ -639,7 +639,7 @@ class APFT_Admin {
         if ( isset( $_GET['action'] ) && 'delete' === $_GET['action'] && isset( $_GET['id'] ) ) {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             check_admin_referer( 'apft_delete_family' );
-            ANFT_Families_Table::delete( absint( wp_unslash( $_GET['id'] ) ) );
+            ANFT_Families_Table::delete_cascade( absint( wp_unslash( $_GET['id'] ) ) );
             wp_safe_redirect( admin_url( 'admin.php?page=apft-families&deleted=1' ) );
             exit;
         }
@@ -782,10 +782,18 @@ class APFT_Admin {
         // Legacy numeric code - convert to slug if known, keep as string otherwise.
         if ( is_numeric( $raw ) ) {
             $slug = APFT_Chart_Types::get_slug_for_render_code( (int) $raw );
-            return ( $slug ?: 'descendant' );
+            $slug = ( $slug ?: 'descendant' );
+        } else {
+            $all = APFT_Chart_Types::get_all();
+            $slug = ( isset( $all[$raw] ) ? $raw : 'descendant' );
         }
-        $all = APFT_Chart_Types::get_all();
-        return ( isset( $all[$raw] ) ? $raw : 'descendant' );
+        // Enforce the licence tier server-side: never save a chart with a type
+        // the current plan does not include. The admin dropdown only disables
+        // locked options, which a crafted POST or DOM edit trivially bypasses.
+        if ( !APFT_Chart_Types::is_available( $slug ) ) {
+            return 'descendant';
+        }
+        return $slug;
     }
 
     /**
@@ -922,20 +930,26 @@ class APFT_Admin {
     }
 
     public function page_options() {
-        // Handle save.
+        // Handle save. All options are saved here in one place (the view partial
+        // no longer runs its own second save handler).
+        $apft_options_saved = false;
         if ( isset( $_POST['apft_options_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['apft_options_nonce'] ) ), 'apft_save_options' ) ) {
             update_option( 'apft_ft_show_thumbnail', ( isset( $_POST['show_thumbnail'] ) ? 1 : 0 ) );
             // phpcs:ignore WordPress.Security.NonceVerification.Missing
             update_option( 'apft_ft_thumbnail_size', sanitize_text_field( wp_unslash( $_POST['thumbnail_size'] ?? 'thumbnail' ) ) );
-            update_option( 'apft_ft_living_year_cutoff', absint( wp_unslash( $_POST['living_year_cutoff'] ?? 100 ) ) );
+            // Clamp to the form's documented 50-150 range: a 0 would silently
+            // unflag every living person on the public site.
+            $apft_cutoff = absint( wp_unslash( $_POST['living_year_cutoff'] ?? 100 ) );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $apft_cutoff = max( 50, min( 150, $apft_cutoff ) );
+            update_option( 'apft_ft_living_year_cutoff', $apft_cutoff );
             update_option( 'apft_ft_private_default', ( isset( $_POST['private_default'] ) ? 1 : 0 ) );
             // phpcs:ignore WordPress.Security.NonceVerification.Missing
-            add_settings_error(
-                'apft_options',
-                'saved',
-                __( 'Settings saved.', 'ap-family-trees' ),
-                'success'
-            );
+            update_option( 'apft_show_credit', ( isset( $_POST['apft_show_credit'] ) ? 1 : 0 ) );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            update_option( 'apft_profile_page_id', absint( wp_unslash( $_POST['apft_profile_page_id'] ?? 0 ) ) );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $apft_options_saved = true;
         }
         require_once APFT_DIR . 'admin/partials/apft-admin-options.php';
     }
@@ -950,6 +964,48 @@ class APFT_Admin {
     }
 
     // ── AJAX import handler ───────────────────────────────────────────────────
+    /**
+     * Ensure the protected GEDCOM import directory exists, is guarded against
+     * direct web access, and is free of stale files from a prior failed import.
+     *
+     * @return string Absolute path to the import directory.
+     */
+    private function apft_prepare_import_dir() {
+        global $wp_filesystem;
+        if ( !function_exists( 'WP_Filesystem' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+        }
+        WP_Filesystem();
+        $uploads = wp_upload_dir();
+        $dir = trailingslashit( $uploads['basedir'] ) . 'apft-imports';
+        if ( !is_dir( $dir ) ) {
+            wp_mkdir_p( $dir );
+        }
+        if ( !$wp_filesystem ) {
+            return $dir;
+        }
+        // Deny direct web access (Apache + IIS) and directory listing.
+        $guards = array(
+            '.htaccess'  => "Require all denied\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n",
+            'web.config' => '<?xml version="1.0"?><configuration><system.webServer><authorization><deny users="*" /></authorization></system.webServer></configuration>',
+            'index.php'  => "<?php\n// Silence is golden.\n",
+        );
+        foreach ( $guards as $fname => $contents ) {
+            $fpath = trailingslashit( $dir ) . $fname;
+            if ( !$wp_filesystem->exists( $fpath ) ) {
+                $wp_filesystem->put_contents( $fpath, $contents, FS_CHMOD_FILE );
+            }
+        }
+        // Sweep leftovers older than an hour (e.g. a file abandoned when a large
+        // import hit the memory/time limit before cleanup could run).
+        foreach ( (array) glob( trailingslashit( $dir ) . 'apft-gedcom-*' ) as $old ) {
+            if ( is_file( $old ) && time() - (int) filemtime( $old ) > HOUR_IN_SECONDS ) {
+                wp_delete_file( $old );
+            }
+        }
+        return $dir;
+    }
+
     /**
      * Handle GEDCOM file upload and import via AJAX.
      *
@@ -991,10 +1047,20 @@ class APFT_Admin {
                 'message' => __( 'Invalid file upload.', 'ap-family-trees' ),
             ) );
         }
-        // Move to a temporary location using WordPress file handling.
+        // Move the upload into a protected, non-web-accessible import directory
+        // (uploaded GEDCOM files contain living-person PII and must not be
+        // downloadable). This also sweeps any stale file left by a prior crash.
         if ( !function_exists( 'wp_handle_upload' ) ) {
             require_once ABSPATH . 'wp-admin/includes/file.php';
         }
+        $this->apft_prepare_import_dir();
+        $apft_dir_filter = static function ( $dirs ) {
+            $sub = '/apft-imports';
+            $dirs['subdir'] = $sub;
+            $dirs['path'] = $dirs['basedir'] . $sub;
+            $dirs['url'] = $dirs['baseurl'] . $sub;
+            return $dirs;
+        };
         $upload_overrides = array(
             'test_form'                => false,
             'test_upload'              => true,
@@ -1006,8 +1072,10 @@ class APFT_Admin {
                 return 'apft-gedcom-' . wp_generate_password( 12, false ) . '.ged';
             },
         );
+        add_filter( 'upload_dir', $apft_dir_filter );
         $uploaded = wp_handle_upload( $_FILES['gedcom_file'], $upload_overrides );
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wp_handle_upload handles sanitisation internally.
+        remove_filter( 'upload_dir', $apft_dir_filter );
         if ( isset( $uploaded['error'] ) || !isset( $uploaded['file'] ) ) {
             $err = ( isset( $uploaded['error'] ) ? $uploaded['error'] : __( 'Upload failed.', 'ap-family-trees' ) );
             wp_send_json_error( array(
@@ -1019,7 +1087,12 @@ class APFT_Admin {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
         $gedcom_slug = ( isset( $_POST['gedcom_slug'] ) ? sanitize_title( wp_unslash( $_POST['gedcom_slug'] ) ) : '' );
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
-        $result = APFT_Import::run( $temp_path, $tree_name, $gedcom_slug );
+        $result = APFT_Import::run(
+            $temp_path,
+            $tree_name,
+            $gedcom_slug,
+            $uploaded_name
+        );
         // Delete the temporary file.
         global $wp_filesystem;
         if ( !function_exists( 'WP_Filesystem' ) ) {
@@ -1651,6 +1724,12 @@ class APFT_Admin {
         $spouse_id = absint( ( isset( $_POST['spouse_id'] ) ? $_POST['spouse_id'] : 0 ) );
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce verified in apft_family_ajax_guard().
         $spouse = ( $spouse_id ? ANFT_People_Table::get( $spouse_id ) : null );
+        // The spouse must belong to the same tree (mirrors the parent-link check).
+        if ( $spouse && $spouse->gedcom !== $gedcom ) {
+            wp_send_json_error( array(
+                'message' => __( 'The selected spouse is not in this tree.', 'ap-family-trees' ),
+            ) );
+        }
         $sex = strtoupper( ( isset( $person->sex ) ? $person->sex : 'U' ) );
         if ( 'F' === $sex ) {
             $husband_ref = ( $spouse ? $spouse->personID : null );
@@ -1692,13 +1771,20 @@ class APFT_Admin {
                 'message' => __( 'Family not found.', 'ap-family-trees' ),
             ) );
         }
+        // Remove the OTHER party (the spouse) from the family. Only act when the
+        // requesting member is actually recorded as a spouse here, so a stale UI
+        // or crafted request cannot blank an unrelated spouse reference.
         if ( $fam->husband === $personID ) {
             ANFT_Families_Table::update( $family_db_id, array(
                 'wife' => null,
             ) );
-        } else {
+        } elseif ( $fam->wife === $personID ) {
             ANFT_Families_Table::update( $family_db_id, array(
                 'husband' => null,
+            ) );
+        } else {
+            wp_send_json_error( array(
+                'message' => __( 'This member is not a spouse in this family.', 'ap-family-trees' ),
             ) );
         }
         wp_send_json_success( array(
@@ -1727,7 +1813,7 @@ class APFT_Admin {
                 'message' => __( 'This family does not belong to this member.', 'ap-family-trees' ),
             ) );
         }
-        ANFT_Families_Table::delete( $family_db_id );
+        ANFT_Families_Table::delete_cascade( $family_db_id );
         wp_send_json_success( array(
             'message' => __( 'Marriage record deleted.', 'ap-family-trees' ),
         ) );

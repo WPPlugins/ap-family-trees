@@ -8,12 +8,9 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-$apft_saved = false;
-if ( isset( $_POST['apft_options_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['apft_options_nonce'] ) ), 'apft_save_options' ) ) {
-	$apft_saved = true;
-	update_option( 'apft_show_credit', isset( $_POST['apft_show_credit'] ) ? 1 : 0 );
-	update_option( 'apft_profile_page_id', absint( wp_unslash( $_POST['apft_profile_page_id'] ?? 0 ) ) );
-}
+// Saved state is passed in from APFT_Admin::page_options(), which now performs
+// all option saving. This template no longer writes any options itself.
+$apft_saved = ! empty( $apft_options_saved );
 ?>
 <div class="wrap apft-admin">
 	<?php require_once APFT_DIR . 'admin/partials/apft-admin-page-header.php'; ?>
@@ -133,40 +130,41 @@ if ( isset( $_POST['apft_options_nonce'] ) && wp_verify_nonce( sanitize_text_fie
 			<?php endforeach; ?>
 		</div>
 
+		<!-- Profile page + credit (saved by the single button below) -->
+		<div class="apft-options-card">
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Member profile page', 'ap-family-trees' ); ?></th>
+					<td>
+						<?php
+						wp_dropdown_pages( array(
+							'name'              => 'apft_profile_page_id',
+							'id'                => 'apft_profile_page_id',
+							'selected'          => (int) get_option( 'apft_profile_page_id', 0 ),
+							'show_option_none'  => __( '&mdash; None (use default) &mdash;', 'ap-family-trees' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_dropdown_pages escapes its own output; &mdash; must be preserved as HTML entity.
+							'option_none_value' => '0',
+						) );
+						?>
+						<p class="description">
+							<?php esc_html_e( 'Create a WordPress page, add [apft-profile] as its content, then select it here. Required for Divi, Elementor, and other page builders to render member profiles correctly.', 'ap-family-trees' ); ?>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Credit link', 'ap-family-trees' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="apft_show_credit" value="1" <?php checked( get_option( 'apft_show_credit', 0 ), 1 ); ?>>
+							<?php esc_html_e( 'Show "Powered by AP Family Trees" link below charts', 'ap-family-trees' ); ?>
+						</label>
+						<p class="description"><?php esc_html_e( 'Off by default. Enable if you would like to credit the plugin on your site.', 'ap-family-trees' ); ?></p>
+					</td>
+				</tr>
+			</table>
+		</div>
+
 		<button type="submit" class="button button-primary apft-btn-upload">
 			<?php esc_html_e( 'Save Settings', 'ap-family-trees' ); ?>
-		</button>
-		<table class="form-table" role="presentation" style="margin-top:24px">
-			<tr>
-				<th scope="row"><?php esc_html_e( 'Member profile page', 'ap-family-trees' ); ?></th>
-				<td>
-					<?php
-					wp_dropdown_pages( array(
-						'name'              => 'apft_profile_page_id',
-						'id'                => 'apft_profile_page_id',
-						'selected'          => (int) get_option( 'apft_profile_page_id', 0 ),
-						'show_option_none'  => __( '&mdash; None (use default) &mdash;', 'ap-family-trees' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_dropdown_pages escapes its own output; &mdash; must be preserved as HTML entity.
-						'option_none_value' => '0',
-					) );
-					?>
-					<p class="description">
-						<?php esc_html_e( 'Create a WordPress page, add [apft-profile] as its content, then select it here. Required for Divi, Elementor, and other page builders to render member profiles correctly.', 'ap-family-trees' ); ?>
-					</p>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><?php esc_html_e( 'Credit link', 'ap-family-trees' ); ?></th>
-				<td>
-					<label>
-						<input type="checkbox" name="apft_show_credit" value="1" <?php checked( get_option( 'apft_show_credit', 0 ), 1 ); ?>>
-						<?php esc_html_e( 'Show "Powered by AP Family Trees" link below charts', 'ap-family-trees' ); ?>
-					</label>
-					<p class="description"><?php esc_html_e( 'Off by default. Enable if you would like to credit the plugin on your site.', 'ap-family-trees' ); ?></p>
-				</td>
-			</tr>
-		</table>
-			<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-			<?php esc_html_e( 'Save Options', 'ap-family-trees' ); ?>
 		</button>
 
 	</form>

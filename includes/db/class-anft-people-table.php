@@ -57,18 +57,19 @@ class ANFT_People_Table {
 	 * Fetch people for a tree with optional filtering.
 	 *
 	 * @param  string $gedcom Tree identifier.
-	 * @param  array  $args   Optional: include_living, orderby, search, limit, offset.
+	 * @param  array  $args   Optional: include_living, include_private, orderby, search, limit, offset.
 	 * @return array
 	 */
 	public static function get_by_tree( $gedcom, $args = array() ) {
 		global $wpdb;
 
 		$defaults = array(
-			'include_living' => false,
-			'orderby'        => 'lastname',
-			'search'         => '',
-			'limit'          => 0,
-			'offset'         => 0,
+			'include_living'  => false,
+			'include_private' => false,
+			'orderby'         => 'lastname',
+			'search'          => '',
+			'limit'           => 0,
+			'offset'          => 0,
 		);
 		$args = wp_parse_args( $args, $defaults );
 
@@ -80,6 +81,9 @@ class ANFT_People_Table {
 
 		if ( ! $args['include_living'] ) {
 			$where_parts[] = '( living = 0 OR living IS NULL )';
+		}
+		if ( ! $args['include_private'] ) {
+			$where_parts[] = '( private = 0 OR private IS NULL )';
 		}
 		if ( ! empty( $args['search'] ) ) {
 			$search = trim( $args['search'] );
@@ -129,7 +133,11 @@ class ANFT_People_Table {
 
 		$living_clause = $include_living ? '' : 'AND ( p.living = 0 OR p.living IS NULL )';
 
-  return $wpdb->get_results( $wpdb->prepare( "SELECT p.*, pi.url AS thumb_url FROM {$t_people} p LEFT JOIN {$t_images} pi ON pi.personID = p.personID AND pi.gedcom = p.gedcom WHERE p.gedcom = %s {$living_clause} GROUP BY p.id ORDER BY p.lastname ASC", $gedcom ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		// Use a correlated subquery for the primary image (lowest sort_order,
+		// matching ANFT_Profile_Images_Table::get_primary()). The old
+		// "SELECT pi.url ... GROUP BY p.id" errored under MySQL's default
+		// ONLY_FULL_GROUP_BY and otherwise returned an arbitrary image.
+		return $wpdb->get_results( $wpdb->prepare( "SELECT p.*, ( SELECT pi.url FROM {$t_images} pi WHERE pi.personID = p.personID AND pi.gedcom = p.gedcom ORDER BY pi.sort_order ASC, pi.id ASC LIMIT 1 ) AS thumb_url FROM {$t_people} p WHERE p.gedcom = %s {$living_clause} ORDER BY p.lastname ASC", $gedcom ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 	}
 
 	/**
@@ -179,6 +187,34 @@ class ANFT_People_Table {
 	 * @param  int $id Row ID.
 	 * @return int|false
 	 */
+	/**
+	 * Delete a person and every row that references them: custom field values,
+	 * profile images, child links, person-level events and note links, and
+	 * clear their spouse references from any family. Prevents the orphaned rows
+	 * that a bare delete() leaves behind.
+	 *
+	 * @param  int $id Person row ID.
+	 * @return int|false Rows deleted from the people table, or false if not found.
+	 */
+	public static function delete_cascade( $id ) {
+		$id     = absint( $id );
+		$person = self::get( $id );
+		if ( ! $person ) {
+			return false;
+		}
+		$gedcom   = $person->gedcom;
+		$personID = $person->personID;
+
+		ANFT_Field_Values_Table::delete_by_person( $gedcom, $personID );
+		ANFT_Profile_Images_Table::delete_for_person( $gedcom, $personID );
+		ANFT_Children_Table::delete_by_person( $gedcom, $personID );
+		ANFT_Events_Table::delete_by_persfam( $gedcom, $personID );
+		ANFT_Note_Links_Table::delete_by_persfam( $gedcom, $personID );
+		ANFT_Families_Table::detach_person( $gedcom, $personID );
+
+		return self::delete( $id );
+	}
+
 	public static function delete( $id ) {
 		global $wpdb;
 		return $wpdb->delete( self::table(), array( 'id' => absint( $id ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter

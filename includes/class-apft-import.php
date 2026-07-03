@@ -28,9 +28,10 @@ class APFT_Import {
 	 * @param  string $file_path   Absolute path to the uploaded .ged file.
 	 * @param  string $tree_name   Human-readable name for this tree.
 	 * @param  string $gedcom_slug Unique tree identifier slug (auto-generated if empty).
+	 * @param  string $original_filename Original uploaded file name, for display/record.
 	 * @return array { errors, people, families, gedcom }
 	 */
-	public static function run( $file_path, $tree_name, $gedcom_slug = '' ) {
+	public static function run( $file_path, $tree_name, $gedcom_slug = '', $original_filename = '' ) {
 		$result = array(
 			'errors'   => array(),
 			'people'   => 0,
@@ -79,7 +80,7 @@ class APFT_Import {
 		$tree_id = ANFT_Trees_Table::insert( array(
 			'gedcom'         => $gedcom_slug,
 			'treename'       => $tree_name,
-			'importfilename' => basename( $file_path ),
+			'importfilename' => $original_filename ? $original_filename : basename( $file_path ),
 			'lastimportdate' => gmdate( 'Y-m-d' ),
 		) );
 
@@ -101,6 +102,12 @@ class APFT_Import {
 				__( 'Import encountered an error: %s', 'ap-family-trees' ),
 				esc_html( $e->getMessage() )
 			);
+			// Roll back the partially-imported tree so no half-tree is left behind
+			// and a retry is not blocked by the "identifier already exists" check.
+			ANFT_Trees_Table::delete_by_gedcom( $gedcom_slug );
+			$result['gedcom']   = '';
+			$result['people']   = 0;
+			$result['families'] = 0;
 		}
 
 		return $result;
@@ -121,6 +128,11 @@ class APFT_Import {
 
 		$count    = 0;
 		$note_seq = 1;
+
+		// Living-person cutoff from Settings (clamped default 100 years): a person
+		// with no recorded death and born within this many years is treated as
+		// living and suppressed in public view.
+		$living_cutoff = (int) get_option( 'apft_ft_living_year_cutoff', 100 );
 
 		foreach ( $individuals as $indi ) {
 
@@ -229,7 +241,7 @@ class APFT_Import {
 			if ( ! $deathdate ) {
 				if ( $birthdatetr ) {
 					$birth_year = (int) substr( $birthdatetr, 0, 4 );
-					if ( $birth_year > ( (int) gmdate( 'Y' ) - 110 ) ) {
+					if ( $birth_year > ( (int) gmdate( 'Y' ) - $living_cutoff ) ) {
 						$living = 1;
 					}
 				} else {

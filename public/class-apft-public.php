@@ -70,13 +70,6 @@ class APFT_Public {
                 'editUrl' => admin_url( 'admin.php?page=apft-people&action=edit&id=' ),
             ) );
         }
-        wp_enqueue_script(
-            $this->plugin_name,
-            plugin_dir_url( __FILE__ ) . 'js/apft-public.js',
-            array('jquery', $this->plugin_name . '-panzoom'),
-            $this->version,
-            true
-        );
     }
 
     // ── Query vars and member profile routing ─────────────────────────────────
@@ -253,6 +246,85 @@ class APFT_Public {
         return $person;
     }
 
+    /**
+     * Build the display array for a related person, applying privacy suppression.
+     *
+     * Private relatives are shown as an unlinked "Private" label to non-admin
+     * visitors, mirroring how the chart suppresses private people. Without this
+     * the DB fallback in get_cached_person() would resolve and print a private
+     * person's real name on any non-private relative's profile page.
+     *
+     * @param  int|null $related_id apft_people.id of the relative, or null.
+     * @return array{id:int,name:string} id of 0 means render the name unlinked.
+     */
+    private function relative_display( $related_id ) {
+        if ( !$related_id ) {
+            return array(
+                'id'   => 0,
+                'name' => '',
+            );
+        }
+        $rel = $this->get_cached_person( $related_id );
+        if ( !$rel ) {
+            return array(
+                'id'   => 0,
+                'name' => '',
+            );
+        }
+        if ( !empty( $rel->private ) && !current_user_can( 'manage_options' ) ) {
+            return array(
+                'id'   => 0,
+                'name' => __( 'Private', 'ap-family-trees' ),
+            );
+        }
+        return array(
+            'id'   => (int) $related_id,
+            'name' => $this->build_full_name( $rel ),
+        );
+    }
+
+    /**
+     * Render a relation's name: a link when a profile id is present, otherwise
+     * an unlinked span (used for privacy-suppressed relatives). Returns escaped
+     * HTML ready to echo.
+     *
+     * @param  array $relation { id:int, name:string } from relative_display().
+     * @return string
+     */
+    private function render_relation_name( $relation ) {
+        $name = ( isset( $relation['name'] ) ? (string) $relation['name'] : '' );
+        if ( '' === $name ) {
+            return '';
+        }
+        if ( !empty( $relation['id'] ) ) {
+            return '<a href="' . esc_url( $this->person_permalink( (int) $relation['id'] ) ) . '" class="apft-relation-name">' . esc_html( $name ) . '</a>';
+        }
+        return '<span class="apft-relation-name apft-relation-private">' . esc_html( $name ) . '</span>';
+    }
+
+    /**
+     * Confirm a visitor-supplied re-root person id belongs to the chart's tree.
+     *
+     * The re-root id comes from ?ancestor= / ?apft_root=, so without this check
+     * a visitor could iterate ids to render people from other (possibly
+     * unpublished) trees on any page carrying a chart shortcode.
+     *
+     * @param  int    $root   apft_people.id.
+     * @param  string $gedcom Tree the chart is bound to.
+     * @return int            The id if it belongs to $gedcom, otherwise 0.
+     */
+    private function validate_root_in_tree( $root, $gedcom ) {
+        $root = (int) $root;
+        if ( !$root ) {
+            return 0;
+        }
+        $person = $this->get_cached_person( $root );
+        if ( !$person || $person->gedcom !== $gedcom ) {
+            return 0;
+        }
+        return $root;
+    }
+
     // ── Data fetch helpers ────────────────────────────────────────────────────
     /**
      * Get apft_people.id by GEDCOM personID string.
@@ -404,7 +476,10 @@ class APFT_Public {
      */
     public function dod_full( $id, $meta ) {
         $p = $this->get_cached_person( $id );
-        return ( $p ? (string) ($p->deathdate ?? '') : '' );
+        if ( !$p || $p->living && !current_user_can( 'manage_options' ) ) {
+            return '';
+        }
+        return (string) ($p->deathdate ?? '');
     }
 
     /**
@@ -416,7 +491,7 @@ class APFT_Public {
      */
     public function dod_year( $id, $meta ) {
         $p = $this->get_cached_person( $id );
-        if ( !$p ) {
+        if ( !$p || $p->living && !current_user_can( 'manage_options' ) ) {
             return '';
         }
         if ( $p->deathdatetr ) {
@@ -833,10 +908,7 @@ class APFT_Public {
             $mother_id = ( $fam->wife ? $this->get_member_id( $gedcom, $fam->wife ) : null );
             $spouse_id = ( $is_husb ? $mother_id : $father_id );
             $family_data[$fi] = array(
-                'spouse'   => array(
-                    'id'   => $spouse_id,
-                    'name' => ( $spouse_id ? $this->build_full_name( $this->get_cached_person( $spouse_id ) ) : '' ),
-                ),
+                'spouse'   => $this->relative_display( $spouse_id ),
                 'marrdate' => $fam->marrdate ?? '',
                 'chil'     => array(),
             );
@@ -844,10 +916,7 @@ class APFT_Public {
             foreach ( $chil_rows as $cr ) {
                 $chil_id = $this->get_member_id( $gedcom, $cr->personID );
                 if ( $chil_id && $chil_id !== $id ) {
-                    $family_data[$fi]['chil'][] = array(
-                        'id'   => $chil_id,
-                        'name' => $this->build_full_name( $this->get_cached_person( $chil_id ) ),
-                    );
+                    $family_data[$fi]['chil'][] = $this->relative_display( $chil_id );
                 }
             }
         }
@@ -862,24 +931,15 @@ class APFT_Public {
             $father_id = ( $pfam->husband ? $this->get_member_id( $gedcom, $pfam->husband ) : null );
             $mother_id = ( $pfam->wife ? $this->get_member_id( $gedcom, $pfam->wife ) : null );
             $parent_data[$pi] = array(
-                'father' => array(
-                    'id'   => $father_id,
-                    'name' => ( $father_id ? $this->build_full_name( $this->get_cached_person( $father_id ) ) : '' ),
-                ),
-                'mother' => array(
-                    'id'   => $mother_id,
-                    'name' => ( $mother_id ? $this->build_full_name( $this->get_cached_person( $mother_id ) ) : '' ),
-                ),
+                'father' => $this->relative_display( $father_id ),
+                'mother' => $this->relative_display( $mother_id ),
                 'sibs'   => array(),
             );
             $sib_rows = ANFT_Children_Table::get_by_family( $gedcom, $cr->familyID );
             foreach ( $sib_rows as $sr ) {
                 $sib_id = $this->get_member_id( $gedcom, $sr->personID );
                 if ( $sib_id && $sib_id !== $id ) {
-                    $parent_data[$pi]['sibs'][] = array(
-                        'id'   => $sib_id,
-                        'name' => $this->build_full_name( $this->get_cached_person( $sib_id ) ),
-                    );
+                    $parent_data[$pi]['sibs'][] = $this->relative_display( $sib_id );
                 }
             }
         }
@@ -1090,33 +1150,31 @@ class APFT_Public {
 					<div class="apft-profile-family-group">
 						<ul class="apft-profile-relations">
 						<?php 
-                if ( $pf['father']['id'] ) {
+                if ( $pf['father']['name'] ) {
                     ?>
 							<li class="apft-profile-relation apft-relation-father">
 								<span class="apft-relation-label"><?php 
                     esc_html_e( 'Father', 'ap-family-trees' );
                     ?></span>
-								<a href="<?php 
-                    echo esc_url( $this->person_permalink( $pf['father']['id'] ) );
-                    ?>" class="apft-relation-name"><?php 
-                    echo esc_html( $pf['father']['name'] );
-                    ?></a>
+								<?php 
+                    echo $this->render_relation_name( $pf['father'] );
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper escapes internally.
+                    ?>
 							</li>
 						<?php 
                 }
                 ?>
 						<?php 
-                if ( $pf['mother']['id'] ) {
+                if ( $pf['mother']['name'] ) {
                     ?>
 							<li class="apft-profile-relation apft-relation-mother">
 								<span class="apft-relation-label"><?php 
                     esc_html_e( 'Mother', 'ap-family-trees' );
                     ?></span>
-								<a href="<?php 
-                    echo esc_url( $this->person_permalink( $pf['mother']['id'] ) );
-                    ?>" class="apft-relation-name"><?php 
-                    echo esc_html( $pf['mother']['name'] );
-                    ?></a>
+								<?php 
+                    echo $this->render_relation_name( $pf['mother'] );
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper escapes internally.
+                    ?>
 							</li>
 						<?php 
                 }
@@ -1128,11 +1186,10 @@ class APFT_Public {
 								<span class="apft-relation-label"><?php 
                     esc_html_e( 'Sibling', 'ap-family-trees' );
                     ?></span>
-								<a href="<?php 
-                    echo esc_url( $this->person_permalink( $sib['id'] ) );
-                    ?>" class="apft-relation-name"><?php 
-                    echo esc_html( $sib['name'] );
-                    ?></a>
+								<?php 
+                    echo $this->render_relation_name( $sib );
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper escapes internally.
+                    ?>
 							</li>
 						<?php 
                 }
@@ -1160,17 +1217,16 @@ class APFT_Public {
 					<div class="apft-profile-family-group">
 						<ul class="apft-profile-relations">
 						<?php 
-                if ( $ff['spouse']['id'] ) {
+                if ( $ff['spouse']['name'] ) {
                     ?>
 							<li class="apft-profile-relation apft-relation-spouse">
 								<span class="apft-relation-label"><?php 
                     esc_html_e( 'Spouse', 'ap-family-trees' );
                     ?></span>
-								<a href="<?php 
-                    echo esc_url( $this->person_permalink( $ff['spouse']['id'] ) );
-                    ?>" class="apft-relation-name"><?php 
-                    echo esc_html( $ff['spouse']['name'] );
-                    ?></a>
+								<?php 
+                    echo $this->render_relation_name( $ff['spouse'] );
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper escapes internally.
+                    ?>
 								<?php 
                     if ( $ff['marrdate'] ) {
                         ?>
@@ -1191,11 +1247,10 @@ class APFT_Public {
 								<span class="apft-relation-label"><?php 
                     esc_html_e( 'Child', 'ap-family-trees' );
                     ?></span>
-								<a href="<?php 
-                    echo esc_url( $this->person_permalink( $chil['id'] ) );
-                    ?>" class="apft-relation-name"><?php 
-                    echo esc_html( $chil['name'] );
-                    ?></a>
+								<?php 
+                    echo $this->render_relation_name( $chil );
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper escapes internally.
+                    ?>
 							</li>
 						<?php 
                 }
@@ -1371,8 +1426,12 @@ class APFT_Public {
         $root = ( $atts['root'] ? (int) $atts['root'] : null );
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if ( isset( $_GET['ancestor'] ) ) {
-            $root = absint( wp_unslash( $_GET['ancestor'] ) );
+            $requested = absint( wp_unslash( $_GET['ancestor'] ) );
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $requested = $this->validate_root_in_tree( $requested, $gedcom );
+            if ( $requested ) {
+                $root = $requested;
+            }
         }
         if ( !$root ) {
             $root = $this->get_root_by_family( $gedcom );
@@ -1424,10 +1483,12 @@ class APFT_Public {
         $hide_private = false,
         $excluded_ids = array()
     ) {
-        if ( !empty( $excluded_ids ) && in_array( (int) $tree['ind'] ?? 0, $excluded_ids, true ) ) {
+        if ( empty( $tree ) || !isset( $tree['ind'] ) ) {
             return null;
         }
-        if ( empty( $tree ) || !isset( $tree['ind'] ) ) {
+        // Exclude chart-specific excluded persons (after the guard above, so a
+        // malformed/empty node cannot raise an undefined-key warning on PHP 8).
+        if ( !empty( $excluded_ids ) && in_array( (int) $tree['ind'], $excluded_ids, true ) ) {
             return null;
         }
         if ( $max_gen > 0 && $depth >= $max_gen ) {
@@ -1707,7 +1768,7 @@ class APFT_Public {
                     $sp_dates .= $sp_death . '</span>';
                 }
                 $marriage_label = ( count( $node['families'] ) > 1 ? ' <span class="apft-cmp-marriage-n">(' . ($apft_fam_idx + 1) . ')</span>' : '' );
-                $html .= ' <span class="apft-cmp-spouse">Ã <span class="apft-cmp-name">' . $sp_name . '</span>' . $marriage_label . $sp_dates . '</span>';
+                $html .= ' <span class="apft-cmp-spouse">× <span class="apft-cmp-name">' . $sp_name . '</span>' . $marriage_label . $sp_dates . '</span>';
             }
         } elseif ( !empty( $node['spouseId'] ) ) {
             // Backward compat fallback.
@@ -1720,7 +1781,7 @@ class APFT_Public {
                 if ( $sp_birth || $sp_death ) {
                     $sp_dates = ' <span class="apft-cmp-dates">' . $sp_birth . (( $sp_birth && $sp_death ? ' – ' : '' )) . $sp_death . '</span>';
                 }
-                $html .= ' <span class="apft-cmp-spouse">Ã <span class="apft-cmp-name">' . $sp_name . '</span>' . $sp_dates . '</span>';
+                $html .= ' <span class="apft-cmp-spouse">× <span class="apft-cmp-name">' . $sp_name . '</span>' . $sp_dates . '</span>';
             }
         }
         if ( !empty( $node['children'] ) ) {
@@ -1766,6 +1827,12 @@ class APFT_Public {
     ) {
         // Translate slug or legacy numeric to the render code the drawing engine expects.
         $raw_type = $meta['chart_type'] ?? 'descendant';
+        // Re-check the tier at render time: a chart saved under a higher plan (or
+        // before a downgrade/expiry) must not keep rendering a locked chart type.
+        // Falls back to the free Descendant Vertical chart when unavailable.
+        if ( !APFT_Chart_Types::is_available( $raw_type ) ) {
+            $raw_type = 'descendant';
+        }
         $chart_type = APFT_Chart_Types::get_render_code( $raw_type );
         $rand = md5( uniqid( wp_rand(), true ) );
         $show_spouse = 'hide-spouse';
@@ -2338,9 +2405,11 @@ class APFT_Public {
      * @return string
      */
     public function apft_family_list( $gedcom ) {
+        $is_admin = current_user_can( 'manage_options' );
         $people = ANFT_People_Table::get_by_tree( $gedcom, array(
-            'include_living' => current_user_can( 'manage_options' ),
-            'orderby'        => 'lastname',
+            'include_living'  => $is_admin,
+            'include_private' => $is_admin,
+            'orderby'         => 'lastname',
         ) );
         if ( empty( $people ) ) {
             return '<p>' . esc_html__( 'No members found.', 'ap-family-trees' ) . '</p>';
@@ -2388,8 +2457,10 @@ class APFT_Public {
         if ( !$gedcom ) {
             return '';
         }
+        $is_admin = current_user_can( 'manage_options' );
         $people = ANFT_People_Table::get_by_tree( $gedcom, array(
-            'include_living' => current_user_can( 'manage_options' ),
+            'include_living'  => $is_admin,
+            'include_private' => $is_admin,
         ) );
         if ( empty( $people ) ) {
             return '';
@@ -2430,7 +2501,8 @@ class APFT_Public {
             $root = $this->get_root_by_family( $gedcom );
         }
         // Allow tree navigation to override root via ?apft_root=ID.
-        $root_override = absint( get_query_var( 'apft_root', 0 ) );
+        // Validate the id belongs to this chart's tree before accepting it.
+        $root_override = $this->validate_root_in_tree( absint( get_query_var( 'apft_root', 0 ) ), $gedcom );
         if ( $root_override ) {
             $root = $root_override;
         }
@@ -2465,13 +2537,17 @@ class APFT_Public {
         if ( !$chart_id ) {
             return;
         }
-        // Verify nonce (generated on admin charts page - proves admin session).
-        // Also accept current_user_can as a fallback (e.g. direct admin-bar access).
-        $apft_nonce = ( isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '' );
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $apft_nonce_valid = wp_verify_nonce( $apft_nonce, 'apft_preview_' . $chart_id );
-        if ( !$apft_nonce_valid && !current_user_can( 'manage_options' ) ) {
+        // Require the manage_options capability; the nonce is an additional CSRF
+        // check, never a substitute for it (a leaked preview URL must not grant
+        // chart access to a lower-privileged or logged-out visitor).
+        if ( !current_user_can( 'manage_options' ) ) {
             wp_die( esc_html__( 'You do not have permission to preview charts.', 'ap-family-trees' ), '', array(
+                'response' => 403,
+            ) );
+        }
+        $apft_nonce = ( isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '' );
+        if ( !wp_verify_nonce( $apft_nonce, 'apft_preview_' . $chart_id ) ) {
+            wp_die( esc_html__( 'Security check failed. Please reload the charts page and try again.', 'ap-family-trees' ), '', array(
                 'response' => 403,
             ) );
         }

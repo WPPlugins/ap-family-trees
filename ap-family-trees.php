@@ -11,13 +11,14 @@
  * Plugin Name:       AP Family Trees
  * Plugin URI:        https://ancestorpress.com/family-trees/
  * Description:       Display beautiful, interactive family trees on your WordPress site. Import a GEDCOM file and embed your tree anywhere with a simple shortcode.
- * Version:           1.0
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            AncestorPress
  * Author URI:        https://ancestorpress.com/
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Copyright:         Copyright (c) 2026 Symposium Group Ltd
  * Text Domain:       ap-family-trees
  * Domain Path:       /languages
  *
@@ -29,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APFT_VERSION', '1.0' );
+define( 'APFT_VERSION', '1.0.2' );
 /**
  * Plugin directory path and URL constants.
  */
@@ -117,16 +118,14 @@ if ( !function_exists( 'apft_is_pro_plus' ) ) {
         if ( !function_exists( 'apft_fs' ) ) {
             return false;
         }
-        // Try both common slug formats: underscore and hyphen.
-        if ( apft_fs()->is_plan( 'pro_plus' ) || apft_fs()->is_plan( 'pro-plus' ) ) {
-            return true;
-        }
-        // Slug fallback: if user can use premium code AND is NOT on the lowest paid plan
-        // (slug 'pro'), treat as Pro Plus. Handles non-standard slug configurations.
-        if ( apft_fs()->can_use_premium_code__premium_only() && !apft_fs()->is_plan( 'pro', true ) ) {
-            return true;
-        }
+        $fs = apft_fs();
         return false;
+        // Gate on the immutable Pro Plus plan ID, not a slug. Plan IDs never
+        // change; a slug can be edited in the dashboard, which is what made the
+        // previous slug-guess logic fail open (any non-'pro' paid plan was
+        // treated as Pro Plus). IDs from the Freemius Plans page for product
+        // 29125: Free 47883, Pro 48264, Pro Plus 48920.
+        return (int) $fs->get_plan_id() === 48920;
     }
 
 }
@@ -139,6 +138,8 @@ function apft_fs_uninstall_cleanup() {
     delete_option( 'apft_ft_thumbnail_size' );
     delete_option( 'apft_ft_living_year_cutoff' );
     delete_option( 'apft_ft_private_default' );
+    delete_option( 'apft_profile_page_id' );
+    delete_option( 'apft_show_credit' );
 }
 
 if ( function_exists( 'apft_fs' ) ) {
@@ -178,12 +179,26 @@ require_once APFT_PATH . 'includes/db/class-anft-people-table-search.php';
  * @return void
  */
 function apft_ft_check_db_version() {
+    // Only run this maintenance check in the admin. Front-end page loads (the
+    // vast majority of requests) previously paid for a SHOW TABLES query on
+    // every load because the version comparison short-circuits false in the
+    // steady state; the query only ever mattered to self-heal a broken upgrade,
+    // which an admin will encounter first.
+    if ( !is_admin() ) {
+        return;
+    }
     global $wpdb;
     $stored_version = get_option( 'apft_ft_db_version' );
-    // Run create_tables() if the version has changed OR if the newest table
-    // is missing (catches cases where a previous upgrade silently failed).
-    $needs_tables = $stored_version !== APFT_VERSION || !$wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->prefix . 'apft_field_defs' ) );
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- schema existence check; caching would prevent detection of missing tables on fresh install or failed upgrade.
+    // Rebuild when the version changed. When it matches, do a cheap existence
+    // probe only here (admin) to catch a previous upgrade that silently failed.
+    $needs_tables = $stored_version !== APFT_VERSION;
+    if ( !$needs_tables ) {
+        $field_defs_table = $wpdb->prefix . 'apft_field_defs';
+        if ( !$wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $field_defs_table ) ) ) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- schema existence check; caching would mask a missing table after a failed upgrade.
+            $needs_tables = true;
+        }
+    }
     if ( $needs_tables ) {
         APFT_Activator::create_tables();
         // Hardcoded option name avoids ANFT_DB class dependency at this point.

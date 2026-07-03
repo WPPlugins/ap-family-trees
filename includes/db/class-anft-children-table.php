@@ -56,6 +56,30 @@ class ANFT_Children_Table {
 	 * @param  string $personID Person GEDCOM ID.
 	 * @return int|false
 	 */
+	/**
+	 * Delete all child links for a person (any family).
+	 *
+	 * @param  string $gedcom   Tree slug.
+	 * @param  string $personID Person GEDCOM ID.
+	 * @return int|false
+	 */
+	public static function delete_by_person( $gedcom, $personID ) {
+		global $wpdb;
+		return $wpdb->delete( self::table(), array( 'gedcom' => $gedcom, 'personID' => $personID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	}
+
+	/**
+	 * Delete all child links for a family.
+	 *
+	 * @param  string $gedcom   Tree slug.
+	 * @param  string $familyID Family GEDCOM ID.
+	 * @return int|false
+	 */
+	public static function delete_by_family( $gedcom, $familyID ) {
+		global $wpdb;
+		return $wpdb->delete( self::table(), array( 'gedcom' => $gedcom, 'familyID' => $familyID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	}
+
 	public static function delete_child_link( $gedcom, $familyID, $personID ) {
 		global $wpdb;
 		return $wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching

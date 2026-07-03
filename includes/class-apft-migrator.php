@@ -186,6 +186,9 @@ class APFT_Migrator {
 		$members = $query->posts;
 		$count   = 0;
 
+		// Living-person cutoff from Settings (clamped default 100 years).
+		$living_cutoff = (int) get_option( 'apft_ft_living_year_cutoff', 100 );
+
 		foreach ( $members as $post ) {
 			$personID = get_post_meta( $post->ID, 'Id', true );
 			if ( ! $personID ) {
@@ -274,7 +277,7 @@ class APFT_Migrator {
 			if ( ! $deathdate ) {
 				if ( $birthdatetr ) {
 					$birth_year = (int) substr( $birthdatetr, 0, 4 );
-					if ( $birth_year > ( (int) gmdate( 'Y' ) - 110 ) ) {
+					if ( $birth_year > ( (int) gmdate( 'Y' ) - $living_cutoff ) ) {
 						$living = 1;
 					}
 				} else {

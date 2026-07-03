@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="wrap apft-admin">
 	<?php require_once APFT_DIR . 'admin/partials/apft-admin-page-header.php'; ?>
-	<h1 class="wp-heading-inline"><?php esc_html_e( 'Add Lineage', 'ap-family-trees' ); ?></h1>
+	<h1 class="wp-heading-inline"><?php esc_html_e( 'Add Family Group', 'ap-family-trees' ); ?></h1>
 	<a href="<?php echo esc_url( admin_url( 'admin.php?page=apft-families' . ( $selected_tree ? '&tree=' . rawurlencode( $selected_tree ) : '' ) ) ); ?>" class="page-title-action">
 		<?php esc_html_e( '&larr; Family Groups', 'ap-family-trees' ); ?>
 	</a>
@@ -145,7 +145,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				name="apft_add_family"
 				id="apft-submit-add-family"
 				class="button button-primary"
-				value="<?php esc_attr_e( 'Add Lineage', 'ap-family-trees' ); ?>">
+				value="<?php esc_attr_e( 'Add Family Group', 'ap-family-trees' ); ?>">
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=apft-families&tree=' . rawurlencode( $selected_tree ) ) ); ?>" class="button">
 				<?php esc_html_e( 'Cancel', 'ap-family-trees' ); ?>
 			</a>

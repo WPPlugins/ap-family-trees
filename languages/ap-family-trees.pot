@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: AP Family Trees 0.7.5\n"
+"Project-Id-Version: AP Family Trees 1.0.2\n"
 "Report-Msgid-Bugs-To: https://ancestorpress.com/support/\n"
 "POT-Creation-Date: 2025-05-17T00:00:00+00:00\n"
 "MIME-Version: 1.0\n"

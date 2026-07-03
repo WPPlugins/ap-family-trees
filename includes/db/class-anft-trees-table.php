@@ -64,6 +64,7 @@ class ANFT_Trees_Table {
 			ANFT_DB::people(), ANFT_DB::families(), ANFT_DB::children(),
 			ANFT_DB::events(), ANFT_DB::places(), ANFT_DB::notes(),
 			ANFT_DB::note_links(), ANFT_DB::profile_images(), ANFT_DB::charts(),
+			ANFT_DB::field_defs(), ANFT_DB::field_values(),
 		);
 		foreach ( $tables as $table ) {
 			$wpdb->delete( $table, array( 'gedcom' => $gedcom ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter

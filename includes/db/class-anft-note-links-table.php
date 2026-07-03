@@ -62,4 +62,16 @@ class ANFT_Note_Links_Table {
 		global $wpdb;
 		return $wpdb->delete( self::table(), array( 'gedcom' => $gedcom ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 	}
+
+	/**
+	 * Delete all note links attached to a person or family reference.
+	 *
+	 * @param  string $gedcom    Tree slug.
+	 * @param  string $persfamID Person (I..) or family (F..) GEDCOM ID.
+	 * @return int|false
+	 */
+	public static function delete_by_persfam( $gedcom, $persfamID ) {
+		global $wpdb;
+		return $wpdb->delete( self::table(), array( 'gedcom' => $gedcom, 'persfamID' => $persfamID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	}
 }

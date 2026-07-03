@@ -2,17 +2,17 @@
 Contributors: ancestorpress
 Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.0
-Tested up to: 6.8
+Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Publish beautiful, interactive family trees on WordPress. Import GEDCOM files, display multiple chart types, and share your family history online.
+Publish beautiful, interactive family trees on WordPress from GEDCOM. Multiple charts, profile pages, and your family data stays on your own site.
 
 == Description ==
 
-**AP Family Trees** is a new, versatile genealogy plugin built for family historians, authors, publishers and institutions who want to publish genealogical research on their WordPress websites. Import from GEDCOM, display interactive charts, and give every ancestor their own profile page.  Insert family member profile 'cards' into other blog content to create lovely 'pull outs' linking to profile pages. The plugin includes multiple ways to access and display family history content and links on your site so you can integrate your genealogical information seamlessly - whether as a full page family tree chart or a small profile linking box on longer text articles.  All within WordPress and without sending your data to a third-party service.
+**Keep your family history on your own WordPress site - self-hosted, with your data in your own database rather than locked inside a third-party genealogy platform.** AP Family Trees is a versatile genealogy plugin built for family historians, authors, publishers and institutions who want to publish genealogical research on their WordPress websites. Import from GEDCOM, display interactive charts, and give every ancestor their own profile page. Insert family member profile 'cards' into other blog content to create lovely 'pull outs' linking to profile pages. The plugin includes multiple ways to access and display family history content and links on your site so you can integrate your genealogical information seamlessly - whether as a full-page family tree chart or a small profile linking box on longer text articles.
 
 Built by [AncestorPress](https://ancestorpress.com) - tools for family history, built to last.
 
@@ -23,7 +23,7 @@ Built by [AncestorPress](https://ancestorpress.com) - tools for family history, 
 - **Import GEDCOM files** from any genealogy application (Family Tree Maker, Gramps, MacFamilyTree, Ancestry, and all standard GEDCOM 5.5 exporters)
 - **Display a Descendant Vertical chart** - the classic top-down family tree, pan and zoom enabled
 - **Unlimited family members** in a single lineage
-- **Living person privacy controls** - suppress details for individuals flagged as living in your GEDCOM data or marked as living in the plugin
+- **Living person privacy controls** - living people are auto-detected and their details hidden on the front end (configurable; GEDCOM flags and manual marking are also honoured)
 - **Configurable chart boxes** - show or hide photos, dates, spouses, and gender indicators; set name and date formats
 - **Gender colour indicators** - customisable male/female colours in chart boxes
 - **Click any person to re-root the chart** - visitors can make any ancestor or descendant the new starting point
@@ -71,22 +71,6 @@ Everything in Pro, plus:
 
 ---
 
-= Sample Trees =
-
-Here are some live tree chart examples.
-
-* [Chart A1 Descendant Vertical - Free](https://www.ancestorpress.com/family-trees/default-descendant-family-tree-example/)
-* [Chart A2 Descendant Horizontal - Pro Plus](https://www.ancestorpress.com/family-trees/horizontal-descendent-chart-example/)
-* [Chart B1 Ancestor Vertical - Pro Plus](https://www.ancestorpress.com/family-trees/default-pedigree-chart/)
-* [Chart B2 Ancestor Horizontal - Pro](https://www.ancestorpress.com/family-trees/ancestor-horizontal-chart/)
-* [Chart C1 Descendants Compact Text - Pro Plus](https://www.ancestorpress.com/family-trees/descendents-compact-text-chart/)
-* [Chart E Hourglass - Pro Plus](https://www.ancestorpress.com/family-trees/hourglass-chart/)
-* [Family Index directory example - Pro](https://www.ancestorpress.com/family-index-pages/)
-* [Profile block and shortcode cards - Pro](https://www.ancestorpress.com/family-trees/profile-blocks-shortcodes/)
-
-
-
-
 ### Who It Is For
 
 AP Family Trees is designed for:
@@ -100,7 +84,7 @@ AP Family Trees is designed for:
 
 Most genealogy plugins are either too simple (a basic chart widget with no data management) or too complex (requiring server configuration and database imports). AP Family Trees sits in the middle: a proper data-driven plugin that stores your family data cleanly in WordPress, imports from the standard GEDCOM format used by every major genealogy application, and renders interactive, publication-quality charts and profile pages.
 
-Your data stays on your server. There are no third-party accounts to set up and no monthly subscription to a genealogy platform.
+Your data stays on your server, stored in your own WordPress database - not uploaded to an external genealogy platform or locked behind someone else's service.
 
 ---
 
@@ -109,7 +93,7 @@ Your data stays on your server. There are no third-party accounts to set up and 
 This plugin bundles the following open-source libraries. All are GPL-compatible.
 
 * [php-gedcom](https://github.com/mrkrstphr/php-gedcom) by Kristopher Wilson - MIT licence. Used for parsing GEDCOM files on import.
-* [Panzoom](https://github.com/timmywil/panzoom) by Timmy Willison - MIT licence. Used for interactive pan and zoom on family tree charts.
+* [Panzoom](https://github.com/anvaka/panzoom) by Andrei Kashcha - MIT licence. Used for interactive pan and zoom on family tree charts.
 * [Select2](https://select2.org/) by Kevin Brown, Igor Vaynberg, and contributors - MIT licence. Used for searchable dropdowns in the admin interface.
 * [Freemius WordPress SDK](https://github.com/Freemius/wordpress-sdk) by Freemius - MIT licence. Used for licence management on Pro and Pro Plus plans.
 
@@ -147,9 +131,13 @@ The free version supports one family lineage. Pro and Pro Plus support unlimited
 
 Purchase a licence from within the plugin - simply go to the Upgrade tab in the plugin sidebar and follow the instructions. No reinstall is required - Pro features unlock immediately.
 
+= What is the difference between Pro and Pro Plus? =
+
+Pro unlocks the full publishing toolkit: unlimited lineages, full profile pages and compact profile cards, photo galleries, custom fields, member search, GEDCOM export, and the Ancestor Horizontal (pedigree) chart. Pro Plus adds every remaining chart type - Descendant Horizontal, Ancestor Vertical, Descendant Compact Text and Hourglass - plus custom chart colours, PDF and SVG export, and a sortable member directory.
+
 = Does it handle living persons correctly? =
 
-Yes. Living person privacy controls are included in all versions. Details for individuals flagged as living in your GEDCOM (or marked as living in the plugin) are suppressed on the front end.
+Yes. Living person privacy controls are included in all versions. On import, anyone with no recorded death date and born within a configurable number of years of today (default 100, adjustable under AP Family Trees > Options) is automatically treated as living. People flagged as living in your GEDCOM, or marked as living manually in the plugin, are also covered. Details for all living people are suppressed on the front end.
 
 = Can visitors interact with the chart? =
 
@@ -169,22 +157,39 @@ Yes. GEDCOM export is included in Pro and Pro Plus, so you can take your data ba
 
 == Screenshots ==
 
-1. The Descendant Vertical chart with pan, zoom, and full screen controls (top right hamburger menu)- the default view available on all plans.  Pro plans add extra elements such as images.
-2. The Descendant Vertical chart showing clickable icons opening person profile pages or changing the tree root person to focus on different ancestors.
-3. The Descendant Vertical chart showing all options enabled (required Pro).
-4. The Ancestor Horizontal (pedigree) chart - the industry-standard left-to-right ancestor view, available on Pro and above.  Minimal options enabled and showing only three generations in this example.
-5. A full person profile page showing photo, vital dates, relationships, notes, and custom fields (Pro).
-6. The GEDCOM import screen - upload and map your file from any genealogy application.
-7. Chart box configuration - varies depending on licence.  Control which fields, photos, and colours appear in the chart boxes.
-8. The plugin lineages overview - multiple lineages available in the Pro version.
-9. Manually add family members in the Add Member screen - additional field options appear on saving.
+1. The Descendant Vertical chart with pan, zoom, and full screen controls (top right hamburger menu) - the default view available on all plans. All options and buttons enabled and multiple generations showing in this example.
+2. The Ancestor Horizontal (pedigree) chart - the industry-standard left-to-right ancestor view, available on Pro and above. Minimal options enabled and showing only three generations in this example.
+3. A full person profile page showing photo, vital dates, relationships, notes, and custom fields (Pro).
+4. The GEDCOM import screen - upload and map your file from any genealogy application.
+5. Chart box configuration - varies depending on licence. Control which fields, photos, and colours appear in the chart boxes.
+6. The plugin lineages overview - multiple lineages available in the Pro version.
+7. Manually add family members in the Add Member screen - additional field options appear on saving.
 
 == Changelog ==
+
+= 1.0.2 =
+* Licensing: Pro Plus detection now uses the immutable plan identifier, correcting an edge case where some paid customers could be treated as Pro Plus.
+
+= 1.0.1 =
+* Privacy: private people are no longer listed by the member-list shortcodes, and private relatives are shown as "Private" (unlinked) on profile pages, for non-administrators.
+* Privacy: chart re-rooting now validates the requested person belongs to the chart's own tree.
+* Security: hardened the admin "add child" dialog and import result messages against markup in imported names.
+* Licensing: corrected Pro/Pro Plus gating for member search and chart types so premium features are enforced on the server, not only in the browser.
+* Data integrity: deleting a person, family group or lineage now removes all related records (custom fields, images, links, events) instead of leaving orphaned rows.
+* Import: uploaded GEDCOM files are stored in a protected directory, cleaned up after use, and a failed import no longer leaves a half-imported lineage behind.
+* Options: fixed the Settings save button and the living-person year cutoff, which now drives import detection.
+* Housekeeping: removed unused bundled libraries, corrected the Panzoom credit, fixed several display and database-compatibility issues.
 
 = 1.0 =
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Recommended for all users: privacy, security, licensing and data-integrity fixes.
+
+= 1.0.1 =
+Recommended for all users: privacy, security, licensing and data-integrity fixes.
 
 = 1.0 =
 Initial public release.
