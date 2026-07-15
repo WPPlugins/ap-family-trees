@@ -53,24 +53,14 @@ class APFT {
         require_once APFT_DIR . 'includes/class-apft-chart-types.php';
         require_once APFT_DIR . 'includes/class-apft-i18n.php';
         require_once APFT_DIR . 'includes/class-apft-activator.php';
-        require_once APFT_DIR . 'includes/class-apft-import.php';
-        require_once APFT_DIR . 'includes/class-apft-exporter.php';
+        // GEDCOM import and basic export both live in the ANCP Core Library
+        // (loaded on boot); both are free core services.
         require_once APFT_DIR . 'includes/class-apft-migrator.php';
-        // Data access layer.
-        require_once APFT_DIR . 'includes/db/class-anft-db.php';
-        require_once APFT_DIR . 'includes/db/class-anft-trees-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-people-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-families-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-children-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-events-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-event-types-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-places-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-notes-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-note-links-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-profile-images-table.php';
+        // Core data-access layer (ANFT_DB + core table classes) now lives in and
+        // is loaded by the ANCP Core Library on boot (plugins_loaded priority 1),
+        // so it is available to every hook callback. Only the Trees-owned charts
+        // table is loaded here.
         require_once APFT_DIR . 'includes/db/class-anft-charts-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-field-defs-table.php';
-        require_once APFT_DIR . 'includes/db/class-anft-field-values-table.php';
         require_once APFT_DIR . 'admin/class-apft-admin.php';
         require_once APFT_DIR . 'public/class-apft-public.php';
         $this->loader = new APFT_Loader();
@@ -106,6 +96,10 @@ class APFT {
         $this->loader->add_action( 'admin_notices', $plugin_admin, 'add_freemius_brand_header' );
         $this->loader->add_action( 'wp_dashboard_setup', $plugin_admin, 'register_dashboard_widget' );
         $this->loader->add_action( 'wp_ajax_apft_import', $plugin_admin, 'apft_import' );
+        // Basic GEDCOM export is a free core service (the user's own factual data
+        // at full fidelity) - it was free in the live 1.0.2 build and stays free.
+        // The exporter is loaded on boot by the shared core, like the importer.
+        $this->loader->add_action( 'admin_post_apft_export_gedcom', $plugin_admin, 'export_gedcom_download' );
         $this->loader->add_action( 'wp_ajax_apft_toggle_exclusion', $plugin_admin, 'ajax_toggle_exclusion' );
         $this->loader->add_action( 'wp_ajax_apft_set_chart_root', $plugin_admin, 'ajax_set_chart_root' );
         $this->loader->add_action( 'wp_ajax_apft_get_tree_people', $plugin_admin, 'ajax_get_tree_people' );

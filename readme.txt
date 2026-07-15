@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0.2
+Stable tag: 1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ Built by [AncestorPress](https://ancestorpress.com) - tools for family history, 
 ### What You Can Do With the Free Version
 
 - **Import GEDCOM files** from any genealogy application (Family Tree Maker, Gramps, MacFamilyTree, Ancestry, and all standard GEDCOM 5.5 exporters)
+- **Export your data as GEDCOM** - take your complete lineage back to any genealogy application at any time, at full fidelity (people, families, events, relationships, notes, and source citations). Your data is never locked in
 - **Display a Descendant Vertical chart** - the classic top-down family tree, pan and zoom enabled
 - **Unlimited family members** in a single lineage
 - **Living person privacy controls** - living people are auto-detected and their details hidden on the front end (configurable; GEDCOM flags and manual marking are also honoured)
@@ -43,7 +44,6 @@ Unlock the full publishing toolkit:
 - **GEDCOM notes** displayed on profile pages
 - **Custom fields** - unlimited per lineage (text, date, URL, select)
 - **Member search** via shortcode or Gutenberg block
-- **GEDCOM export** - take your data back at any time
 - **Person box links to profile page** - click a name in the chart to open their full profile
 - **Chart edit controls** - add and remove people directly from the chart
 - **Generations control** - floating panel lets visitors adjust how many generations are shown
@@ -133,7 +133,7 @@ Purchase a licence from within the plugin - simply go to the Upgrade tab in the 
 
 = What is the difference between Pro and Pro Plus? =
 
-Pro unlocks the full publishing toolkit: unlimited lineages, full profile pages and compact profile cards, photo galleries, custom fields, member search, GEDCOM export, and the Ancestor Horizontal (pedigree) chart. Pro Plus adds every remaining chart type - Descendant Horizontal, Ancestor Vertical, Descendant Compact Text and Hourglass - plus custom chart colours, PDF and SVG export, and a sortable member directory.
+Pro unlocks the full publishing toolkit: unlimited lineages, full profile pages and compact profile cards, photo galleries, custom fields, member search, and the Ancestor Horizontal (pedigree) chart. Pro Plus adds every remaining chart type - Descendant Horizontal, Ancestor Vertical, Descendant Compact Text and Hourglass - plus custom chart colours, PDF and SVG export, and a sortable member directory.
 
 = Does it handle living persons correctly? =
 
@@ -153,7 +153,7 @@ AP Family Trees outputs standard WordPress HTML and loads its own styles only fo
 
 = Can I export my data? =
 
-Yes. GEDCOM export is included in Pro and Pro Plus, so you can take your data back to any genealogy application at any time.
+Yes. GEDCOM export is a free feature, so you can take your complete data back to any genealogy application at any time - your data is never locked in.
 
 == Screenshots ==
 
@@ -166,6 +166,15 @@ Yes. GEDCOM export is included in Pro and Pro Plus, so you can take your data ba
 7. Manually add family members in the Add Member screen - additional field options appear on saving.
 
 == Changelog ==
+
+= 1.1 =
+* GEDCOM export is now free for everyone.
+* More complete GEDCOM import - notes and media are now imported.
+* Rebuilt on a shared data engine for better reliability and performance on large trees.
+* One-time database upgrade on update; your existing tree data is preserved automatically.
+
+= 1.0.3 =
+* GEDCOM export stays a free feature: export your complete lineage - people, families, events, relationships, notes and source citations - to any genealogy application at any time. The export engine now lives in the shared AncestorPress core.
 
 = 1.0.2 =
 * Licensing: Pro Plus detection now uses the immutable plan identifier, correcting an edge case where some paid customers could be treated as Pro Plus.
@@ -184,6 +193,12 @@ Yes. GEDCOM export is included in Pro and Pro Plus, so you can take your data ba
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.1 =
+This version upgrades to a new data engine. Your family tree data is migrated automatically and preserved. As with any major update, back up your site first.
+
+= 1.0.3 =
+Housekeeping release; no action needed.
 
 = 1.0.2 =
 Recommended for all users: privacy, security, licensing and data-integrity fixes.

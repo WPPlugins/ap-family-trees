@@ -11,7 +11,7 @@
  * Plugin Name:       AP Family Trees
  * Plugin URI:        https://ancestorpress.com/family-trees/
  * Description:       Display beautiful, interactive family trees on your WordPress site. Import a GEDCOM file and embed your tree anywhere with a simple shortcode.
- * Version:           1.0.2
+ * Version:           1.1
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            AncestorPress
@@ -30,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APFT_VERSION', '1.0.2' );
+define( 'APFT_VERSION', '1.1' );
 /**
  * Plugin directory path and URL constants.
  */
@@ -38,6 +38,12 @@ define( 'APFT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'APFT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'APFT_FILE', __FILE__ );
 define( 'APFT_URL', plugin_dir_url( __FILE__ ) );
+// ── AncestorPress Core Library (ANCP Core) ────────────────────────────────────
+// Embedded, versioned core bundled with this plugin (Freemius SDK pattern).
+// Requiring the entry registers this bundle with the shared loader; the loader
+// boots the newest registered version on plugins_loaded (priority 1). The core
+// owns the shared schema; the activator delegates to it.
+require_once APFT_PATH . 'ancp-core/ancp-core.php';
 // ── Freemius SDK integration ──────────────────────────────────────────────────
 // Free-to-premium auto-deactivation.
 if ( function_exists( 'apft_fs' ) ) {
@@ -147,6 +153,12 @@ if ( function_exists( 'apft_fs' ) ) {
 }
 // ── Activation / deactivation hooks ──────────────────────────────────────────
 function apft_ft_activate() {
+    // Boot the core explicitly: the activation hook can fire without a fresh
+    // plugins_loaded for the activating plugin, so we cannot rely on the
+    // plugins_loaded boot here. Idempotent - a no-op if already booted.
+    if ( class_exists( 'ANCP_Core_Loader' ) ) {
+        ANCP_Core_Loader::boot();
+    }
     require_once APFT_PATH . 'includes/class-apft-activator.php';
     APFT_Activator::activate();
 }
@@ -162,7 +174,8 @@ register_deactivation_hook( __FILE__, 'apft_ft_deactivate' );
 require_once APFT_PATH . 'includes/class-apft.php';
 require_once APFT_PATH . 'includes/class-apft-activator.php';
 require_once APFT_PATH . 'includes/class-apft-search-widget.php';
-require_once APFT_PATH . 'includes/db/class-anft-people-table-search.php';
+// Note: the ANFT_* data-access layer (incl. ANFT_People_Table_Search) is loaded
+// by the ANCP Core Library on boot, not required here.
 /**
  * Run database table creation/update check on every load.
  *
@@ -193,7 +206,9 @@ function apft_ft_check_db_version() {
     // probe only here (admin) to catch a previous upgrade that silently failed.
     $needs_tables = $stored_version !== APFT_VERSION;
     if ( !$needs_tables ) {
-        $field_defs_table = $wpdb->prefix . 'apft_field_defs';
+        // Resolve the probe table through the core map so it follows the
+        // apft_ -> ancp_ rename; fall back to the legacy name pre-boot.
+        $field_defs_table = ( class_exists( 'ANCP_Table_Map' ) ? ANCP_Table_Map::name( 'field_defs' ) : $wpdb->prefix . 'apft_field_defs' );
         if ( !$wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $field_defs_table ) ) ) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- schema existence check; caching would mask a missing table after a failed upgrade.
             $needs_tables = true;

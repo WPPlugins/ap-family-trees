@@ -1025,8 +1025,16 @@ class APFT_Public {
 			<header class="apft-profile-header">
 				<?php 
         // Primary profile photo - shown for all users when available.
-        $apft_primary_img = ANFT_Profile_Images_Table::get_primary( $gedcom, $person->personID );
-        $apft_primary_url = ( $apft_primary_img ? $apft_primary_img->url ?? '' : $person->thumb_url ?? '' );
+        // Reads the media/medialinks defphoto (spec-01 item 4) and falls
+        // back to profile_images then the thumbnail during the transition.
+        $apft_primary_url = ( class_exists( 'ANFT_Media' ) ? ANFT_Media::get_display_photo_url( $gedcom, $person->personID ) : '' );
+        if ( '' === $apft_primary_url ) {
+            $apft_primary_img = ANFT_Profile_Images_Table::get_primary( $gedcom, $person->personID );
+            $apft_primary_url = ( $apft_primary_img ? $apft_primary_img->url ?? '' : '' );
+        }
+        if ( '' === $apft_primary_url ) {
+            $apft_primary_url = $person->thumb_url ?? '';
+        }
         if ( $apft_primary_url ) {
             ?>
 				<img src="<?php 

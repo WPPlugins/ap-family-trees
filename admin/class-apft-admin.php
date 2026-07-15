@@ -612,7 +612,7 @@ class APFT_Admin {
                 $i = 1;
                 while ( ANFT_Trees_Table::get_by_gedcom( $slug ) ) {
                     $slug = $base . '-' . $i;
-                    $i++;
+                    ++$i;
                 }
                 $insert = ANFT_Trees_Table::insert( array(
                     'gedcom'   => $slug,
@@ -1087,7 +1087,7 @@ class APFT_Admin {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
         $gedcom_slug = ( isset( $_POST['gedcom_slug'] ) ? sanitize_title( wp_unslash( $_POST['gedcom_slug'] ) ) : '' );
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
-        $result = APFT_Import::run(
+        $result = ANCP_Gedcom_Importer::run(
             $temp_path,
             $tree_name,
             $gedcom_slug,
@@ -1118,6 +1118,44 @@ class APFT_Admin {
             'families' => $result['families'],
             'gedcom'   => $result['gedcom'],
         ) );
+    }
+
+    /**
+     * Stream a GEDCOM export file directly to the browser via admin-post.php.
+     *
+     * Registered on admin_post_apft_export_gedcom. Verifies the nonce and
+     * capability, generates the GEDCOM content entirely in memory, then sends
+     * it as a file download. No GEDCOM data is written to the public filesystem.
+     *
+     * @since  0.6.8
+     * @return void
+     */
+    public function export_gedcom_download() {
+        // Verify nonce - check_admin_referer calls wp_die() on failure.
+        check_admin_referer( 'apft_export_gedcom_nonce', 'apft_export_nonce' );
+        if ( !current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'Permission denied.', 'ap-family-trees' ) );
+        }
+        // Basic GEDCOM export is a free core service - no licence gate.
+        $gedcom = ( isset( $_POST['gedcom'] ) ? sanitize_text_field( wp_unslash( $_POST['gedcom'] ) ) : '' );
+        if ( !$gedcom ) {
+            wp_die( esc_html__( 'No tree selected.', 'ap-family-trees' ) );
+        }
+        $content = ANCP_Gedcom_Exporter::export( $gedcom );
+        if ( is_wp_error( $content ) ) {
+            wp_die( esc_html( $content->get_error_message() ) );
+        }
+        // Build a clean download filename: family-tree-{slug}-YYYY-MM-DD.ged
+        $filename = 'family-tree-' . sanitize_file_name( $gedcom ) . '-' . gmdate( 'Y-m-d' ) . '.ged';
+        // Stream the file to the browser.
+        header( 'Content-Type: text/plain; charset=UTF-8' );
+        header( 'Content-Disposition: attachment; filename="' . rawurlencode( $filename ) . '"' );
+        header( 'Content-Length: ' . strlen( $content ) );
+        header( 'Cache-Control: no-store, no-cache, must-revalidate' );
+        header( 'Pragma: no-cache' );
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- binary/text GEDCOM file content, not HTML output.
+        echo $content;
+        exit;
     }
 
     // ── Dashboard widget ──────────────────────────────────────────────────────
@@ -1335,9 +1373,10 @@ class APFT_Admin {
         ) );
     }
 
-    /* ============================================================================
-       ADD MEMBER PAGE
-       ============================================================================ */
+    /*
+    	============================================================================
+    		ADD MEMBER PAGE
+    		============================================================================ */
     /**
      * Add Member page: display form and handle POST save.
      * Routed from page_people() when action=add.
@@ -1486,9 +1525,10 @@ class APFT_Admin {
         ) );
     }
 
-    /* ════════════════════════════════════════════════════════════════════════
-       FAMILY RELATIONSHIPS - helpers and AJAX handlers
-       ====================================================================== */
+    /*
+    	════════════════════════════════════════════════════════════════════════
+    		FAMILY RELATIONSHIPS - helpers and AJAX handlers
+    		====================================================================== */
     /**
      * Build family relationship data for a person.
      *
