@@ -13,7 +13,7 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  *
@@ -23,5 +23,5 @@ interface Sourceable
     /**
      *
      */
-    public function addSour(\PhpGedcom\Record\SourRef $sour);
+    public function addSour(\AncestorPress\Vendor\PhpGedcom\Record\SourRef $sour);
 }

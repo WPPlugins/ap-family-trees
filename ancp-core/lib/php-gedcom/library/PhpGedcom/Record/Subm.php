@@ -13,9 +13,9 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
-use PhpGedcom\Record;
+use AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  * Class Subm
@@ -159,7 +159,7 @@ class Subm extends Record implements Objectable
     }
 
     /**
-     * @param \PhpGedcom\Record\Chan $chan
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Chan $chan
      * @return Subm
      */
     public function setChan($chan)
@@ -169,7 +169,7 @@ class Subm extends Record implements Objectable
     }
 
     /**
-     * @return \PhpGedcom\Record\Chan
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Chan
      */
     public function getChan()
     {

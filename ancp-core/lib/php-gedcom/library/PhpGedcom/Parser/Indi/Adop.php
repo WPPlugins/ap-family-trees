@@ -13,13 +13,13 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Indi;
 
 /**
  *
  *
  */
-class Adop extends \PhpGedcom\Parser\Indi\Even
+class Adop extends \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Even
 {
     public static function parseAdop($parser, $even)
     {

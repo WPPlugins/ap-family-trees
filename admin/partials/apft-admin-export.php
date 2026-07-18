@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$apft_trees = ANFT_Trees_Table::get_all();
+$apft_trees = \AncestorPress\Core\Trees_Table::get_all();
 ?>
 <!-- tab content: export -->
 

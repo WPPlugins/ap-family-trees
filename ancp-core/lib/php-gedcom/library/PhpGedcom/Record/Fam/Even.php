@@ -13,16 +13,16 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Fam;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Fam;
 
-use \PhpGedcom\Record\Objectable;
-use \PhpGedcom\Record\Sourceable;
-use \PhpGedcom\Record\Noteable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Objectable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Sourceable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Noteable;
 
 /**
  *
  */
-class Even extends \PhpGedcom\Record implements Objectable, Sourceable, Noteable
+class Even extends \AncestorPress\Vendor\PhpGedcom\Record implements Objectable, Sourceable, Noteable
 {
     protected $_type = null;
     protected $_date = null;
@@ -57,7 +57,7 @@ class Even extends \PhpGedcom\Record implements Objectable, Sourceable, Noteable
     /**
      *
      */
-    public function addPhon(\PhpGedcom\Record\Phon $phon)
+    public function addPhon(\AncestorPress\Vendor\PhpGedcom\Record\Phon $phon)
     {
         $this->_phon[] = $phon;
     }
@@ -65,7 +65,7 @@ class Even extends \PhpGedcom\Record implements Objectable, Sourceable, Noteable
     /**
      *
      */
-    public function addObje(\PhpGedcom\Record\ObjeRef $obje)
+    public function addObje(\AncestorPress\Vendor\PhpGedcom\Record\ObjeRef $obje)
     {
         $this->_obje[] = $obje;
     }
@@ -73,7 +73,7 @@ class Even extends \PhpGedcom\Record implements Objectable, Sourceable, Noteable
     /**
      *
      */
-    public function addSour(\PhpGedcom\Record\SourRef $sour)
+    public function addSour(\AncestorPress\Vendor\PhpGedcom\Record\SourRef $sour)
     {
         $this->_sour[] = $sour;
     }
@@ -81,7 +81,7 @@ class Even extends \PhpGedcom\Record implements Objectable, Sourceable, Noteable
     /**
      *
      */
-    public function addNote(\PhpGedcom\Record\NoteRef $note)
+    public function addNote(\AncestorPress\Vendor\PhpGedcom\Record\NoteRef $note)
     {
         $this->_note[] = $note;
     }

@@ -13,9 +13,9 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
-use PhpGedcom\Record;
+use AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  * Class Sour
@@ -179,7 +179,7 @@ class Sour extends Record implements Noteable, Objectable
     }
 
     /**
-     * @param \PhpGedcom\Record\Repo $repo
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Repo $repo
      * @return Sour
      */
     public function setRepo($repo)
@@ -189,7 +189,7 @@ class Sour extends Record implements Noteable, Objectable
     }
 
     /**
-     * @return \PhpGedcom\Record\Repo
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Repo
      */
     public function getRepo()
     {
@@ -251,7 +251,7 @@ class Sour extends Record implements Noteable, Objectable
     }
 
     /**
-     * @param \PhpGedcom\Record\Chan $chan
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Chan $chan
      * @return Sour
      */
     public function setChan($chan)
@@ -261,7 +261,7 @@ class Sour extends Record implements Noteable, Objectable
     }
 
     /**
-     * @return \PhpGedcom\Record\Chan
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Chan
      */
     public function getChan()
     {

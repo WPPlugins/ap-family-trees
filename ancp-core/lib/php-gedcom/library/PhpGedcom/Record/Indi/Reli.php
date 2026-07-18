@@ -13,11 +13,11 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Indi;
 
 /**
  *
  */
-class Reli extends \PhpGedcom\Record\Indi\Attr
+class Reli extends \AncestorPress\Vendor\PhpGedcom\Record\Indi\Attr
 {
 }

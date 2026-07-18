@@ -13,14 +13,14 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Sour;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Sour;
 
-use \PhpGedcom\Record\Noteable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Noteable;
 
 /**
  *
  */
-class Data extends \PhpGedcom\Record implements Noteable
+class Data extends \AncestorPress\Vendor\PhpGedcom\Record implements Noteable
 {
     protected $_even = array();
     protected $_agnc = null;
@@ -44,7 +44,7 @@ class Data extends \PhpGedcom\Record implements Noteable
     /**
      *
      */
-    public function addNote(\PhpGedcom\Record\NoteRef $note)
+    public function addNote(\AncestorPress\Vendor\PhpGedcom\Record\NoteRef $note)
     {
         $this->_note[] = $note;
     }

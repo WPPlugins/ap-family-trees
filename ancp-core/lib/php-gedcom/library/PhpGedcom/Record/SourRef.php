@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  *
  */
-class SourRef extends \PhpGedcom\Record
+class SourRef extends \AncestorPress\Vendor\PhpGedcom\Record
 {
     protected $_isRef   = false;
 

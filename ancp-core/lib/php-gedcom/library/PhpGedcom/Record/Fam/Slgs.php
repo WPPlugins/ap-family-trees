@@ -13,15 +13,15 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Fam;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Fam;
 
-use \PhpGedcom\Record\Sourceable;
-use \PhpGedcom\Record\Noteable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Sourceable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Noteable;
 
 /**
  *
  */
-class Slgs extends \PhpGedcom\Record implements Sourceable, Noteable
+class Slgs extends \AncestorPress\Vendor\PhpGedcom\Record implements Sourceable, Noteable
 {
     protected $_stat;
     protected $_date;
@@ -41,7 +41,7 @@ class Slgs extends \PhpGedcom\Record implements Sourceable, Noteable
     /**
      *
      */
-    public function addSour(\PhpGedcom\Record\SourRef $sour)
+    public function addSour(\AncestorPress\Vendor\PhpGedcom\Record\SourRef $sour)
     {
         $this->_sour[] = $sour;
     }
@@ -49,7 +49,7 @@ class Slgs extends \PhpGedcom\Record implements Sourceable, Noteable
     /**
      *
      */
-    public function addNote(\PhpGedcom\Record\NoteRef $note)
+    public function addNote(\AncestorPress\Vendor\PhpGedcom\Record\NoteRef $note)
     {
         $this->_note[] = $note;
     }

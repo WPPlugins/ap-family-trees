@@ -12,9 +12,9 @@
  *   Stone:   #6B6E6C  muted grey, supporting use
  *   Amber:   #C4831A  accent - CTAs, highlights, badges only
  *
- * Typography:
- *   Headings: Libre Baskerville Bold (loaded via Google Fonts)
- *   UI:       Inter Regular / Medium
+ * Typography (no remote fonts - system stacks only):
+ *   Headings: Libre Baskerville if installed locally, else Georgia serif
+ *   UI:       Inter if installed locally, else the system sans stack
  */
 
 /* ── Variables ─────────────────────────────────────────────────────────────── */

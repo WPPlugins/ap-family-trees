@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\SourRef;
+namespace AncestorPress\Vendor\PhpGedcom\Record\SourRef;
 
 /**
  *
  */
-class Even extends \PhpGedcom\Record
+class Even extends \AncestorPress\Vendor\PhpGedcom\Record
 {
     protected $_even    = null;
     protected $_role    = null;

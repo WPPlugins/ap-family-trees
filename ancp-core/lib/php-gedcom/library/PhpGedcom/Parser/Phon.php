@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Phon extends \PhpGedcom\Parser\Component
+class Phon extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $phone = new \PhpGedcom\Record\Phon();
+        $phone = new \AncestorPress\Vendor\PhpGedcom\Record\Phon();
         $phone->setPhon(trim($record[2]));
 
         $parser->forward();

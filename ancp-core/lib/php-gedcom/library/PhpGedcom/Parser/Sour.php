@@ -13,26 +13,26 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Sour extends \PhpGedcom\Parser\Component
+class Sour extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $identifier = $parser->normalizeIdentifier($record[1]);
         $depth = (int) $record[0];
 
-        $sour = new \PhpGedcom\Record\Sour();
+        $sour = new \AncestorPress\Vendor\PhpGedcom\Record\Sour();
         $sour->setSour($identifier);
 
         $parser->getGedcom()->addSour($sour);
@@ -69,27 +69,27 @@ class Sour extends \PhpGedcom\Parser\Component
                     $sour->setAbbr(trim($record[2]));
                     break;
                 case 'REPO':
-                    $sour->setRepo(\PhpGedcom\Parser\RepoRef::parse($parser));
+                    $sour->setRepo(\AncestorPress\Vendor\PhpGedcom\Parser\RepoRef::parse($parser));
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $sour->addNote($note);
                     }
                     break;
                 case 'DATA':
-                    $sour->setData(\PhpGedcom\Parser\Sour\Data::parse($parser));
+                    $sour->setData(\AncestorPress\Vendor\PhpGedcom\Parser\Sour\Data::parse($parser));
                     break;
                 case 'OBJE':
-                    $obje = \PhpGedcom\Parser\ObjeRef::parse($parser);
+                    $obje = \AncestorPress\Vendor\PhpGedcom\Parser\ObjeRef::parse($parser);
                     $sour->addObje($obje);
                     break;
                 case 'REFN':
-                    $refn = \PhpGedcom\Parser\Refn::parse($parser);
+                    $refn = \AncestorPress\Vendor\PhpGedcom\Parser\Refn::parse($parser);
                     $sour->addRefn($refn);
                     break;
                 case 'CHAN':
-                    $chan = \PhpGedcom\Parser\Chan::parse($parser);
+                    $chan = \AncestorPress\Vendor\PhpGedcom\Parser\Chan::parse($parser);
                     $sour->setChan($chan);
                     break;
                 default:

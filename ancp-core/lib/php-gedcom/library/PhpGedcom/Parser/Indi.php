@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Indi extends \PhpGedcom\Parser\Component
+class Indi extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $identifier = $parser->normalizeIdentifier($record[1]);
         $depth = (int) $record[0];
 
-        $indi = new \PhpGedcom\Record\Indi();
+        $indi = new \AncestorPress\Vendor\PhpGedcom\Record\Indi();
         $indi->setId($identifier);
 
         $parser->getGedcom()->addIndi($indi);
@@ -53,7 +53,7 @@ class Indi extends \PhpGedcom\Parser\Component
 
                 switch ($recordType) {
                     case 'NAME':
-                        $name = \PhpGedcom\Parser\Indi\Name::parse($parser);
+                        $name = \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Name::parse($parser);
                         $indi->addName($name);
                         break;
                     case 'ALIA':
@@ -77,23 +77,23 @@ class Indi extends \PhpGedcom\Parser\Component
                         $indi->setAfn(trim($record[2]));
                         break;
                     case 'CHAN':
-                        $chan = \PhpGedcom\Parser\Chan::parse($parser);
+                        $chan = \AncestorPress\Vendor\PhpGedcom\Parser\Chan::parse($parser);
                         $indi->setChan($chan);
                         break;
                     case 'FAMS':
-                        $fams = \PhpGedcom\Parser\Indi\Fams::parse($parser);
+                        $fams = \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Fams::parse($parser);
                         if ($fams) {
                             $indi->addFams($fams);
                         }
                         break;
                     case 'FAMC':
-                        $famc = \PhpGedcom\Parser\Indi\Famc::parse($parser);
+                        $famc = \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Famc::parse($parser);
                         if ($famc) {
                             $indi->addFamc($famc);
                         }
                         break;
                     case 'ASSO':
-                        $asso = \PhpGedcom\Parser\Indi\Asso::parse($parser);
+                        $asso = \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Asso::parse($parser);
                         $indi->addAsso($asso);
                         break;
                     case 'ANCI':
@@ -106,7 +106,7 @@ class Indi extends \PhpGedcom\Parser\Component
                         $indi->addSubm($parser->normalizeIdentifier($record[2]));
                         break;
                     case 'REFN':
-                        $ref = \PhpGedcom\Parser\Refn::parse($parser);
+                        $ref = \AncestorPress\Vendor\PhpGedcom\Parser\Refn::parse($parser);
                         $indi->addRefn($ref);
                         break;
                     case 'BAPL':
@@ -114,23 +114,23 @@ class Indi extends \PhpGedcom\Parser\Component
                     case 'ENDL':
                     case 'SLGC':
                         $className = ucfirst(strtolower($recordType));
-                        $class = '\\PhpGedcom\\Parser\\Indi\\' . $className;
+                        $class = '\\AncestorPress\Vendor\PhpGedcom\\Parser\\Indi\\' . $className;
 
                         $lds = $class::parse($parser);
                         $indi->{'set' . $recordType}($lds);
                         break;
                     case 'OBJE':
-                        $obje = \PhpGedcom\Parser\ObjeRef::parse($parser);
+                        $obje = \AncestorPress\Vendor\PhpGedcom\Parser\ObjeRef::parse($parser);
                         $indi->addObje($obje);
                         break;
                     case 'NOTE':
-                        $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                        $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                         if ($note) {
                             $indi->addNote($note);
                         }
                         break;
                     case 'SOUR':
-                        $sour = \PhpGedcom\Parser\SourRef::parse($parser);
+                        $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);
                         $indi->addSour($sour);
                         break;
                     case 'ADOP':
@@ -157,7 +157,7 @@ class Indi extends \PhpGedcom\Parser\Component
                     case 'WILL':
                     case 'EVEN':
                         $className = ucfirst(strtolower($recordType));
-                        $class = '\\PhpGedcom\\Parser\\Indi\\' . $className;
+                        $class = '\\AncestorPress\Vendor\PhpGedcom\\Parser\\Indi\\' . $className;
 
                         $event = $class::parse($parser);
                         $indi->addEven($event);
@@ -176,7 +176,7 @@ class Indi extends \PhpGedcom\Parser\Component
                     case 'SSN':
                     case 'TITL':
                         $className = ucfirst(strtolower($recordType));
-                        $class = '\\PhpGedcom\\Parser\\Indi\\' . $className;
+                        $class = '\\AncestorPress\Vendor\PhpGedcom\\Parser\\Indi\\' . $className;
 
                         $att = $class::parse($parser);
                         $indi->addAttr($att);

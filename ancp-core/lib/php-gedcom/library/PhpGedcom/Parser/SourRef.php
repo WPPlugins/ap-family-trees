@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class SourRef extends \PhpGedcom\Parser\Component
+class SourRef extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $sour = new \PhpGedcom\Record\SourRef();
+        $sour = new \AncestorPress\Vendor\PhpGedcom\Record\SourRef();
         $sour->setSour($record[2]);
 
         $parser->forward();
@@ -63,13 +63,13 @@ class SourRef extends \PhpGedcom\Parser\Component
                     $sour->setText($parser->parseMultiLineRecord());
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $sour->addNote($note);
                     }
                     break;
                 case 'DATA':
-                    $sour->setData(\PhpGedcom\Parser\Sour\Data::parse($parser));
+                    $sour->setData(\AncestorPress\Vendor\PhpGedcom\Parser\Sour\Data::parse($parser));
                     break;
                 case 'QUAY':
                     $sour->setQuay(trim($record[2]));
@@ -78,7 +78,7 @@ class SourRef extends \PhpGedcom\Parser\Component
                     $sour->setPage(trim($record[2]));
                     break;
                 case 'EVEN':
-                    $even = \PhpGedcom\Parser\SourRef\Even::parse($parser);
+                    $even = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef\Even::parse($parser);
                     $sour->setEven($even);
                     break;
                 default:

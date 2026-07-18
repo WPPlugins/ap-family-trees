@@ -13,26 +13,26 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Obje extends \PhpGedcom\Parser\Component
+class Obje extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $identifier = $parser->normalizeIdentifier($record[1]);
         $depth = (int) $record[0];
 
-        $obje = new \PhpGedcom\Record\Obje();
+        $obje = new \AncestorPress\Vendor\PhpGedcom\Record\Obje();
         $obje->setId($identifier);
 
         $parser->getGedcom()->addObje($obje);
@@ -72,20 +72,20 @@ class Obje extends \PhpGedcom\Parser\Component
                     $obje->setRin(trim($record[2]));
                     break;
                 case 'REFN':
-                    $refn = \PhpGedcom\Parser\Refn::parse($parser);
+                    $refn = \AncestorPress\Vendor\PhpGedcom\Parser\Refn::parse($parser);
                     $obje->addRefn($refn);
                     break;
                 case 'BLOB':
                     $obje->setBlob($parser->parseMultiLineRecord());
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $obje->addNote($note);
                     }
                     break;
                 case 'CHAN':
-                    $chan = \PhpGedcom\Parser\Chan::parse($parser);
+                    $chan = \AncestorPress\Vendor\PhpGedcom\Parser\Chan::parse($parser);
                     $obje->setChan($chan);
                     break;
                 default:

@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Fam;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Fam;
 
 /**
  *
  *
  */
-class Marl extends \PhpGedcom\Parser\Fam\Even
+class Marl extends \AncestorPress\Vendor\PhpGedcom\Parser\Fam\Even
 {
 }

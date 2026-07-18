@@ -13,7 +13,7 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  *
@@ -23,5 +23,5 @@ interface Objectable
     /**
      *
      */
-    public function addObje(\PhpGedcom\Record\ObjeRef $obje);
+    public function addObje(\AncestorPress\Vendor\PhpGedcom\Record\ObjeRef $obje);
 }

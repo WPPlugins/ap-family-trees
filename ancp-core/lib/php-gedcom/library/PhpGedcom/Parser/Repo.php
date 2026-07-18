@@ -13,26 +13,26 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Repo extends \PhpGedcom\Parser\Component
+class Repo extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $identifier = $parser->normalizeIdentifier($record[1]);
         $depth = (int) $record[0];
 
-        $repo = new \PhpGedcom\Record\Repo();
+        $repo = new \AncestorPress\Vendor\PhpGedcom\Record\Repo();
         $repo->setRepo($identifier);
 
         $parser->getGedcom()->addRepo($repo);
@@ -54,23 +54,23 @@ class Repo extends \PhpGedcom\Parser\Component
                     $repo->setName(trim($record[2]));
                     break;
                 case 'ADDR':
-                    $addr = \PhpGedcom\Parser\Addr::parse($parser);
+                    $addr = \AncestorPress\Vendor\PhpGedcom\Parser\Addr::parse($parser);
                     $repo->setAddr($addr);
                     break;
                 case 'PHON':
-                    $phon = \PhpGedcom\Parser\Phon::parse($parser);
+                    $phon = \AncestorPress\Vendor\PhpGedcom\Parser\Phon::parse($parser);
                     $repo->addPhon($phon);
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     $repo->addNote($note);
                     break;
                 case 'REFN':
-                    $refn = \PhpGedcom\Parser\Refn::parse($parser);
+                    $refn = \AncestorPress\Vendor\PhpGedcom\Parser\Refn::parse($parser);
                     $repo->addRefn($refn);
                     break;
                 case 'CHAN':
-                    $chan = \PhpGedcom\Parser\Chan::parse($parser);
+                    $chan = \AncestorPress\Vendor\PhpGedcom\Parser\Chan::parse($parser);
                     $repo->setChan($chan);
                     break;
                 case 'RIN':

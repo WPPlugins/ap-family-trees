@@ -4,7 +4,7 @@
  * AP Family Trees - Family Relationships Panel (Edit Member page).
  *
  * Variables provided by page_member_edit():
- *   $person            - anft_people row object
+ *   $person            - shared-core people row object
  *   $apft_rel          - array from apft_get_family_relations()
  *   $apft_family_nonce - wp_create_nonce( 'apft_family_' . $person->id )
  *

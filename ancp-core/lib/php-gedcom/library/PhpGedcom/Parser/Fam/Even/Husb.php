@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Fam\Even;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Fam\Even;
 
 /**
  *
  *
  */
-class Husb extends \PhpGedcom\Parser\Component
+class Husb extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $husband = new \PhpGedcom\Record\Fam\Even\Husb();
+        $husband = new \AncestorPress\Vendor\PhpGedcom\Record\Fam\Even\Husb();
 
         $parser->forward();
 

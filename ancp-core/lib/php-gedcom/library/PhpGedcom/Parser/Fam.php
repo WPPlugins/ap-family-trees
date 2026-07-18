@@ -13,13 +13,13 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Fam extends \PhpGedcom\Parser\Component
+class Fam extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
     protected static $_eventTypes = array(
         'ANUL',
@@ -38,13 +38,13 @@ class Fam extends \PhpGedcom\Parser\Component
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $identifier = $parser->normalizeIdentifier($record[1]);
         $depth = (int) $record[0];
 
-        $fam = new \PhpGedcom\Record\Fam();
+        $fam = new \AncestorPress\Vendor\PhpGedcom\Record\Fam();
         $fam->setId($identifier);
 
         $parser->getGedcom()->addFam($fam);
@@ -81,29 +81,29 @@ class Fam extends \PhpGedcom\Parser\Component
                     $fam->setRin(trim($record[2]));
                     break;
                 case 'CHAN':
-                    $chan = \PhpGedcom\Parser\Chan::parse($parser);
+                    $chan = \AncestorPress\Vendor\PhpGedcom\Parser\Chan::parse($parser);
                     $fam->setChan($chan);
                     break;
                 case 'SLGS':
-                    $slgs = \PhpGedcom\Parser\Fam\Slgs::parse($parser);
+                    $slgs = \AncestorPress\Vendor\PhpGedcom\Parser\Fam\Slgs::parse($parser);
                     $fam->addSlgs($slgs);
                     break;
                 case 'REFN':
-                    $ref = \PhpGedcom\Parser\Refn::parse($parser);
+                    $ref = \AncestorPress\Vendor\PhpGedcom\Parser\Refn::parse($parser);
                     $fam->addRefn($ref);
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $fam->addNote($note);
                     }
                     break;
                 case 'SOUR':
-                    $sour = \PhpGedcom\Parser\SourRef::parse($parser);
+                    $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);
                     $fam->addSour($sour);
                     break;
                 case 'OBJE':
-                    $obje = \PhpGedcom\Parser\ObjeRef::parse($parser);
+                    $obje = \AncestorPress\Vendor\PhpGedcom\Parser\ObjeRef::parse($parser);
                     $fam->addObje($obje);
                     break;
                 case 'EVEN':
@@ -118,7 +118,7 @@ class Fam extends \PhpGedcom\Parser\Component
                 case 'MARL':
                 case 'MARS':
                     $className = ucfirst(strtolower($recordType));
-                    $class = '\\PhpGedcom\\Parser\\Fam\\' . $className;
+                    $class = '\\AncestorPress\Vendor\PhpGedcom\\Parser\\Fam\\' . $className;
 
                     $even = $class::parse($parser);
                     $fam->addEven($even);

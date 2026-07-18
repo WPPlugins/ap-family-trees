@@ -11,8 +11,8 @@
  * Plugin Name:       AP Family Trees
  * Plugin URI:        https://ancestorpress.com/family-trees/
  * Description:       Display beautiful, interactive family trees on your WordPress site. Import a GEDCOM file and embed your tree anywhere with a simple shortcode.
- * Version:           1.1
- * Requires at least: 6.0
+ * Version:           1.2
+ * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            AncestorPress
  * Author URI:        https://ancestorpress.com/
@@ -30,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APFT_VERSION', '1.1' );
+define( 'APFT_VERSION', '1.2' );
 /**
  * Plugin directory path and URL constants.
  */
@@ -156,8 +156,8 @@ function apft_ft_activate() {
     // Boot the core explicitly: the activation hook can fire without a fresh
     // plugins_loaded for the activating plugin, so we cannot rely on the
     // plugins_loaded boot here. Idempotent - a no-op if already booted.
-    if ( class_exists( 'ANCP_Core_Loader' ) ) {
-        ANCP_Core_Loader::boot();
+    if ( class_exists( 'AncestorPress\\Core\\Loader' ) ) {
+        \AncestorPress\Core\Loader::boot();
     }
     require_once APFT_PATH . 'includes/class-apft-activator.php';
     APFT_Activator::activate();
@@ -173,8 +173,8 @@ register_deactivation_hook( __FILE__, 'apft_ft_deactivate' );
 // ── Load and run the plugin ───────────────────────────────────────────────────
 require_once APFT_PATH . 'includes/class-apft.php';
 require_once APFT_PATH . 'includes/class-apft-activator.php';
-require_once APFT_PATH . 'includes/class-apft-search-widget.php';
-// Note: the ANFT_* data-access layer (incl. ANFT_People_Table_Search) is loaded
+require_once APFT_PATH . 'includes/apft-chart-block.php';
+// Note: the shared core data-access layer (incl. People_Table_Search) is loaded
 // by the ANCP Core Library on boot, not required here.
 /**
  * Run database table creation/update check on every load.
@@ -185,7 +185,7 @@ require_once APFT_PATH . 'includes/class-apft-search-widget.php';
  * the stored DB version does not match the current plugin version.
  *
  * Only create_tables() is called here - not the full activate() - because
- * ANFT_* table classes load inside the APFT constructor which has not run
+ * core table classes load inside the APFT constructor which has not run
  * yet at plugins_loaded priority 10. Full seeding only runs on first
  * activation via register_activation_hook.
  *
@@ -208,7 +208,7 @@ function apft_ft_check_db_version() {
     if ( !$needs_tables ) {
         // Resolve the probe table through the core map so it follows the
         // apft_ -> ancp_ rename; fall back to the legacy name pre-boot.
-        $field_defs_table = ( class_exists( 'ANCP_Table_Map' ) ? ANCP_Table_Map::name( 'field_defs' ) : $wpdb->prefix . 'apft_field_defs' );
+        $field_defs_table = ( class_exists( 'AncestorPress\\Core\\Table_Map' ) ? \AncestorPress\Core\Table_Map::name( 'field_defs' ) : $wpdb->prefix . 'apft_field_defs' );
         if ( !$wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $field_defs_table ) ) ) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- schema existence check; caching would mask a missing table after a failed upgrade.
             $needs_tables = true;
@@ -216,7 +216,7 @@ function apft_ft_check_db_version() {
     }
     if ( $needs_tables ) {
         APFT_Activator::create_tables();
-        // Hardcoded option name avoids ANFT_DB class dependency at this point.
+        // Hardcoded option name avoids Tables class dependency at this point.
         update_option( 'apft_ft_db_version', APFT_VERSION );
     }
 }

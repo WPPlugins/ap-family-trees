@@ -13,7 +13,7 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom;
+namespace AncestorPress\Vendor\PhpGedcom;
 
 /**
  *

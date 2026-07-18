@@ -13,7 +13,7 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Writer;
+namespace AncestorPress\Vendor\PhpGedcom\Writer;
 
 /**
  *
@@ -21,11 +21,11 @@ namespace PhpGedcom\Writer;
 class Head
 {
     /**
-     * @param \PhpGedcom\Record\Head $head
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Head $head
      * @param string $format
      * @return string
      */
-    public static function convert(\PhpGedcom\Record\Head &$head, $format = self::GEDCOM55)
+    public static function convert(\AncestorPress\Vendor\PhpGedcom\Record\Head &$head, $format = self::GEDCOM55)
     {
         $output = "0 HEAD\n" .
 

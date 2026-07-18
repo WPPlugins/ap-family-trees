@@ -13,8 +13,8 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Indi;
 
-class Note extends \PhpGedcom\Record\NoteRefAbstract
+class Note extends \AncestorPress\Vendor\PhpGedcom\Record\NoteRefAbstract
 {
 }

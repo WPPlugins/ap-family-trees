@@ -13,9 +13,9 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
-use PhpGedcom\Record;
+use AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  * Class Addr

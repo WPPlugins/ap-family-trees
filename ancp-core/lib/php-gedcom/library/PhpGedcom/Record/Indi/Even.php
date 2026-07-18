@@ -13,9 +13,9 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Indi;
 
-use \PhpGedcom\Record;
+use \AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  * Class Even
@@ -161,7 +161,7 @@ class Even extends Record implements Record\Objectable, Record\Sourceable, Recor
     }
 
     /**
-     * @param \PhpGedcom\Record\Addr $addr
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Addr $addr
      * @return Even
      */
     public function setAddr(Record\Addr $addr)
@@ -171,7 +171,7 @@ class Even extends Record implements Record\Objectable, Record\Sourceable, Recor
     }
 
     /**
-     * @return \PhpGedcom\Record\Addr
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Addr
      */
     public function getAddr()
     {
@@ -251,7 +251,7 @@ class Even extends Record implements Record\Objectable, Record\Sourceable, Recor
     }
 
     /**
-     * @param \PhpGedcom\Record\Indi\Even\Plac $plac
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Indi\Even\Plac $plac
      * @return Even
      */
     public function setPlac(Record\Indi\Even\Plac $plac)
@@ -261,7 +261,7 @@ class Even extends Record implements Record\Objectable, Record\Sourceable, Recor
     }
 
     /**
-     * @return \PhpGedcom\Record\Indi\Even\Plac
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Indi\Even\Plac
      */
     public function getPlac()
     {

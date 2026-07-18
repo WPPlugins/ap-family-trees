@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Indi;
 
 /**
  *
  */
-class Name extends \PhpGedcom\Record implements \PhpGedcom\Record\Sourceable
+class Name extends \AncestorPress\Vendor\PhpGedcom\Record implements \AncestorPress\Vendor\PhpGedcom\Record\Sourceable
 {
     protected $_name = null;
     protected $_npfx = null;
@@ -41,7 +41,7 @@ class Name extends \PhpGedcom\Record implements \PhpGedcom\Record\Sourceable
     /**
      *
      */
-    public function addSour(\PhpGedcom\Record\SourRef $sour)
+    public function addSour(\AncestorPress\Vendor\PhpGedcom\Record\SourRef $sour)
     {
         $this->_sour[] = $sour;
     }
@@ -49,7 +49,7 @@ class Name extends \PhpGedcom\Record implements \PhpGedcom\Record\Sourceable
     /**
      *
      */
-    public function addNote(\PhpGedcom\Record\NoteRef $note)
+    public function addNote(\AncestorPress\Vendor\PhpGedcom\Record\NoteRef $note)
     {
         $this->_note[] = $note;
     }

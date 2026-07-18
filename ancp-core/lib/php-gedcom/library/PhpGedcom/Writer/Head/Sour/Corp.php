@@ -13,7 +13,7 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Writer\Head\Sour;
+namespace AncestorPress\Vendor\PhpGedcom\Writer\Head\Sour;
 
 /**
  *
@@ -21,18 +21,18 @@ namespace PhpGedcom\Writer\Head\Sour;
 class Corp
 {
     /**
-     * @param \PhpGedcom\Record\Head\Sour\Corp $corp
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Head\Sour\Corp $corp
      * @param string $format
      * @param int $level
      * @return string
      */
-    public static function convert(\PhpGedcom\Record\Head\Sour\Corp &$corp, $format = self::GEDCOM55, $level = 2)
+    public static function convert(\AncestorPress\Vendor\PhpGedcom\Record\Head\Sour\Corp &$corp, $format = self::GEDCOM55, $level = 2)
     {
         $output = "{$level} CORP " . $corp->corp . "\n" .
-            \PhpGedcom\Writer\Addr::convert($corp->addr, $format, $level + 1);
+            \AncestorPress\Vendor\PhpGedcom\Writer\Addr::convert($corp->addr, $format, $level + 1);
 
         foreach ($corp->phon as $phon) {
-            $output .= \PhpGedcom\Writer\Phon::convert($phon, $format, $level + 1);
+            $output .= \AncestorPress\Vendor\PhpGedcom\Writer\Phon::convert($phon, $format, $level + 1);
         }
 
         return $output;

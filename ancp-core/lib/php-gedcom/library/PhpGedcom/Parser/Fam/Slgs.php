@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Fam;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Fam;
 
 /**
  *
  *
  */
-class Slgs extends \PhpGedcom\Parser\Component
+class Slgs extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $slgs = new \PhpGedcom\Record\Fam\Slgs();
+        $slgs = new \AncestorPress\Vendor\PhpGedcom\Record\Fam\Slgs();
 
         $parser->forward();
 
@@ -59,11 +59,11 @@ class Slgs extends \PhpGedcom\Parser\Component
                     $slgs->setTemp(trim($record[2]));
                     break;
                 case 'SOUR':
-                    $sour = \PhpGedcom\Parser\SourRef::parse($parser);
+                    $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);
                     $slgs->addSour($sour);
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $slgs->addNote($note);
                     }

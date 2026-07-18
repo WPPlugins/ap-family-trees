@@ -13,9 +13,9 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
-use PhpGedcom\Record;
+use AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  * Class Repo
@@ -154,7 +154,7 @@ class Repo extends Record implements Noteable
     }
 
     /**
-     * @param \PhpGedcom\Record\Addr $addr
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Addr $addr
      * @return Repo
      */
     public function setAddr($addr)
@@ -164,7 +164,7 @@ class Repo extends Record implements Noteable
     }
 
     /**
-     * @return \PhpGedcom\Record\Addr
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Addr
      */
     public function getAddr()
     {
@@ -190,7 +190,7 @@ class Repo extends Record implements Noteable
     }
 
     /**
-     * @param \PhpGedcom\Record\Chan $chan
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Chan $chan
      * @return Repo
      */
     public function setChan($chan)
@@ -200,7 +200,7 @@ class Repo extends Record implements Noteable
     }
 
     /**
-     * @return \PhpGedcom\Record\Chan
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Chan
      */
     public function getChan()
     {

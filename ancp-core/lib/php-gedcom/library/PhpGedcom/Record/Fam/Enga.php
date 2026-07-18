@@ -13,11 +13,11 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Fam;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Fam;
 
 /**
  *
  */
-class Enga extends \PhpGedcom\Record\Fam\Even
+class Enga extends \AncestorPress\Vendor\PhpGedcom\Record\Fam\Even
 {
 }

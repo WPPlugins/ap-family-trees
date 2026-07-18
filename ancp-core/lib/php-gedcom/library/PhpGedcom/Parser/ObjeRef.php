@@ -13,23 +13,23 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class ObjeRef extends \PhpGedcom\Parser\Component
+class ObjeRef extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
     /**
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $obje = new \PhpGedcom\Record\ObjeRef();
+        $obje = new \AncestorPress\Vendor\PhpGedcom\Record\ObjeRef();
 
         if (isset($record[2])) {
             $obje->setIsReference(true);
@@ -61,7 +61,7 @@ class ObjeRef extends \PhpGedcom\Parser\Component
                     $obje->setForm(trim($record[2]));
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $obje->addNote($note);
                     }

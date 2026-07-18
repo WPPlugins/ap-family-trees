@@ -122,12 +122,12 @@ class APFT_Migrator {
 			$gedcom_slug = self::make_slug( $term->slug ?: $term->name );
 
 			// Skip trees already migrated.
-			if ( ANFT_Trees_Table::get_by_gedcom( $gedcom_slug ) ) {
+			if ( \AncestorPress\Core\Trees_Table::get_by_gedcom( $gedcom_slug ) ) {
 				continue;
 			}
 
 			// Create the tree record.
-			$tree_id = ANFT_Trees_Table::insert( array(
+			$tree_id = \AncestorPress\Core\Trees_Table::insert( array(
 				'gedcom'   => $gedcom_slug,
 				'treename' => $term->name,
 			) );
@@ -196,7 +196,7 @@ class APFT_Migrator {
 			}
 
 			// Skip if already migrated.
-			if ( ANFT_People_Table::get_by_ref( $gedcom_slug, $personID ) ) {
+			if ( \AncestorPress\Core\People_Table::get_by_ref( $gedcom_slug, $personID ) ) {
 				continue;
 			}
 
@@ -259,15 +259,15 @@ class APFT_Migrator {
 
 				if ( 'BIRT' === $type && ! $birthdate ) {
 					$birthdate   = $date;
-					$birthdatetr = ANFT_DB::normalise_date( $date );
+					$birthdatetr = \AncestorPress\Core\Tables::normalise_date( $date );
 					$birthplace  = $plac;
 				} elseif ( 'DEAT' === $type && ! $deathdate ) {
 					$deathdate   = $date;
-					$deathdatetr = ANFT_DB::normalise_date( $date );
+					$deathdatetr = \AncestorPress\Core\Tables::normalise_date( $date );
 					$deathplace  = $plac;
 				} elseif ( in_array( $type, array( 'BURI', 'CREM' ), true ) && ! $burialdate ) {
 					$burialdate   = $date;
-					$burialdatetr = ANFT_DB::normalise_date( $date );
+					$burialdatetr = \AncestorPress\Core\Tables::normalise_date( $date );
 					$burialplace  = $plac;
 				}
 			}
@@ -292,7 +292,7 @@ class APFT_Migrator {
 				$thumb_url = $thumb_src[0] ?? '';
 			}
 
-			$person_db_id = ANFT_People_Table::insert( array(
+			$person_db_id = \AncestorPress\Core\People_Table::insert( array(
 				'gedcom'       => $gedcom_slug,
 				'personID'     => $personID,
 				'firstname'    => sanitize_text_field( $firstname ),
@@ -324,12 +324,12 @@ class APFT_Migrator {
 				$type = strtoupper( $ev['type'] ?? '' );
 				$date = $ev['date'] ?? '';
 				$plac = $ev['plac'] ?? '';
-				ANFT_Events_Table::insert( array(
+				\AncestorPress\Core\Events_Table::insert( array(
 					'gedcom'      => $gedcom_slug,
 					'persfamID'   => $personID,
 					'eventtypeID' => $type,
 					'eventdate'   => sanitize_text_field( $date ),
-					'eventdatetr' => ANFT_DB::normalise_date( $date ),
+					'eventdatetr' => \AncestorPress\Core\Tables::normalise_date( $date ),
 					'eventplace'  => sanitize_text_field( $plac ),
 				) );
 			}
@@ -341,12 +341,12 @@ class APFT_Migrator {
 				$note_text = trim( $note_text );
 				if ( ! $note_text ) { continue; }
 				$note_ref = 'N' . $post->ID . '_' . $ni;
-				ANFT_Notes_Table::insert( array(
+				\AncestorPress\Core\Notes_Table::insert( array(
 					'gedcom' => $gedcom_slug,
 					'noteID' => $note_ref,
 					'note'   => sanitize_textarea_field( $note_text ),
 				) );
-				ANFT_Note_Links_Table::insert( array(
+				\AncestorPress\Core\Note_Links_Table::insert( array(
 					'gedcom'    => $gedcom_slug,
 					'persfamID' => $personID,
 					'noteID'    => $note_ref,
@@ -355,7 +355,7 @@ class APFT_Migrator {
 
 			// Migrate profile image.
 			if ( $thumb_url ) {
-				ANFT_Profile_Images_Table::insert( array(
+				\AncestorPress\Core\Profile_Images_Table::insert( array(
 					'gedcom'   => $gedcom_slug,
 					'personID' => $personID,
 					'url'      => esc_url_raw( $thumb_url ),
@@ -404,7 +404,7 @@ class APFT_Migrator {
 				$familyID = 'F' . $post->ID;
 			}
 
-			if ( ANFT_Families_Table::get_by_ref( $gedcom_slug, $familyID ) ) {
+			if ( \AncestorPress\Core\Families_Table::get_by_ref( $gedcom_slug, $familyID ) ) {
 				continue;
 			}
 
@@ -427,17 +427,17 @@ class APFT_Migrator {
 				$plac = $ev['plac'] ?? '';
 				if ( 'MARR' === $type && ! $marrdate ) {
 					$marrdate   = $date;
-					$marrdatetr = ANFT_DB::normalise_date( $date );
+					$marrdatetr = \AncestorPress\Core\Tables::normalise_date( $date );
 					$marrplace  = $plac;
 				}
 				if ( 'DIV' === $type && ! $divdate ) {
 					$divdate  = $date;
-					$divdatetr = ANFT_DB::normalise_date( $date );
+					$divdatetr = \AncestorPress\Core\Tables::normalise_date( $date );
 					$divplace = $plac;
 				}
 			}
 
-			$family_db_id = ANFT_Families_Table::insert( array(
+			$family_db_id = \AncestorPress\Core\Families_Table::insert( array(
 				'gedcom'     => $gedcom_slug,
 				'familyID'   => $familyID,
 				'husband'    => sanitize_text_field( $husband ),
@@ -459,7 +459,7 @@ class APFT_Migrator {
 				$child_personID = is_array( $child_ref ) ? ( $child_ref['ref'] ?? '' ) : $child_ref;
 				$child_personID = trim( $child_personID );
 				if ( ! $child_personID ) { continue; }
-				ANFT_Children_Table::insert( array(
+				\AncestorPress\Core\Children_Table::insert( array(
 					'gedcom'   => $gedcom_slug,
 					'familyID' => $familyID,
 					'personID' => sanitize_text_field( $child_personID ),
@@ -514,7 +514,7 @@ class APFT_Migrator {
 				$settings = array();
 			}
 
-			ANFT_Charts_Table::insert( array(
+			APFT_Charts_Table::insert( array(
 				'gedcom'      => $gedcom_slug,
 				'chart_title' => sanitize_text_field( $post->post_title ),
 				'settings'    => $settings,
@@ -537,7 +537,7 @@ class APFT_Migrator {
 		$slug    = sanitize_title( $source ) ?: 'tree-' . time();
 		$base    = $slug;
 		$counter = 1;
-		while ( ANFT_Trees_Table::get_by_gedcom( $slug ) ) {
+		while ( \AncestorPress\Core\Trees_Table::get_by_gedcom( $slug ) ) {
 			$slug = $base . '-' . $counter++;
 		}
 		return $slug;

@@ -13,26 +13,26 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class RepoRef extends \PhpGedcom\Parser\Component
+class RepoRef extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $identifier = $parser->normalizeIdentifier($record[2]);
         $depth = (int) $record[0];
 
-        $repo = new \PhpGedcom\Record\RepoRef();
+        $repo = new \AncestorPress\Vendor\PhpGedcom\Record\RepoRef();
         $repo->setRepo($identifier);
 
         $parser->forward();
@@ -49,10 +49,10 @@ class RepoRef extends \PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'CALN':
-                    $repo->addCaln(\PhpGedcom\Parser\Caln::parse($parser));
+                    $repo->addCaln(\AncestorPress\Vendor\PhpGedcom\Parser\Caln::parse($parser));
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $repo->addNote($note);
                     }

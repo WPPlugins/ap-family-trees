@@ -13,16 +13,16 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Indi;
 
-use \PhpGedcom\Record\Sourceable;
-use \PhpGedcom\Record\Noteable;
-use \PhpGedcom\Record\Objectable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Sourceable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Noteable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Objectable;
 
 /**
  *
  */
-class Attr extends \PhpGedcom\Record\Indi\Even implements Sourceable, Noteable, Objectable
+class Attr extends \AncestorPress\Vendor\PhpGedcom\Record\Indi\Even implements Sourceable, Noteable, Objectable
 {
     protected $type = null;
     protected $_attr = null;
@@ -45,7 +45,7 @@ class Attr extends \PhpGedcom\Record\Indi\Even implements Sourceable, Noteable, 
     /**
      *
      */
-    public function addSour(\PhpGedcom\Record\SourRef $sour)
+    public function addSour(\AncestorPress\Vendor\PhpGedcom\Record\SourRef $sour)
     {
         $this->sour[] = $sour;
     }
@@ -53,7 +53,7 @@ class Attr extends \PhpGedcom\Record\Indi\Even implements Sourceable, Noteable, 
     /**
      *
      */
-    public function addNote(\PhpGedcom\Record\NoteRef $note)
+    public function addNote(\AncestorPress\Vendor\PhpGedcom\Record\NoteRef $note)
     {
         $this->note[] = $note;
     }
@@ -61,7 +61,7 @@ class Attr extends \PhpGedcom\Record\Indi\Even implements Sourceable, Noteable, 
     /**
      *
      */
-    public function addObje(\PhpGedcom\Record\ObjeRef $obje)
+    public function addObje(\AncestorPress\Vendor\PhpGedcom\Record\ObjeRef $obje)
     {
         $this->obje[] = $obje;
     }

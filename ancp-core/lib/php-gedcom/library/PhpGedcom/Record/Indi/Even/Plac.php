@@ -13,9 +13,9 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Indi\Even;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Indi\Even;
 
-use \PhpGedcom\Record;
+use \AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  * Class Plac

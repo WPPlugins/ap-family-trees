@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Indi;
 
 /**
  *
  */
-class Adop extends \PhpGedcom\Record\Indi\Even
+class Adop extends \AncestorPress\Vendor\PhpGedcom\Record\Indi\Even
 {
     protected $_adop = null;
     protected $_famc = null;

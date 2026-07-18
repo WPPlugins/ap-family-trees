@@ -13,27 +13,27 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Head extends \PhpGedcom\Parser\Component
+class Head extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
-     * @param \PhpGedcom\Parser $parser
-     * @return \PhpGedcom\Record\Head
+     * @param \AncestorPress\Vendor\PhpGedcom\Parser $parser
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Head
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $identifier = $parser->normalizeIdentifier($record[1]);
         $depth = (int) $record[0];
 
-        $head = new \PhpGedcom\Record\Head();
+        $head = new \AncestorPress\Vendor\PhpGedcom\Record\Head();
 
         $parser->getGedcom()->setHead($head);
 
@@ -51,7 +51,7 @@ class Head extends \PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'SOUR':
-                    $sour = \PhpGedcom\Parser\Head\Sour::parse($parser);
+                    $sour = \AncestorPress\Vendor\PhpGedcom\Parser\Head\Sour::parse($parser);
                     $head->setSour($sour);
                     break;
                 case 'DEST':
@@ -76,19 +76,19 @@ class Head extends \PhpGedcom\Parser\Component
                     $head->setLang(trim($record[2]));
                     break;
                 case 'DATE':
-                    $date = \PhpGedcom\Parser\Head\Date::parse($parser);
+                    $date = \AncestorPress\Vendor\PhpGedcom\Parser\Head\Date::parse($parser);
                     $head->setDate($date);
                     break;
                 case 'GEDC':
-                    $gedc = \PhpGedcom\Parser\Head\Gedc::parse($parser);
+                    $gedc = \AncestorPress\Vendor\PhpGedcom\Parser\Head\Gedc::parse($parser);
                     $head->setGedc($gedc);
                     break;
                 case 'CHAR':
-                    $char = \PhpGedcom\Parser\Head\Char::parse($parser);
+                    $char = \AncestorPress\Vendor\PhpGedcom\Parser\Head\Char::parse($parser);
                     $head->setChar($char);
                     break;
                 case 'PLAC':
-                    $plac = \PhpGedcom\Parser\Head\Plac::parse($parser);
+                    $plac = \AncestorPress\Vendor\PhpGedcom\Parser\Head\Plac::parse($parser);
                     $head->setPlac($plac);
                     break;
                 case 'NOTE':

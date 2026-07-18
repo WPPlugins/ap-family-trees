@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Head;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Head;
 
 /**
  *
  */
-class Date extends \PhpGedcom\Record
+class Date extends \AncestorPress\Vendor\PhpGedcom\Record
 {
     protected $_date = null;
     protected $_time = null;

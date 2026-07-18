@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Indi;
 
 /**
  *
  */
-class Chr extends \PhpGedcom\Record\Indi\Even
+class Chr extends \AncestorPress\Vendor\PhpGedcom\Record\Indi\Even
 {
     protected $_famc = null;
 }

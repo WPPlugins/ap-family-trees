@@ -13,9 +13,9 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
-use PhpGedcom\Record;
+use AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  * Stores the data from the HEAD section of a GEDCOM 5.5 file.
@@ -83,7 +83,7 @@ class Head extends Record
     protected $note = null;
 
     /**
-     * @param \PhpGedcom\Record\Head\Sour $sour
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Head\Sour $sour
      * @return Head
      */
     public function setSour(Head\Sour $sour)
@@ -93,7 +93,7 @@ class Head extends Record
     }
 
     /**
-     * @return \PhpGedcom\Record\Head\Sour
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Head\Sour
      */
     public function getSour()
     {
@@ -101,7 +101,7 @@ class Head extends Record
     }
 
     /**
-     * @param \PhpGedcom\Record\Head\Date $date
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Head\Date $date
      * @return Head
      */
     public function setDate(Head\Date $date)
@@ -111,7 +111,7 @@ class Head extends Record
     }
 
     /**
-     * @return \PhpGedcom\Record\Head\Date
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Head\Date
      */
     public function getDate()
     {
@@ -119,7 +119,7 @@ class Head extends Record
     }
 
     /**
-     * @param \PhpGedcom\Record\Head\Gedc $gedc
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Head\Gedc $gedc
      * @return Head
      */
     public function setGedc(Head\Gedc $gedc)
@@ -129,7 +129,7 @@ class Head extends Record
     }
 
     /**
-     * @return \PhpGedcom\Record\Head\Gedc
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Head\Gedc
      */
     public function getGedc()
     {
@@ -137,7 +137,7 @@ class Head extends Record
     }
 
     /**
-     * @param \PhpGedcom\Record\Head\Char $char
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Head\Char $char
      * @return Head
      */
     public function setChar(Head\Char $char)
@@ -147,7 +147,7 @@ class Head extends Record
     }
 
     /**
-     * @return \PhpGedcom\Record\Head\Char
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Head\Char
      */
     public function getChar()
     {
@@ -155,7 +155,7 @@ class Head extends Record
     }
 
     /**
-     * @param \PhpGedcom\Record\Head\Plac $plac
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Head\Plac $plac
      * @return Head
      */
     public function setPlac(Head\Plac $plac)
@@ -165,7 +165,7 @@ class Head extends Record
     }
 
     /**
-     * @return \PhpGedcom\Record\Head\Plac
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Head\Plac
      */
     public function getPlac()
     {

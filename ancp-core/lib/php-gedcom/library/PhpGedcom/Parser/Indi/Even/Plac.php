@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Indi\Even;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Indi\Even;
 
 /**
  *
  *
  */
-class Plac extends \PhpGedcom\Parser\Component
+class Plac extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $plac = new \PhpGedcom\Record\Indi\Even\Plac();
+        $plac = new \AncestorPress\Vendor\PhpGedcom\Record\Indi\Even\Plac();
 
         if (isset($record[2])) {
             $plac->setPlac(trim($record[2]));
@@ -54,13 +54,13 @@ class Plac extends \PhpGedcom\Parser\Component
                     $plac->setForm(trim($record[2]));
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $plac->addNote($note);
                     }
                     break;
                 case 'SOUR':
-                    $sour = \PhpGedcom\Parser\SourRef::parse($parser);
+                    $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);
                     $plac->addSour($sour);
                     break;
                 default:

@@ -186,18 +186,12 @@ class APFT_Admin {
         if ( !$apft_is_our_page ) {
             return;
         }
-        wp_enqueue_style(
-            $this->plugin_name . '-fonts',
-            'https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Inter:wght@400;500;600&display=swap',
-            array(),
-            null,
-            // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts; version controlled by URL parameters.
-            'all'
-        );
+        // No remote fonts: the brand stylesheet's font stacks fall back to
+        // bundled system faces (Georgia serif / system sans).
         wp_enqueue_style(
             $this->plugin_name . '-brand',
             APFT_URL . 'admin/css/apft-admin-brand.css',
-            array($this->plugin_name, $this->plugin_name . '-fonts'),
+            array($this->plugin_name),
             (string) filemtime( APFT_DIR . 'admin/css/apft-admin-brand.css' ),
             'all'
         );
@@ -351,13 +345,13 @@ class APFT_Admin {
      * @return void
      */
     public function page_dashboard() {
-        $trees = ANFT_Trees_Table::get_all();
+        $trees = \AncestorPress\Core\Trees_Table::get_all();
         $summary = array();
         foreach ( $trees as $tree ) {
             $summary[] = array(
                 'tree'     => $tree,
-                'people'   => ANFT_People_Table::count_by_tree( $tree->gedcom ),
-                'families' => ANFT_Families_Table::count_by_tree( $tree->gedcom ),
+                'people'   => \AncestorPress\Core\People_Table::count_by_tree( $tree->gedcom ),
+                'families' => \AncestorPress\Core\Families_Table::count_by_tree( $tree->gedcom ),
             );
         }
         require_once APFT_DIR . 'admin/partials/apft-admin-display.php';
@@ -380,18 +374,18 @@ class APFT_Admin {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             check_admin_referer( 'apft_delete_tree' );
             $gedcom = sanitize_text_field( wp_unslash( $_GET['tree'] ) );
-            ANFT_Trees_Table::delete_by_gedcom( $gedcom );
+            \AncestorPress\Core\Trees_Table::delete_by_gedcom( $gedcom );
             wp_safe_redirect( admin_url( 'admin.php?page=apft-trees&deleted=1' ) );
             exit;
         }
-        $trees = ANFT_Trees_Table::get_all();
+        $trees = \AncestorPress\Core\Trees_Table::get_all();
         $is_pro = false;
         $summary = array();
         foreach ( $trees as $tree ) {
             $summary[] = array(
                 'tree'     => $tree,
-                'people'   => ANFT_People_Table::count_by_tree( $tree->gedcom ),
-                'families' => ANFT_Families_Table::count_by_tree( $tree->gedcom ),
+                'people'   => \AncestorPress\Core\People_Table::count_by_tree( $tree->gedcom ),
+                'families' => \AncestorPress\Core\Families_Table::count_by_tree( $tree->gedcom ),
             );
         }
         require_once APFT_DIR . 'admin/partials/apft-admin-trees.php';
@@ -410,10 +404,10 @@ class APFT_Admin {
             $apft_tp_id = absint( wp_unslash( $_GET['id'] ) );
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             if ( $apft_tp_id && check_admin_referer( 'apft_toggle_private_' . $apft_tp_id ) ) {
-                $apft_tp_person = ANFT_People_Table::get( $apft_tp_id );
+                $apft_tp_person = \AncestorPress\Core\People_Table::get( $apft_tp_id );
                 if ( $apft_tp_person ) {
                     $apft_new_priv = ( empty( $apft_tp_person->private ) ? 1 : 0 );
-                    ANFT_People_Table::update( $apft_tp_id, array(
+                    \AncestorPress\Core\People_Table::update( $apft_tp_id, array(
                         'private' => $apft_new_priv,
                     ) );
                 }
@@ -425,7 +419,7 @@ class APFT_Admin {
         if ( 'delete' === $apft_action && isset( $_GET['id'] ) ) {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             check_admin_referer( 'apft_delete_person' );
-            ANFT_People_Table::delete_cascade( absint( wp_unslash( $_GET['id'] ) ) );
+            \AncestorPress\Core\People_Table::delete_cascade( absint( wp_unslash( $_GET['id'] ) ) );
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- integer cast.
             wp_safe_redirect( admin_url( 'admin.php?page=apft-people&deleted=1' ) );
             exit;
@@ -445,14 +439,14 @@ class APFT_Admin {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $search = ( isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '' );
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $trees = ANFT_Trees_Table::get_all();
+        $trees = \AncestorPress\Core\Trees_Table::get_all();
         $people = array();
         // Auto-select the tree when only one exists so members show immediately.
         if ( !$gedcom && 1 === count( $trees ) ) {
             $gedcom = $trees[0]->gedcom;
         }
         if ( $gedcom ) {
-            $people = ANFT_People_Table::get_by_tree( $gedcom, array(
+            $people = \AncestorPress\Core\People_Table::get_by_tree( $gedcom, array(
                 'include_living' => true,
                 'orderby'        => 'lastname',
                 'search'         => $search,
@@ -480,7 +474,7 @@ class APFT_Admin {
         if ( !$person_id ) {
             wp_die( esc_html__( 'Invalid member ID.', 'ap-family-trees' ) );
         }
-        $person = ANFT_People_Table::get( $person_id );
+        $person = \AncestorPress\Core\People_Table::get( $person_id );
         if ( !$person ) {
             wp_die( esc_html__( 'Member not found.', 'ap-family-trees' ) );
         }
@@ -502,31 +496,31 @@ class APFT_Admin {
                 'living'         => ( isset( $apft_post['living'] ) ? 1 : 0 ),
                 'private'        => ( isset( $apft_post['private'] ) ? 1 : 0 ),
                 'birthdate'      => sanitize_text_field( wp_unslash( $apft_post['birthdate'] ?? '' ) ),
-                'birthdatetr'    => ANFT_DB::normalise_date( sanitize_text_field( wp_unslash( $apft_post['birthdate'] ?? '' ) ) ),
+                'birthdatetr'    => \AncestorPress\Core\Tables::normalise_date( sanitize_text_field( wp_unslash( $apft_post['birthdate'] ?? '' ) ) ),
                 'birthplace'     => sanitize_text_field( wp_unslash( $apft_post['birthplace'] ?? '' ) ),
                 'altbirthdate'   => sanitize_text_field( wp_unslash( $apft_post['altbirthdate'] ?? '' ) ),
-                'altbirthdatetr' => ANFT_DB::normalise_date( sanitize_text_field( wp_unslash( $apft_post['altbirthdate'] ?? '' ) ) ),
+                'altbirthdatetr' => \AncestorPress\Core\Tables::normalise_date( sanitize_text_field( wp_unslash( $apft_post['altbirthdate'] ?? '' ) ) ),
                 'altbirthplace'  => sanitize_text_field( wp_unslash( $apft_post['altbirthplace'] ?? '' ) ),
                 'deathdate'      => sanitize_text_field( wp_unslash( $apft_post['deathdate'] ?? '' ) ),
-                'deathdatetr'    => ANFT_DB::normalise_date( sanitize_text_field( wp_unslash( $apft_post['deathdate'] ?? '' ) ) ),
+                'deathdatetr'    => \AncestorPress\Core\Tables::normalise_date( sanitize_text_field( wp_unslash( $apft_post['deathdate'] ?? '' ) ) ),
                 'deathplace'     => sanitize_text_field( wp_unslash( $apft_post['deathplace'] ?? '' ) ),
                 'burialdate'     => sanitize_text_field( wp_unslash( $apft_post['burialdate'] ?? '' ) ),
-                'burialdatetr'   => ANFT_DB::normalise_date( sanitize_text_field( wp_unslash( $apft_post['burialdate'] ?? '' ) ) ),
+                'burialdatetr'   => \AncestorPress\Core\Tables::normalise_date( sanitize_text_field( wp_unslash( $apft_post['burialdate'] ?? '' ) ) ),
                 'burialplace'    => sanitize_text_field( wp_unslash( $apft_post['burialplace'] ?? '' ) ),
                 'burialtype'     => ( '' !== ($apft_post['burialtype'] ?? '') ? absint( wp_unslash( $apft_post['burialtype'] ) ) : null ),
                 'baptdate'       => sanitize_text_field( wp_unslash( $apft_post['baptdate'] ?? '' ) ),
-                'baptdatetr'     => ANFT_DB::normalise_date( sanitize_text_field( wp_unslash( $apft_post['baptdate'] ?? '' ) ) ),
+                'baptdatetr'     => \AncestorPress\Core\Tables::normalise_date( sanitize_text_field( wp_unslash( $apft_post['baptdate'] ?? '' ) ) ),
                 'baptplace'      => sanitize_text_field( wp_unslash( $apft_post['baptplace'] ?? '' ) ),
                 'confdate'       => sanitize_text_field( wp_unslash( $apft_post['confdate'] ?? '' ) ),
-                'confdatetr'     => ANFT_DB::normalise_date( sanitize_text_field( wp_unslash( $apft_post['confdate'] ?? '' ) ) ),
+                'confdatetr'     => \AncestorPress\Core\Tables::normalise_date( sanitize_text_field( wp_unslash( $apft_post['confdate'] ?? '' ) ) ),
                 'confplace'      => sanitize_text_field( wp_unslash( $apft_post['confplace'] ?? '' ) ),
                 'branch'         => sanitize_text_field( wp_unslash( $apft_post['branch'] ?? '' ) ),
                 'metaphone'      => metaphone( $new_lastname ),
             );
-            ANFT_People_Table::update( $person_id, $update_data );
+            \AncestorPress\Core\People_Table::update( $person_id, $update_data );
             // Handle gallery images - supports multiple photos with captions.
             $gallery_items = ( isset( $_POST['apft_gallery'] ) && is_array( $_POST['apft_gallery'] ) ? wp_unslash( $_POST['apft_gallery'] ) : array() );
-            $existing_images = ANFT_Profile_Images_Table::get_all_for_person( $person->gedcom, $person->personID );
+            $existing_images = \AncestorPress\Core\Profile_Images_Table::get_all_for_person( $person->gedcom, $person->personID );
             $existing_ids = array_map( 'intval', array_column( (array) $existing_images, 'id' ) );
             $submitted_ids = array();
             foreach ( $gallery_items as $position => $item ) {
@@ -537,7 +531,7 @@ class APFT_Admin {
                     continue;
                 }
                 if ( $id && in_array( $id, $existing_ids, true ) ) {
-                    ANFT_Profile_Images_Table::update_item(
+                    \AncestorPress\Core\Profile_Images_Table::update_item(
                         $id,
                         $url,
                         $caption,
@@ -545,7 +539,7 @@ class APFT_Admin {
                     );
                     $submitted_ids[] = $id;
                 } else {
-                    ANFT_Profile_Images_Table::insert( array(
+                    \AncestorPress\Core\Profile_Images_Table::insert( array(
                         'gedcom'     => $person->gedcom,
                         'personID'   => $person->personID,
                         'url'        => $url,
@@ -557,7 +551,7 @@ class APFT_Admin {
             // Delete images removed by the user.
             foreach ( $existing_ids as $eid ) {
                 if ( !in_array( $eid, $submitted_ids, true ) ) {
-                    ANFT_Profile_Images_Table::delete_by_id( $eid );
+                    \AncestorPress\Core\Profile_Images_Table::delete_by_id( $eid );
                 }
             }
             wp_safe_redirect( add_query_arg( array(
@@ -569,8 +563,8 @@ class APFT_Admin {
             exit;
         }
         // Display the edit form.
-        $image = ANFT_Profile_Images_Table::get_primary( $person->gedcom, $person->personID );
-        $images = ANFT_Profile_Images_Table::get_all_for_person( $person->gedcom, $person->personID );
+        $image = \AncestorPress\Core\Profile_Images_Table::get_primary( $person->gedcom, $person->personID );
+        $images = \AncestorPress\Core\Profile_Images_Table::get_all_for_person( $person->gedcom, $person->personID );
         $back_url = add_query_arg( array(
             'page' => 'apft-people',
             'tree' => $person->gedcom,
@@ -610,11 +604,11 @@ class APFT_Admin {
                 // Ensure slug uniqueness — append counter if needed.
                 $base = $slug;
                 $i = 1;
-                while ( ANFT_Trees_Table::get_by_gedcom( $slug ) ) {
+                while ( \AncestorPress\Core\Trees_Table::get_by_gedcom( $slug ) ) {
                     $slug = $base . '-' . $i;
                     ++$i;
                 }
-                $insert = ANFT_Trees_Table::insert( array(
+                $insert = \AncestorPress\Core\Trees_Table::insert( array(
                     'gedcom'   => $slug,
                     'treename' => $name,
                 ) );
@@ -639,7 +633,7 @@ class APFT_Admin {
         if ( isset( $_GET['action'] ) && 'delete' === $_GET['action'] && isset( $_GET['id'] ) ) {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             check_admin_referer( 'apft_delete_family' );
-            ANFT_Families_Table::delete_cascade( absint( wp_unslash( $_GET['id'] ) ) );
+            \AncestorPress\Core\Families_Table::delete_cascade( absint( wp_unslash( $_GET['id'] ) ) );
             wp_safe_redirect( admin_url( 'admin.php?page=apft-families&deleted=1' ) );
             exit;
         }
@@ -651,20 +645,20 @@ class APFT_Admin {
         }
         $gedcom = ( isset( $_GET['tree'] ) ? sanitize_text_field( wp_unslash( $_GET['tree'] ) ) : '' );
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $trees = ANFT_Trees_Table::get_all();
+        $trees = \AncestorPress\Core\Trees_Table::get_all();
         $families = array();
         // Auto-select the tree when only one exists so families show immediately.
         if ( !$gedcom && 1 === count( $trees ) ) {
             $gedcom = $trees[0]->gedcom;
         }
         if ( $gedcom ) {
-            $families = ANFT_Families_Table::get_by_tree( $gedcom );
+            $families = \AncestorPress\Core\Families_Table::get_by_tree( $gedcom );
         }
         // Build a personID → display name map so the partial can show names
         // without N+1 queries. One extra query fetches all people for the tree.
         $people_names = array();
         if ( $gedcom && !empty( $families ) ) {
-            $all_people = ANFT_People_Table::get_by_tree( $gedcom, array(
+            $all_people = \AncestorPress\Core\People_Table::get_by_tree( $gedcom, array(
                 'include_living' => true,
             ) );
             foreach ( $all_people as $apft_p ) {
@@ -681,7 +675,7 @@ class APFT_Admin {
      * @return void
      */
     private function page_family_add() {
-        $trees = ANFT_Trees_Table::get_all();
+        $trees = \AncestorPress\Core\Trees_Table::get_all();
         $selected_tree = ( isset( $_REQUEST['tree'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['tree'] ) ) : '' );
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $error = null;
@@ -691,7 +685,7 @@ class APFT_Admin {
             $selected_tree = $trees[0]->gedcom;
         }
         if ( $selected_tree ) {
-            $people = ANFT_People_Table::get_by_tree( $selected_tree, array(
+            $people = \AncestorPress\Core\People_Table::get_by_tree( $selected_tree, array(
                 'include_living' => true,
             ) );
         }
@@ -706,8 +700,8 @@ class APFT_Admin {
                 $wife = ( isset( $_POST['wife'] ) ? sanitize_text_field( wp_unslash( $_POST['wife'] ) ) : '' );
                 $married_date = ( isset( $_POST['married_date'] ) ? sanitize_text_field( wp_unslash( $_POST['married_date'] ) ) : '' );
                 $married_place = ( isset( $_POST['married_place'] ) ? sanitize_text_field( wp_unslash( $_POST['married_place'] ) ) : '' );
-                $family_id = ANFT_Families_Table::next_manual_id( $selected_tree );
-                $insert = ANFT_Families_Table::insert( array(
+                $family_id = \AncestorPress\Core\Families_Table::next_manual_id( $selected_tree );
+                $insert = \AncestorPress\Core\Families_Table::insert( array(
                     'gedcom'        => $selected_tree,
                     'familyID'      => $family_id,
                     'husband'       => $husband,
@@ -723,7 +717,7 @@ class APFT_Admin {
                 }
             }
             // Re-load people for re-render after error.
-            $people = ( $selected_tree ? ANFT_People_Table::get_by_tree( $selected_tree, array(
+            $people = ( $selected_tree ? \AncestorPress\Core\People_Table::get_by_tree( $selected_tree, array(
                 'include_living' => true,
             ) ) : array() );
         }
@@ -756,15 +750,15 @@ class APFT_Admin {
         if ( isset( $_GET['action'] ) && 'delete' === $_GET['action'] && isset( $_GET['id'] ) ) {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             check_admin_referer( 'apft_delete_chart' );
-            ANFT_Charts_Table::delete( absint( wp_unslash( $_GET['id'] ) ) );
+            APFT_Charts_Table::delete( absint( wp_unslash( $_GET['id'] ) ) );
             wp_safe_redirect( admin_url( 'admin.php?page=apft-charts&deleted=1' ) );
             exit;
         }
         $edit_id = ( isset( $_GET['id'] ) ? absint( wp_unslash( $_GET['id'] ) ) : 0 );
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $chart = ( $edit_id ? ANFT_Charts_Table::get( $edit_id ) : null );
-        $trees = ANFT_Trees_Table::get_all();
-        $charts = ANFT_Charts_Table::get_all();
+        $chart = ( $edit_id ? APFT_Charts_Table::get( $edit_id ) : null );
+        $trees = \AncestorPress\Core\Trees_Table::get_all();
+        $charts = APFT_Charts_Table::get_all();
         require_once APFT_DIR . 'admin/partials/apft-admin-chart-settings.php';
     }
 
@@ -809,6 +803,55 @@ class APFT_Admin {
         return '';
     }
 
+    /**
+     * Build the chart appearance settings from POST.
+     *
+     * Gender colours are available in every edition. The wider appearance
+     * customisation (backgrounds, borders, connector and text colours,
+     * dimensions) is a Pro Plus feature: the tier is enforced server-side
+     * here - like sanitize_chart_type() - so a crafted POST cannot store
+     * values the current plan does not include; non-qualifying saves store
+     * the brand defaults.
+     *
+     * @return array
+     */
+    private static function sanitize_appearance() {
+        $appearance = array(
+            'chartBg'    => '#F4F2EC',
+            'boxBg'      => '#FFFFFF',
+            'boxBorder'  => '#C8C4BA',
+            'boxBorderW' => 1,
+            'boxRadius'  => 4,
+            'lineColor'  => '#9B9E9C',
+            'lineW'      => 1,
+            'nameColor'  => '#C4831A',
+            'dateColor'  => '#6B6E6C',
+            'genderM'    => ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_gender_m'] ?? '' ) ) ?: '#5b8fcf' ),
+            'genderF'    => ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_gender_f'] ?? '' ) ) ?: '#c96a8a' ),
+        );
+        if ( apft_is_pro_plus() ) {
+            $appearance['chartBg'] = ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_chart_bg'] ?? '' ) ) ?: '#F4F2EC' );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized via sanitize_hex_colour().
+            $appearance['boxBg'] = ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_box_bg'] ?? '' ) ) ?: '#FFFFFF' );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized via sanitize_hex_colour().
+            $appearance['boxBorder'] = ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_box_bd'] ?? '' ) ) ?: '#C8C4BA' );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized via sanitize_hex_colour().
+            $appearance['boxBorderW'] = max( 1, min( 4, absint( $_POST['apft_app_box_bw'] ?? 1 ) ) );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $appearance['boxRadius'] = max( 0, min( 16, absint( $_POST['apft_app_box_rx'] ?? 4 ) ) );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $appearance['lineColor'] = ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_line_col'] ?? '' ) ) ?: '#9B9E9C' );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized via sanitize_hex_colour().
+            $appearance['lineW'] = max( 1, min( 4, absint( $_POST['apft_app_line_w'] ?? 1 ) ) );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $appearance['nameColor'] = ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_name_col'] ?? '' ) ) ?: '#C4831A' );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized via sanitize_hex_colour().
+            $appearance['dateColor'] = ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_date_col'] ?? '' ) ) ?: '#6B6E6C' );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized via sanitize_hex_colour().
+        }
+        return $appearance;
+    }
+
     private function handle_save_chart() {
         $id = ( isset( $_POST['chart_id'] ) ? absint( wp_unslash( $_POST['chart_id'] ) ) : 0 );
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -842,19 +885,7 @@ class APFT_Admin {
                 'single_page_link'    => ( isset( $_POST['single_page_link'] ) ? 'on' : 'off' ),
                 'tree_nav_link'       => ( isset( $_POST['tree_nav_link'] ) ? 'on' : 'off' ),
             ),
-            'appearance'      => array(
-                'chartBg'    => ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_chart_bg'] ?? '' ) ) ?: '#F4F2EC' ),
-                'boxBg'      => ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_box_bg'] ?? '' ) ) ?: '#FFFFFF' ),
-                'boxBorder'  => ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_box_bd'] ?? '' ) ) ?: '#C8C4BA' ),
-                'boxBorderW' => max( 1, min( 4, absint( $_POST['apft_app_box_bw'] ?? 1 ) ) ),
-                'boxRadius'  => max( 0, min( 16, absint( $_POST['apft_app_box_rx'] ?? 4 ) ) ),
-                'lineColor'  => ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_line_col'] ?? '' ) ) ?: '#9B9E9C' ),
-                'lineW'      => max( 1, min( 4, absint( $_POST['apft_app_line_w'] ?? 1 ) ) ),
-                'nameColor'  => ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_name_col'] ?? '' ) ) ?: '#C4831A' ),
-                'dateColor'  => ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_date_col'] ?? '' ) ) ?: '#6B6E6C' ),
-                'genderM'    => ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_gender_m'] ?? '' ) ) ?: '#5b8fcf' ),
-                'genderF'    => ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_gender_f'] ?? '' ) ) ?: '#c96a8a' ),
-            ),
+            'appearance'      => self::sanitize_appearance(),
             'max_generations' => ( isset( $_POST['max_generations'] ) ? absint( wp_unslash( $_POST['max_generations'] ) ) : 0 ),
             'excluded_ids'    => array_values( array_filter( array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( $_POST['apft_excluded_ids'] ?? '' ) ) ) ) ) ),
             'chart_padding'   => ( isset( $_POST['chart_padding'] ) ? (string) max( 0.0, min( 25.0, (float) sanitize_text_field( wp_unslash( $_POST['chart_padding'] ) ) ) ) : '2.5' ),
@@ -872,9 +903,9 @@ class APFT_Admin {
         $settings['group_id'] = $gedcom;
         $data['settings'] = wp_json_encode( $settings );
         if ( $id ) {
-            $result = ANFT_Charts_Table::update( $id, $data );
+            $result = APFT_Charts_Table::update( $id, $data );
         } else {
-            $result = ANFT_Charts_Table::insert( $data );
+            $result = APFT_Charts_Table::insert( $data );
         }
         // Return the insert ID for new charts (int > 0), true for updates, false on failure.
         return $result;
@@ -1020,7 +1051,7 @@ class APFT_Admin {
         }
         // Limit free users to one family group. The ternary evaluates correctly in
         // both free and premium versions without Freemius code-stripping needed.
-        $apft_can_import = ( apft_fs()->can_use_premium_code__premium_only() ? apft_is_pro() : count( ANFT_Trees_Table::get_all() ) === 0 );
+        $apft_can_import = ( apft_fs()->can_use_premium_code__premium_only() ? apft_is_pro() : count( \AncestorPress\Core\Trees_Table::get_all() ) === 0 );
         if ( !$apft_can_import ) {
             wp_send_json_error( array(
                 'message' => __( 'The free plan supports one family group. Upgrade to Pro to import additional families.', 'ap-family-trees' ),
@@ -1087,7 +1118,7 @@ class APFT_Admin {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
         $gedcom_slug = ( isset( $_POST['gedcom_slug'] ) ? sanitize_title( wp_unslash( $_POST['gedcom_slug'] ) ) : '' );
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
-        $result = ANCP_Gedcom_Importer::run(
+        $result = \AncestorPress\Core\Gedcom_Importer::run(
             $temp_path,
             $tree_name,
             $gedcom_slug,
@@ -1141,7 +1172,7 @@ class APFT_Admin {
         if ( !$gedcom ) {
             wp_die( esc_html__( 'No tree selected.', 'ap-family-trees' ) );
         }
-        $content = ANCP_Gedcom_Exporter::export( $gedcom );
+        $content = \AncestorPress\Core\Gedcom_Exporter::export( $gedcom );
         if ( is_wp_error( $content ) ) {
             wp_die( esc_html( $content->get_error_message() ) );
         }
@@ -1174,17 +1205,17 @@ class APFT_Admin {
      * @return void
      */
     public function render_dashboard_widget() {
-        $trees = ANFT_Trees_Table::get_all();
+        $trees = \AncestorPress\Core\Trees_Table::get_all();
         $members = 0;
         $families = 0;
         $charts = 0;
         foreach ( $trees as $t ) {
-            $members += ANFT_People_Table::count_by_tree( $t->gedcom );
-            $families += ANFT_Families_Table::count_by_tree( $t->gedcom );
+            $members += \AncestorPress\Core\People_Table::count_by_tree( $t->gedcom );
+            $families += \AncestorPress\Core\Families_Table::count_by_tree( $t->gedcom );
         }
         global $wpdb;
-        $charts = (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . ANFT_DB::charts() );
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+        $charts = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', \AncestorPress\Core\Tables::charts() ) );
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $svg_mark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">' . '<line x1="10" y1="6" x2="4.5" y2="14" stroke="#F4F2EC" stroke-width="1.5" stroke-linecap="round"/>' . '<line x1="10" y1="6" x2="15.5" y2="14" stroke="#F4F2EC" stroke-width="1.5" stroke-linecap="round"/>' . '<circle cx="10" cy="4" r="2.5" fill="#F4F2EC"/>' . '<circle cx="4" cy="16" r="2.5" fill="#F4F2EC"/>' . '<circle cx="16" cy="16" r="2.5" fill="#F4F2EC"/>' . '</svg>';
         ?>
 		<div class="apft-widget-header">
@@ -1267,7 +1298,7 @@ class APFT_Admin {
         if ( !$gedcom ) {
             wp_send_json_success( array() );
         }
-        $people = ANFT_People_Table::get_by_tree( $gedcom, array(
+        $people = \AncestorPress\Core\People_Table::get_by_tree( $gedcom, array(
             'include_living' => true,
         ) );
         $result = array_map( static function ( $p ) {
@@ -1311,7 +1342,7 @@ class APFT_Admin {
                 'message' => 'Missing chart_id or person_id.',
             ), 400 );
         }
-        $chart = ANFT_Charts_Table::get( $chart_id );
+        $chart = APFT_Charts_Table::get( $chart_id );
         if ( !$chart ) {
             wp_send_json_error( array(
                 'message' => 'Chart not found.',
@@ -1330,7 +1361,7 @@ class APFT_Admin {
             } ) );
         }
         $settings['excluded_ids'] = $excluded;
-        ANFT_Charts_Table::update( $chart_id, array(
+        APFT_Charts_Table::update( $chart_id, array(
             'settings' => wp_json_encode( $settings ),
         ) );
         wp_send_json_success( array(
@@ -1357,7 +1388,7 @@ class APFT_Admin {
                 'message' => 'Missing params.',
             ), 400 );
         }
-        $chart = ANFT_Charts_Table::get( $chart_id );
+        $chart = APFT_Charts_Table::get( $chart_id );
         if ( !$chart ) {
             wp_send_json_error( array(
                 'message' => 'Chart not found.',
@@ -1365,7 +1396,7 @@ class APFT_Admin {
         }
         $settings = ( json_decode( $chart->settings, true ) ?: array() );
         $settings['root_id'] = $person_id;
-        ANFT_Charts_Table::update( $chart_id, array(
+        APFT_Charts_Table::update( $chart_id, array(
             'settings' => wp_json_encode( $settings ),
         ) );
         wp_send_json_success( array(
@@ -1388,7 +1419,7 @@ class APFT_Admin {
         if ( !current_user_can( 'manage_options' ) ) {
             wp_die( esc_html__( 'You do not have permission to add members.', 'ap-family-trees' ) );
         }
-        $trees = ANFT_Trees_Table::get_all();
+        $trees = \AncestorPress\Core\Trees_Table::get_all();
         $error = null;
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $selected_tree = ( isset( $_GET['tree'] ) ? sanitize_text_field( wp_unslash( $_GET['tree'] ) ) : '' );
@@ -1404,15 +1435,15 @@ class APFT_Admin {
                 $new_slug = ( sanitize_title( $new_name ) ?: 'lineage-' . time() );
                 $base = $new_slug;
                 $i = 1;
-                while ( ANFT_Trees_Table::get_by_gedcom( $new_slug ) ) {
+                while ( \AncestorPress\Core\Trees_Table::get_by_gedcom( $new_slug ) ) {
                     $new_slug = $base . '-' . $i++;
                 }
-                ANFT_Trees_Table::insert( array(
+                \AncestorPress\Core\Trees_Table::insert( array(
                     'gedcom'   => $new_slug,
                     'treename' => $new_name,
                 ) );
                 // Refresh trees list and inject the new slug as the selected tree.
-                $trees = ANFT_Trees_Table::get_all();
+                $trees = \AncestorPress\Core\Trees_Table::get_all();
                 $_POST['apft_gedcom'] = $new_slug;
             }
             $gedcom = sanitize_text_field( wp_unslash( ( isset( $_POST['apft_gedcom'] ) ? $_POST['apft_gedcom'] : '' ) ) );
@@ -1431,12 +1462,12 @@ class APFT_Admin {
             } elseif ( '' === $firstname && '' === $lastname ) {
                 $error = __( 'Please enter at least a first name or last name.', 'ap-family-trees' );
             } else {
-                $tree_row = ANFT_Trees_Table::get_by_gedcom( $gedcom );
+                $tree_row = \AncestorPress\Core\Trees_Table::get_by_gedcom( $gedcom );
                 if ( !$tree_row ) {
                     $error = __( 'Tree not found.', 'ap-family-trees' );
                 } else {
-                    $person_id_str = ANFT_People_Table::next_manual_person_id( $gedcom );
-                    $new_id = ANFT_People_Table::insert( array(
+                    $person_id_str = \AncestorPress\Core\People_Table::next_manual_person_id( $gedcom );
+                    $new_id = \AncestorPress\Core\People_Table::insert( array(
                         'gedcom'      => $gedcom,
                         'personID'    => $person_id_str,
                         'firstname'   => $firstname,
@@ -1444,10 +1475,10 @@ class APFT_Admin {
                         'lnprefix'    => $lnprefix,
                         'sex'         => strtoupper( $sex ),
                         'birthdate'   => $birthdate,
-                        'birthdatetr' => ANFT_DB::normalise_date( $birthdate ),
+                        'birthdatetr' => \AncestorPress\Core\Tables::normalise_date( $birthdate ),
                         'birthplace'  => $birthplace,
                         'deathdate'   => $deathdate,
-                        'deathdatetr' => ANFT_DB::normalise_date( $deathdate ),
+                        'deathdatetr' => \AncestorPress\Core\Tables::normalise_date( $deathdate ),
                         'deathplace'  => $deathplace,
                         'metaphone'   => metaphone( $lastname ),
                     ) );
@@ -1496,14 +1527,14 @@ class APFT_Admin {
                 'message' => __( 'Please provide at least a name.', 'ap-family-trees' ),
             ) );
         }
-        $tree_row = ANFT_Trees_Table::get_by_gedcom( $gedcom );
+        $tree_row = \AncestorPress\Core\Trees_Table::get_by_gedcom( $gedcom );
         if ( !$tree_row ) {
             wp_send_json_error( array(
                 'message' => __( 'Tree not found.', 'ap-family-trees' ),
             ) );
         }
-        $person_id_str = ANFT_People_Table::next_manual_person_id( $gedcom );
-        $new_db_id = ANFT_People_Table::insert( array(
+        $person_id_str = \AncestorPress\Core\People_Table::next_manual_person_id( $gedcom );
+        $new_db_id = \AncestorPress\Core\People_Table::insert( array(
             'gedcom'    => $gedcom,
             'personID'  => $person_id_str,
             'firstname' => $firstname,
@@ -1532,40 +1563,40 @@ class APFT_Admin {
     /**
      * Build family relationship data for a person.
      *
-     * @param  object $person anft_people row.
+     * @param  object $person Shared-core people row.
      * @return array
      */
     private function apft_get_family_relations( $person ) {
         $gedcom = $person->gedcom;
         $personID = $person->personID;
         $parent_families = array();
-        foreach ( ANFT_Children_Table::get_by_person( $gedcom, $personID ) as $cr ) {
-            $fam = ANFT_Families_Table::get_by_ref( $gedcom, $cr->familyID );
+        foreach ( \AncestorPress\Core\Children_Table::get_by_person( $gedcom, $personID ) as $cr ) {
+            $fam = \AncestorPress\Core\Families_Table::get_by_ref( $gedcom, $cr->familyID );
             if ( $fam ) {
                 $parent_families[] = array(
                     'id'       => (int) $fam->id,
                     'familyID' => $fam->familyID,
-                    'husband'  => ( !empty( $fam->husband ) ? ANFT_People_Table::get_by_ref( $gedcom, $fam->husband ) : null ),
-                    'wife'     => ( !empty( $fam->wife ) ? ANFT_People_Table::get_by_ref( $gedcom, $fam->wife ) : null ),
+                    'husband'  => ( !empty( $fam->husband ) ? \AncestorPress\Core\People_Table::get_by_ref( $gedcom, $fam->husband ) : null ),
+                    'wife'     => ( !empty( $fam->wife ) ? \AncestorPress\Core\People_Table::get_by_ref( $gedcom, $fam->wife ) : null ),
                 );
             }
         }
         $spouse_families = array();
-        foreach ( ANFT_Families_Table::get_for_spouse( $gedcom, $personID ) as $fam ) {
+        foreach ( \AncestorPress\Core\Families_Table::get_for_spouse( $gedcom, $personID ) as $fam ) {
             $is_husband = $fam->husband === $personID;
             $spouse_ref = ( $is_husband ? $fam->wife : $fam->husband );
             $children = array();
-            foreach ( ANFT_Children_Table::get_by_family( $gedcom, $fam->familyID ) as $ch ) {
+            foreach ( \AncestorPress\Core\Children_Table::get_by_family( $gedcom, $fam->familyID ) as $ch ) {
                 $children[] = array(
                     'personID' => $ch->personID,
-                    'person'   => ANFT_People_Table::get_by_ref( $gedcom, $ch->personID ),
+                    'person'   => \AncestorPress\Core\People_Table::get_by_ref( $gedcom, $ch->personID ),
                 );
             }
             $spouse_families[] = array(
                 'id'         => (int) $fam->id,
                 'familyID'   => $fam->familyID,
                 'marrdate'   => ( isset( $fam->marrdate ) ? $fam->marrdate : '' ),
-                'spouse'     => ( $spouse_ref ? ANFT_People_Table::get_by_ref( $gedcom, $spouse_ref ) : null ),
+                'spouse'     => ( $spouse_ref ? \AncestorPress\Core\People_Table::get_by_ref( $gedcom, $spouse_ref ) : null ),
                 'is_husband' => $is_husband,
                 'children'   => $children,
             );
@@ -1579,7 +1610,7 @@ class APFT_Admin {
     /**
      * Verify AJAX permissions. Sends JSON error and exits on failure.
      *
-     * @return object anft_people row.
+     * @return object Shared-core people row.
      */
     private function apft_family_ajax_guard() {
         if ( !current_user_can( 'manage_options' ) ) {
@@ -1590,7 +1621,7 @@ class APFT_Admin {
         $person_id = absint( ( isset( $_POST['person_id'] ) ? $_POST['person_id'] : 0 ) );
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         check_ajax_referer( 'apft_family_' . $person_id );
-        $person = ANFT_People_Table::get( $person_id );
+        $person = \AncestorPress\Core\People_Table::get( $person_id );
         if ( !$person ) {
             wp_send_json_error( array(
                 'message' => __( 'Member not found.', 'ap-family-trees' ),
@@ -1617,7 +1648,7 @@ class APFT_Admin {
             wp_send_json_success( array() );
         }
         $exclude = sanitize_text_field( wp_unslash( ( isset( $_POST['exclude_personID'] ) ? $_POST['exclude_personID'] : '' ) ) );
-        $people = ANFT_People_Table::search_by_name( $gedcom, $query, 20 );
+        $people = \AncestorPress\Core\People_Table::search_by_name( $gedcom, $query, 20 );
         $result = array();
         foreach ( $people as $p ) {
             if ( $exclude && $p->personID === $exclude ) {
@@ -1680,8 +1711,8 @@ class APFT_Admin {
                 'message' => __( 'Please select at least one parent.', 'ap-family-trees' ),
             ) );
         }
-        $father = ( $father_id ? ANFT_People_Table::get( $father_id ) : null );
-        $mother = ( $mother_id ? ANFT_People_Table::get( $mother_id ) : null );
+        $father = ( $father_id ? \AncestorPress\Core\People_Table::get( $father_id ) : null );
+        $mother = ( $mother_id ? \AncestorPress\Core\People_Table::get( $mother_id ) : null );
         if ( $father && $father->gedcom !== $gedcom ) {
             wp_send_json_error( array(
                 'message' => __( 'Father must be in the same tree.', 'ap-family-trees' ),
@@ -1693,8 +1724,8 @@ class APFT_Admin {
             ) );
         }
         // Guard: prevent linking to a parent already linked in any existing family.
-        foreach ( ANFT_Children_Table::get_by_person( $gedcom, $personID ) as $epr ) {
-            $efam = ANFT_Families_Table::get_by_ref( $gedcom, $epr->familyID );
+        foreach ( \AncestorPress\Core\Children_Table::get_by_person( $gedcom, $personID ) as $epr ) {
+            $efam = \AncestorPress\Core\Families_Table::get_by_ref( $gedcom, $epr->familyID );
             if ( !$efam ) {
                 continue;
             }
@@ -1709,8 +1740,8 @@ class APFT_Admin {
                 ) );
             }
         }
-        $new_family_id = ANFT_Families_Table::next_manual_id( $gedcom );
-        $fam_db_id = ANFT_Families_Table::insert( array(
+        $new_family_id = \AncestorPress\Core\Families_Table::next_manual_id( $gedcom );
+        $fam_db_id = \AncestorPress\Core\Families_Table::insert( array(
             'gedcom'   => $gedcom,
             'familyID' => $new_family_id,
             'husband'  => ( $father ? $father->personID : null ),
@@ -1721,7 +1752,7 @@ class APFT_Admin {
                 'message' => __( 'Failed to create family record.', 'ap-family-trees' ),
             ) );
         }
-        ANFT_Children_Table::insert( array(
+        \AncestorPress\Core\Children_Table::insert( array(
             'gedcom'   => $gedcom,
             'familyID' => $new_family_id,
             'personID' => $personID,
@@ -1746,7 +1777,7 @@ class APFT_Admin {
                 'message' => __( 'Missing family reference.', 'ap-family-trees' ),
             ) );
         }
-        ANFT_Children_Table::delete_child_link( $person->gedcom, $family_gedcom, $personID );
+        \AncestorPress\Core\Children_Table::delete_child_link( $person->gedcom, $family_gedcom, $personID );
         wp_send_json_success( array(
             'message' => __( 'Removed from parent family.', 'ap-family-trees' ),
         ) );
@@ -1763,7 +1794,7 @@ class APFT_Admin {
         $personID = $person->personID;
         $spouse_id = absint( ( isset( $_POST['spouse_id'] ) ? $_POST['spouse_id'] : 0 ) );
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce verified in apft_family_ajax_guard().
-        $spouse = ( $spouse_id ? ANFT_People_Table::get( $spouse_id ) : null );
+        $spouse = ( $spouse_id ? \AncestorPress\Core\People_Table::get( $spouse_id ) : null );
         // The spouse must belong to the same tree (mirrors the parent-link check).
         if ( $spouse && $spouse->gedcom !== $gedcom ) {
             wp_send_json_error( array(
@@ -1778,8 +1809,8 @@ class APFT_Admin {
             $husband_ref = $personID;
             $wife_ref = ( $spouse ? $spouse->personID : null );
         }
-        $new_family_id = ANFT_Families_Table::next_manual_id( $gedcom );
-        $fam_db_id = ANFT_Families_Table::insert( array(
+        $new_family_id = \AncestorPress\Core\Families_Table::next_manual_id( $gedcom );
+        $fam_db_id = \AncestorPress\Core\Families_Table::insert( array(
             'gedcom'   => $gedcom,
             'familyID' => $new_family_id,
             'husband'  => $husband_ref,
@@ -1805,7 +1836,7 @@ class APFT_Admin {
         $personID = $person->personID;
         $family_db_id = absint( ( isset( $_POST['family_id'] ) ? $_POST['family_id'] : 0 ) );
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce verified in apft_family_ajax_guard().
-        $fam = ANFT_Families_Table::get( $family_db_id );
+        $fam = \AncestorPress\Core\Families_Table::get( $family_db_id );
         if ( !$fam || $fam->gedcom !== $person->gedcom ) {
             wp_send_json_error( array(
                 'message' => __( 'Family not found.', 'ap-family-trees' ),
@@ -1815,11 +1846,11 @@ class APFT_Admin {
         // requesting member is actually recorded as a spouse here, so a stale UI
         // or crafted request cannot blank an unrelated spouse reference.
         if ( $fam->husband === $personID ) {
-            ANFT_Families_Table::update( $family_db_id, array(
+            \AncestorPress\Core\Families_Table::update( $family_db_id, array(
                 'wife' => null,
             ) );
         } elseif ( $fam->wife === $personID ) {
-            ANFT_Families_Table::update( $family_db_id, array(
+            \AncestorPress\Core\Families_Table::update( $family_db_id, array(
                 'husband' => null,
             ) );
         } else {
@@ -1842,7 +1873,7 @@ class APFT_Admin {
         $personID = $person->personID;
         $family_db_id = absint( ( isset( $_POST['family_id'] ) ? $_POST['family_id'] : 0 ) );
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce verified in apft_family_ajax_guard().
-        $fam = ANFT_Families_Table::get( $family_db_id );
+        $fam = \AncestorPress\Core\Families_Table::get( $family_db_id );
         if ( !$fam || $fam->gedcom !== $person->gedcom ) {
             wp_send_json_error( array(
                 'message' => __( 'Family not found.', 'ap-family-trees' ),
@@ -1853,7 +1884,7 @@ class APFT_Admin {
                 'message' => __( 'This family does not belong to this member.', 'ap-family-trees' ),
             ) );
         }
-        ANFT_Families_Table::delete_cascade( $family_db_id );
+        \AncestorPress\Core\Families_Table::delete_cascade( $family_db_id );
         wp_send_json_success( array(
             'message' => __( 'Marriage record deleted.', 'ap-family-trees' ),
         ) );
@@ -1871,19 +1902,19 @@ class APFT_Admin {
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce verified in apft_family_ajax_guard().
         $child_db_id = absint( ( isset( $_POST['child_id'] ) ? $_POST['child_id'] : 0 ) );
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce verified in apft_family_ajax_guard().
-        $fam = ANFT_Families_Table::get( $family_db_id );
+        $fam = \AncestorPress\Core\Families_Table::get( $family_db_id );
         if ( !$fam || $fam->gedcom !== $gedcom ) {
             wp_send_json_error( array(
                 'message' => __( 'Family not found.', 'ap-family-trees' ),
             ) );
         }
-        $child = ANFT_People_Table::get( $child_db_id );
+        $child = \AncestorPress\Core\People_Table::get( $child_db_id );
         if ( !$child || $child->gedcom !== $gedcom ) {
             wp_send_json_error( array(
                 'message' => __( 'Child not found in this tree.', 'ap-family-trees' ),
             ) );
         }
-        $existing = ANFT_Children_Table::get_by_family( $gedcom, $fam->familyID );
+        $existing = \AncestorPress\Core\Children_Table::get_by_family( $gedcom, $fam->familyID );
         foreach ( $existing as $ch ) {
             if ( $ch->personID === $child->personID ) {
                 wp_send_json_error( array(
@@ -1891,7 +1922,7 @@ class APFT_Admin {
                 ) );
             }
         }
-        ANFT_Children_Table::insert( array(
+        \AncestorPress\Core\Children_Table::insert( array(
             'gedcom'   => $gedcom,
             'familyID' => $fam->familyID,
             'personID' => $child->personID,
@@ -1917,7 +1948,7 @@ class APFT_Admin {
                 'message' => __( 'Missing required data.', 'ap-family-trees' ),
             ) );
         }
-        ANFT_Children_Table::delete_child_link( $person->gedcom, $family_gedcom, $child_person_id );
+        \AncestorPress\Core\Children_Table::delete_child_link( $person->gedcom, $family_gedcom, $child_person_id );
         wp_send_json_success( array(
             'message' => __( 'Child removed from family.', 'ap-family-trees' ),
         ) );

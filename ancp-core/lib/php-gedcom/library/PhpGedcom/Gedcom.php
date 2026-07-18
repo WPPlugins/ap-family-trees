@@ -13,7 +13,7 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom;
+namespace AncestorPress\Vendor\PhpGedcom;
 
 /**
  * Class Gedcom
@@ -24,14 +24,14 @@ class Gedcom
     /**
      * Stores the header information of the GEDCOM file.
      *
-     * @var \PhpGedcom\Record\Head
+     * @var \AncestorPress\Vendor\PhpGedcom\Record\Head
      */
     protected $head;
 
     /**
      * Stores the submission information for the GEDCOM file.
      *
-     * @var \PhpGedcom\Record\Subn
+     * @var \AncestorPress\Vendor\PhpGedcom\Record\Subn
      */
     protected $subn;
 

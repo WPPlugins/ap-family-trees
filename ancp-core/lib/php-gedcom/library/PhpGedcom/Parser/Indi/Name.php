@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Indi;
 
 /**
  *
  *
  */
-class Name extends \PhpGedcom\Parser\Component
+class Name extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $name = new \PhpGedcom\Record\Indi\Name();
+        $name = new \AncestorPress\Vendor\PhpGedcom\Record\Indi\Name();
 
         if(isset($record[2])){
             $name->setName(trim($record[2]));
@@ -69,11 +69,11 @@ class Name extends \PhpGedcom\Parser\Component
                     $name->setNsfx(trim($record[2]));
                     break;
                 case 'SOUR':
-                    $sour = \PhpGedcom\Parser\SourRef::parse($parser);
+                    $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);
                     $name->addSour($sour);
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $name->addNote($note);
                     }

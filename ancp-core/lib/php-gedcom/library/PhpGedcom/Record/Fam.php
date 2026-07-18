@@ -13,13 +13,13 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  *
  *
  */
-class Fam extends \PhpGedcom\Record implements Noteable, Sourceable, Objectable
+class Fam extends \AncestorPress\Vendor\PhpGedcom\Record implements Noteable, Sourceable, Objectable
 {
     /**
      *
@@ -94,7 +94,7 @@ class Fam extends \PhpGedcom\Record implements Noteable, Sourceable, Objectable
     /**
      *
      */
-    public function addEven(\PhpGedcom\Record\Fam\Even $even)
+    public function addEven(\AncestorPress\Vendor\PhpGedcom\Record\Fam\Even $even)
     {
         $this->_even[] = $even;
     }
@@ -102,7 +102,7 @@ class Fam extends \PhpGedcom\Record implements Noteable, Sourceable, Objectable
     /**
      *
      */
-    public function addSlgs(\PhpGedcom\Record\Fam\Slgs $slgs)
+    public function addSlgs(\AncestorPress\Vendor\PhpGedcom\Record\Fam\Slgs $slgs)
     {
         $this->_slgs[] = $slgs;
     }
@@ -111,7 +111,7 @@ class Fam extends \PhpGedcom\Record implements Noteable, Sourceable, Objectable
      *
      *
      */
-    public function addRefn(\PhpGedcom\Record\Refn $refn)
+    public function addRefn(\AncestorPress\Vendor\PhpGedcom\Record\Refn $refn)
     {
         $this->_refn[] = $refn;
     }
@@ -119,7 +119,7 @@ class Fam extends \PhpGedcom\Record implements Noteable, Sourceable, Objectable
     /**
      *
      */
-    public function addNote(\PhpGedcom\Record\NoteRef $note)
+    public function addNote(\AncestorPress\Vendor\PhpGedcom\Record\NoteRef $note)
     {
         $this->_note[] = $note;
     }
@@ -127,7 +127,7 @@ class Fam extends \PhpGedcom\Record implements Noteable, Sourceable, Objectable
     /**
      *
      */
-    public function addSour(\PhpGedcom\Record\SourRef $sour)
+    public function addSour(\AncestorPress\Vendor\PhpGedcom\Record\SourRef $sour)
     {
         $this->_sour[] = $sour;
     }
@@ -135,7 +135,7 @@ class Fam extends \PhpGedcom\Record implements Noteable, Sourceable, Objectable
     /**
      *
      */
-    public function addObje(\PhpGedcom\Record\ObjeRef $obje)
+    public function addObje(\AncestorPress\Vendor\PhpGedcom\Record\ObjeRef $obje)
     {
         $this->_obje[] = $obje;
     }

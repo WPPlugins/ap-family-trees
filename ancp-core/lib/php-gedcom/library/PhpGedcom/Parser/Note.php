@@ -13,26 +13,26 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Note extends \PhpGedcom\Parser\Component
+class Note extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord(4);
         $identifier = $parser->normalizeIdentifier($record[1]);
         $depth = (int) $record[0];
 
-        $note = new \PhpGedcom\Record\Note();
+        $note = new \AncestorPress\Vendor\PhpGedcom\Record\Note();
         $note->setId($identifier);
 
         if (isset($record[3])) {
@@ -74,15 +74,15 @@ class Note extends \PhpGedcom\Parser\Component
                     }
                     break;
                 case 'REFN':
-                    $refn = \PhpGedcom\Parser\Refn::parse($parser);
+                    $refn = \AncestorPress\Vendor\PhpGedcom\Parser\Refn::parse($parser);
                     $note->addRefn($refn);
                     break;
                 case 'CHAN':
-                    $chan = \PhpGedcom\Parser\Chan::parse($parser);
+                    $chan = \AncestorPress\Vendor\PhpGedcom\Parser\Chan::parse($parser);
                     $note->setChan($chan);
                     break;
                 case 'SOUR':
-                    $sour = \PhpGedcom\Parser\SourRef::parse($parser);
+                    $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);
                     $note->addSour($sour);
                     break;
                 default:

@@ -1,10 +1,10 @@
 === AP Family Trees ===
 Contributors: ancestorpress
 Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
-Requires at least: 6.0
+Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.1
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,7 +101,7 @@ This plugin bundles the following open-source libraries. All are GPL-compatible.
 
 This plugin does not collect or transmit any personal data from your site or your visitors. All family tree data is stored exclusively in your own WordPress database.
 
-If you activate a paid Pro or Pro Plus licence, the Freemius SDK is used to validate and manage that licence. Freemius may collect basic site and usage data as part of licence activation. This is subject to the [Freemius Privacy Policy](https://freemius.com/privacy/). No licence activation is required to use the free plan.
+If you activate a paid Pro or Pro Plus licence, the Freemius SDK is used to validate and manage that licence. Freemius may collect basic site and usage data as part of licence activation. This is subject to the [Freemius Privacy Policy](https://freemius.com/privacy/) and the [Freemius Terms of Service](https://freemius.com/terms/). No licence activation is required to use the free plan.
 
 == Installation ==
 
@@ -129,7 +129,7 @@ The free version supports one family lineage. Pro and Pro Plus support unlimited
 
 = How do I upgrade from Free to Pro or Pro Plus? =
 
-Purchase a licence from within the plugin - simply go to the Upgrade tab in the plugin sidebar and follow the instructions. No reinstall is required - Pro features unlock immediately.
+Purchase a licence from the Upgrade tab in the plugin sidebar. After purchase, activate your licence key and the Pro version of the plugin is downloaded and installed for you - the Pro code is not part of this free plugin.
 
 = What is the difference between Pro and Pro Plus? =
 
@@ -167,6 +167,12 @@ Yes. GEDCOM export is a free feature, so you can take your complete data back to
 
 == Changelog ==
 
+= 1.2 =
+* The shared AncestorPress data library moved to proper PHP namespaces with descriptive class names throughout, and its bundled GEDCOM parser is now vendor-scoped, preventing any clash with other plugins on the same site. Companion release for AP One-Name Studies, which requires AP Family Trees 1.2 or newer when both are installed.
+* Database queries across the shared library now bind table names through WordPress identifier placeholders. Now requires WordPress 6.2 or newer.
+* Admin screens no longer load fonts from an external CDN - typography now uses fonts available on your system, so admin pages make no third-party requests.
+* Cleaner free/Pro separation: the member search feature, the premium chart styles with their floating chart controls, and the Pro+ appearance form now live entirely in files delivered only with the paid edition. The free plugin is unchanged in what it does - it simply no longer carries code it cannot use.
+
 = 1.1 =
 * GEDCOM export is now free for everyone.
 * More complete GEDCOM import - notes and media are now imported.
@@ -193,6 +199,9 @@ Yes. GEDCOM export is a free feature, so you can take your complete data back to
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.2 =
+Internal modernisation release; your data is untouched. Now requires WordPress 6.2 or newer. Required before installing AP One-Name Studies alongside this plugin.
 
 = 1.1 =
 This version upgrades to a new data engine. Your family tree data is migrated automatically and preserved. As with any major update, back up your site first.

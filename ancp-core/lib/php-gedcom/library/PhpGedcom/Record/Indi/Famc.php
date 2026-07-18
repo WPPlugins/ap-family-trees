@@ -13,14 +13,14 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Indi;
 
-use \PhpGedcom\Record\Noteable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Noteable;
 
 /**
  *
  */
-class Famc extends \PhpGedcom\Record implements Noteable
+class Famc extends \AncestorPress\Vendor\PhpGedcom\Record implements Noteable
 {
     protected $_famc = null;
     protected $_pedi = null;
@@ -33,7 +33,7 @@ class Famc extends \PhpGedcom\Record implements Noteable
     /**
      *
      */
-    public function addNote(\PhpGedcom\Record\NoteRef $note)
+    public function addNote(\AncestorPress\Vendor\PhpGedcom\Record\NoteRef $note)
     {
         $this->_note[] = $note;
     }

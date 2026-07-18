@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Head;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Head;
 
 /**
  *
  */
-class Sour extends \PhpGedcom\Record
+class Sour extends \AncestorPress\Vendor\PhpGedcom\Record
 {
     /**
      *
@@ -49,7 +49,7 @@ class Sour extends \PhpGedcom\Record
      *
      * @param Sour\Corp $corp
      */
-    public function setCorp(\PhpGedcom\Record\Head\Sour\Corp $corp)
+    public function setCorp(\AncestorPress\Vendor\PhpGedcom\Record\Head\Sour\Corp $corp)
     {
         $this->_corp = $corp;
     }
@@ -65,16 +65,16 @@ class Sour extends \PhpGedcom\Record
 
     /**
      *
-     * @param \PhpGedcom\Record\Head\Sour\Data $data
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Head\Sour\Data $data
      */
-    public function setData(\PhpGedcom\Record\Head\Sour\Data $data)
+    public function setData(\AncestorPress\Vendor\PhpGedcom\Record\Head\Sour\Data $data)
     {
         $this->_data = $data;
     }
 
     /**
      *
-     * @return \PhpGedcom\Record\Head\Sour\Data
+     * @return \AncestorPress\Vendor\PhpGedcom\Record\Head\Sour\Data
      */
     public function getData()
     {

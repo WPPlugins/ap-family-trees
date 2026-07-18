@@ -3,7 +3,7 @@
 /**
  * AP Family Trees - Public Class
  *
- * All data access uses apft_ relational tables via the ANFT_* table classes.
+ * All data access uses the shared relational tables via the core table classes.
  * No WordPress custom post types, no get_post_meta(), no WP_Query for genealogy data.
  *
  * @package    APFT_Family_Trees
@@ -101,7 +101,7 @@ class APFT_Public {
         }
         $person_ref = sanitize_text_field( $person_ref );
         $gedcom = sanitize_text_field( $gedcom );
-        $person = ANFT_People_Table::get_by_ref( $gedcom, $person_ref );
+        $person = \AncestorPress\Core\People_Table::get_by_ref( $gedcom, $person_ref );
         if ( !$person ) {
             wp_die( esc_html__( 'Family member not found.', 'ap-family-trees' ), '', array(
                 'response' => 404,
@@ -222,7 +222,7 @@ class APFT_Public {
         }
         self::$people_cache = array();
         self::$cache_gedcom = $gedcom;
-        $people = ANFT_People_Table::get_tree_nodes( $gedcom, current_user_can( 'manage_options' ) );
+        $people = \AncestorPress\Core\People_Table::get_tree_nodes( $gedcom, current_user_can( 'manage_options' ) );
         foreach ( $people as $person ) {
             self::$people_cache[(int) $person->id] = $person;
         }
@@ -239,7 +239,7 @@ class APFT_Public {
         if ( isset( self::$people_cache[$id] ) ) {
             return self::$people_cache[$id];
         }
-        $person = ANFT_People_Table::get( $id );
+        $person = \AncestorPress\Core\People_Table::get( $id );
         if ( $person ) {
             self::$people_cache[$id] = $person;
         }
@@ -342,7 +342,7 @@ class APFT_Public {
                 return $id;
             }
         }
-        return ANFT_People_Table::get_id_by_ref( $gedcom, $personID );
+        return \AncestorPress\Core\People_Table::get_id_by_ref( $gedcom, $personID );
     }
 
     /**
@@ -356,7 +356,7 @@ class APFT_Public {
         if ( !$familyID ) {
             return null;
         }
-        return ANFT_Families_Table::get_id_by_ref( $gedcom, $familyID );
+        return \AncestorPress\Core\Families_Table::get_id_by_ref( $gedcom, $familyID );
     }
 
     /**
@@ -534,8 +534,8 @@ class APFT_Public {
      */
     public function get_tree( $gedcom ) {
         $this->load_people_cache( $gedcom );
-        $families = ANFT_Families_Table::get_by_tree( $gedcom );
-        $children = ANFT_Children_Table::get_by_tree( $gedcom );
+        $families = \AncestorPress\Core\Families_Table::get_by_tree( $gedcom );
+        $children = \AncestorPress\Core\Children_Table::get_by_tree( $gedcom );
         // familyID → family row.
         $fam_by_ref = array();
         foreach ( $families as $fam ) {
@@ -637,13 +637,13 @@ class APFT_Public {
             'title' => $this->build_full_name( $person ),
             'sex'   => $person->sex ?? '',
         );
-        $families = ANFT_Families_Table::get_for_spouse( $gedcom, $person->personID );
+        $families = \AncestorPress\Core\Families_Table::get_for_spouse( $gedcom, $person->personID );
         $sd = 0;
         foreach ( $families as $fam ) {
             $is_husb = $fam->husband === $person->personID;
             $spouse_ref = ( $is_husb ? $fam->wife : $fam->husband );
             $spouse_id = ( $spouse_ref ? $this->get_member_id( $gedcom, $spouse_ref ) : null );
-            $chil_rows = ANFT_Children_Table::get_by_family( $gedcom, $fam->familyID );
+            $chil_rows = \AncestorPress\Core\Children_Table::get_by_family( $gedcom, $fam->familyID );
             $chils = array();
             foreach ( $chil_rows as $cr ) {
                 $chil_id = $this->get_member_id( $gedcom, $cr->personID );
@@ -693,9 +693,9 @@ class APFT_Public {
             'title' => $this->build_full_name( $person ),
             'sex'   => $person->sex ?? '',
         );
-        $child_rows = ANFT_Children_Table::get_by_person( $gedcom, $person->personID );
+        $child_rows = \AncestorPress\Core\Children_Table::get_by_person( $gedcom, $person->personID );
         foreach ( $child_rows as $key => $cr ) {
-            $parent_fam = ANFT_Families_Table::get_by_ref( $gedcom, $cr->familyID );
+            $parent_fam = \AncestorPress\Core\Families_Table::get_by_ref( $gedcom, $cr->familyID );
             if ( !$parent_fam ) {
                 continue;
             }
@@ -900,7 +900,7 @@ class APFT_Public {
             $death_year = substr( $person->deathdatetr, 0, 4 );
         }
         // ── Spouse families ───────────────────────────────────────────────────
-        $spouse_fams = ANFT_Families_Table::get_for_spouse( $gedcom, $person->personID );
+        $spouse_fams = \AncestorPress\Core\Families_Table::get_for_spouse( $gedcom, $person->personID );
         $family_data = array();
         foreach ( $spouse_fams as $fi => $fam ) {
             $is_husb = $fam->husband === $person->personID;
@@ -912,7 +912,7 @@ class APFT_Public {
                 'marrdate' => $fam->marrdate ?? '',
                 'chil'     => array(),
             );
-            $chil_rows = ANFT_Children_Table::get_by_family( $gedcom, $fam->familyID );
+            $chil_rows = \AncestorPress\Core\Children_Table::get_by_family( $gedcom, $fam->familyID );
             foreach ( $chil_rows as $cr ) {
                 $chil_id = $this->get_member_id( $gedcom, $cr->personID );
                 if ( $chil_id && $chil_id !== $id ) {
@@ -921,10 +921,10 @@ class APFT_Public {
             }
         }
         // ── Parent families ───────────────────────────────────────────────────
-        $child_rows = ANFT_Children_Table::get_by_person( $gedcom, $person->personID );
+        $child_rows = \AncestorPress\Core\Children_Table::get_by_person( $gedcom, $person->personID );
         $parent_data = array();
         foreach ( $child_rows as $pi => $cr ) {
-            $pfam = ANFT_Families_Table::get_by_ref( $gedcom, $cr->familyID );
+            $pfam = \AncestorPress\Core\Families_Table::get_by_ref( $gedcom, $cr->familyID );
             if ( !$pfam ) {
                 continue;
             }
@@ -935,7 +935,7 @@ class APFT_Public {
                 'mother' => $this->relative_display( $mother_id ),
                 'sibs'   => array(),
             );
-            $sib_rows = ANFT_Children_Table::get_by_family( $gedcom, $cr->familyID );
+            $sib_rows = \AncestorPress\Core\Children_Table::get_by_family( $gedcom, $cr->familyID );
             foreach ( $sib_rows as $sr ) {
                 $sib_id = $this->get_member_id( $gedcom, $sr->personID );
                 if ( $sib_id && $sib_id !== $id ) {
@@ -944,7 +944,7 @@ class APFT_Public {
             }
         }
         // ── Events ────────────────────────────────────────────────────────────
-        $events_raw = ANFT_Events_Table::get_by_person( $gedcom, $person->personID );
+        $events_raw = \AncestorPress\Core\Events_Table::get_by_person( $gedcom, $person->personID );
         $birth = array();
         $death = array();
         $other = array();
@@ -1005,10 +1005,10 @@ class APFT_Public {
             );
         }
         // ── Notes ─────────────────────────────────────────────────────────────
-        $note_links = ANFT_Note_Links_Table::get_by_person( $gedcom, $person->personID );
+        $note_links = \AncestorPress\Core\Note_Links_Table::get_by_person( $gedcom, $person->personID );
         $notes = array();
         foreach ( $note_links as $nl ) {
-            $note = ANFT_Notes_Table::get_by_ref( $gedcom, $nl->noteID );
+            $note = \AncestorPress\Core\Notes_Table::get_by_ref( $gedcom, $nl->noteID );
             if ( $note ) {
                 $notes[] = $note->note;
             }
@@ -1027,9 +1027,9 @@ class APFT_Public {
         // Primary profile photo - shown for all users when available.
         // Reads the media/medialinks defphoto (spec-01 item 4) and falls
         // back to profile_images then the thumbnail during the transition.
-        $apft_primary_url = ( class_exists( 'ANFT_Media' ) ? ANFT_Media::get_display_photo_url( $gedcom, $person->personID ) : '' );
+        $apft_primary_url = ( class_exists( 'AncestorPress\\Core\\Media' ) ? \AncestorPress\Core\Media::get_display_photo_url( $gedcom, $person->personID ) : '' );
         if ( '' === $apft_primary_url ) {
-            $apft_primary_img = ANFT_Profile_Images_Table::get_primary( $gedcom, $person->personID );
+            $apft_primary_img = \AncestorPress\Core\Profile_Images_Table::get_primary( $gedcom, $person->personID );
             $apft_primary_url = ( $apft_primary_img ? $apft_primary_img->url ?? '' : '' );
         }
         if ( '' === $apft_primary_url ) {
@@ -1370,7 +1370,7 @@ class APFT_Public {
      * @return array
      */
     public function load_chart_settings( $chart_id ) {
-        $chart = ANFT_Charts_Table::get( (int) $chart_id );
+        $chart = APFT_Charts_Table::get( (int) $chart_id );
         if ( !$chart || empty( $chart->settings ) ) {
             return array();
         }
@@ -1505,7 +1505,7 @@ class APFT_Public {
         // Exclude private records for non-admins, or when admin is previewing as visitor.
         $apft_check_privacy = $hide_private || !current_user_can( 'manage_options' );
         if ( $apft_check_privacy ) {
-            $apft_person = ANFT_People_Table::get( (int) $tree['ind'] );
+            $apft_person = \AncestorPress\Core\People_Table::get( (int) $tree['ind'] );
             if ( $apft_person && !empty( $apft_person->private ) ) {
                 return null;
             }
@@ -1522,7 +1522,7 @@ class APFT_Public {
                 if ( !empty( $fam['spouse'] ) ) {
                     $apft_sp_ok = true;
                     if ( $apft_check_privacy ) {
-                        $apft_sp_db = ANFT_People_Table::get( (int) $fam['spouse'] );
+                        $apft_sp_db = \AncestorPress\Core\People_Table::get( (int) $fam['spouse'] );
                         if ( $apft_sp_db && !empty( $apft_sp_db->private ) ) {
                             $apft_sp_ok = false;
                         }
@@ -1678,7 +1678,7 @@ class APFT_Public {
         }
         $apft_check_privacy = $hide_private || !current_user_can( 'manage_options' );
         if ( $apft_check_privacy ) {
-            $apft_pr = ANFT_People_Table::get( (int) $tree['ind'] );
+            $apft_pr = \AncestorPress\Core\People_Table::get( (int) $tree['ind'] );
             if ( $apft_pr && !empty( $apft_pr->private ) ) {
                 return null;
             }
@@ -1957,7 +1957,7 @@ class APFT_Public {
             // Final privacy sweep: remove any private person that reached this point.
             if ( $apft_enforce_pv ) {
                 foreach ( array_keys( $apft_people_map ) as $apft_pid ) {
-                    $apft_pdb = ANFT_People_Table::get( (int) $apft_pid );
+                    $apft_pdb = \AncestorPress\Core\People_Table::get( (int) $apft_pid );
                     if ( $apft_pdb && !empty( $apft_pdb->private ) ) {
                         unset($apft_people_map[$apft_pid]);
                     }
@@ -1967,7 +1967,7 @@ class APFT_Public {
             if ( current_user_can( 'manage_options' ) ) {
                 $apft_dbg_privs = array();
                 foreach ( array_keys( $apft_ids ) as $apft_dpid ) {
-                    $apft_dp = ANFT_People_Table::get( (int) $apft_dpid );
+                    $apft_dp = \AncestorPress\Core\People_Table::get( (int) $apft_dpid );
                     if ( $apft_dp && !empty( $apft_dp->private ) ) {
                         $apft_dbg_privs[] = $apft_dpid . ':' . trim( ($apft_dp->firstname ?? '') . ' ' . ($apft_dp->lastname ?? '') );
                     }
@@ -2414,7 +2414,7 @@ class APFT_Public {
      */
     public function apft_family_list( $gedcom ) {
         $is_admin = current_user_can( 'manage_options' );
-        $people = ANFT_People_Table::get_by_tree( $gedcom, array(
+        $people = \AncestorPress\Core\People_Table::get_by_tree( $gedcom, array(
             'include_living'  => $is_admin,
             'include_private' => $is_admin,
             'orderby'         => 'lastname',
@@ -2466,7 +2466,7 @@ class APFT_Public {
             return '';
         }
         $is_admin = current_user_can( 'manage_options' );
-        $people = ANFT_People_Table::get_by_tree( $gedcom, array(
+        $people = \AncestorPress\Core\People_Table::get_by_tree( $gedcom, array(
             'include_living'  => $is_admin,
             'include_private' => $is_admin,
         ) );
@@ -2494,7 +2494,7 @@ class APFT_Public {
             'id' => 0,
         ), $atts, 'APFTChart' );
         $id = absint( $atts['id'] );
-        $chart = ( $id ? ANFT_Charts_Table::get( $id ) : null );
+        $chart = ( $id ? APFT_Charts_Table::get( $id ) : null );
         if ( !$chart ) {
             return '';
         }

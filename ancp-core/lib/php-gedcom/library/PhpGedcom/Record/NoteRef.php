@@ -13,14 +13,14 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
-use \PhpGedcom\Record\Sourceable;
+use \AncestorPress\Vendor\PhpGedcom\Record\Sourceable;
 
 /**
  *
  */
-class NoteRef extends \PhpGedcom\Record implements Sourceable
+class NoteRef extends \AncestorPress\Vendor\PhpGedcom\Record implements Sourceable
 {
     /**
      *
@@ -56,7 +56,7 @@ class NoteRef extends \PhpGedcom\Record implements Sourceable
     /**
      *
      */
-    public function addSour(\PhpGedcom\Record\SourRef $sour)
+    public function addSour(\AncestorPress\Vendor\PhpGedcom\Record\SourRef $sour)
     {
         $this->_sour[] = $sour;
     }

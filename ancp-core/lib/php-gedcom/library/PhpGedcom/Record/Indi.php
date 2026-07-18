@@ -13,13 +13,13 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
-use PhpGedcom\Record;
-use PhpGedcom\Record\NoteRef;
-use PhpGedcom\Record\ObjeRef;
-use PhpGedcom\Record\Refn;
-use PhpGedcom\Record\SourRef;
+use AncestorPress\Vendor\PhpGedcom\Record;
+use AncestorPress\Vendor\PhpGedcom\Record\NoteRef;
+use AncestorPress\Vendor\PhpGedcom\Record\ObjeRef;
+use AncestorPress\Vendor\PhpGedcom\Record\Refn;
+use AncestorPress\Vendor\PhpGedcom\Record\SourRef;
 
 /**
  * Class Indi

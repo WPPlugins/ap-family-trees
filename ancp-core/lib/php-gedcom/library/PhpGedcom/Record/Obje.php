@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  *
  */
-class Obje extends \PhpGedcom\Record implements Noteable
+class Obje extends \AncestorPress\Vendor\PhpGedcom\Record implements Noteable
 {
     protected $_id   = null;
 
@@ -44,7 +44,7 @@ class Obje extends \PhpGedcom\Record implements Noteable
     /**
      *
      */
-    public function addRefn(\PhpGedcom\Record\Refn $refn)
+    public function addRefn(\AncestorPress\Vendor\PhpGedcom\Record\Refn $refn)
     {
         $this->_refn[] = $refn;
     }
@@ -52,7 +52,7 @@ class Obje extends \PhpGedcom\Record implements Noteable
     /**
      *
      */
-    public function addNote(\PhpGedcom\Record\NoteRef $note)
+    public function addNote(\AncestorPress\Vendor\PhpGedcom\Record\NoteRef $note)
     {
         $this->_note[] = $note;
     }

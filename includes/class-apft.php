@@ -56,11 +56,11 @@ class APFT {
         // GEDCOM import and basic export both live in the ANCP Core Library
         // (loaded on boot); both are free core services.
         require_once APFT_DIR . 'includes/class-apft-migrator.php';
-        // Core data-access layer (ANFT_DB + core table classes) now lives in and
+        // Core data-access layer (Tables + core table classes) now lives in and
         // is loaded by the ANCP Core Library on boot (plugins_loaded priority 1),
         // so it is available to every hook callback. Only the Trees-owned charts
         // table is loaded here.
-        require_once APFT_DIR . 'includes/db/class-anft-charts-table.php';
+        require_once APFT_DIR . 'includes/db/class-apft-charts-table.php';
         require_once APFT_DIR . 'admin/class-apft-admin.php';
         require_once APFT_DIR . 'public/class-apft-public.php';
         $this->loader = new APFT_Loader();
@@ -136,15 +136,6 @@ class APFT {
         add_shortcode( 'apft-family-members', array($plugin_public, 'apft_family_members_shortcode') );
         add_shortcode( 'apft-members', array($plugin_public, 'apft_members_shortcode') );
         add_shortcode( 'APFTChart', array($plugin_public, 'chart_shortcode') );
-        // Member search widget, block and supporting helpers.
-        add_action( 'widgets_init', function () {
-            register_widget( 'APFT_Search_Widget' );
-        } );
-        // Hide the classic widget from the block editor - our custom block replaces it there.
-        add_filter( 'widget_types_to_hide_from_legacy_widget_block', function ( $widget_types ) {
-            $widget_types[] = 'apft_member_search';
-            return $widget_types;
-        } );
         // end is__premium_only (search block)
         add_action( 'init', function () use($plugin_public) {
             // Chart block.
@@ -175,9 +166,9 @@ class APFT {
         } );
         // Localise tree data for the block editor once scripts are being enqueued.
         add_action( 'enqueue_block_editor_assets', function () {
-            $trees = ANFT_Trees_Table::get_all();
+            $trees = \AncestorPress\Core\Trees_Table::get_all();
             // Localise saved charts for the chart block.
-            $charts = ANFT_Charts_Table::get_all();
+            $charts = APFT_Charts_Table::get_all();
             $types = APFT_Chart_Types::get_all();
             wp_localize_script( 'apft-chart-block', 'apftChartBlock', array(
                 'charts' => array_map( function ( $c ) use($types) {

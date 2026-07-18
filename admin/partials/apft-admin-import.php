@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php
 // Check whether this user can import another family group.
 // Works in both free and premium: ternary avoids Freemius stripping complexity.
-$apft_can_import_more = apft_fs()->can_use_premium_code__premium_only() ? apft_is_pro() : ( count( ANFT_Trees_Table::get_all() ) === 0 );
+$apft_can_import_more = apft_fs()->can_use_premium_code__premium_only() ? apft_is_pro() : ( count( \AncestorPress\Core\Trees_Table::get_all() ) === 0 );
 if ( ! $apft_can_import_more ) :
 ?>
 <div class="notice notice-warning inline" style="margin-top:16px; padding:12px 16px">

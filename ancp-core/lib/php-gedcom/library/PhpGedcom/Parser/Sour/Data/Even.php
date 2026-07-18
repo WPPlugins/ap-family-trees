@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Sour\Data;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Sour\Data;
 
 /**
  *
  *
  */
-class Even extends \PhpGedcom\Parser\Component
+class Even extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $even = new \PhpGedcom\Record\Sour\Data\Even();
+        $even = new \AncestorPress\Vendor\PhpGedcom\Record\Sour\Data\Even();
 
         $parser->forward();
 

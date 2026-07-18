@@ -13,22 +13,22 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  */
-class NoteRef extends \PhpGedcom\Parser\Component
+class NoteRef extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
     /**
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $note = new \PhpGedcom\Record\NoteRef();
+        $note = new \AncestorPress\Vendor\PhpGedcom\Record\NoteRef();
 
         if (count($record) < 3) {
             $parser->logSkippedRecord('Missing note information; ' . get_class(), ' @ ' . __LINE__);
@@ -59,7 +59,7 @@ class NoteRef extends \PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'SOUR':
-                    $sour = \PhpGedcom\Parser\SourRef::parse($parser);
+                    $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);
                     $note->addSour($sour);
                     break;
                 default:

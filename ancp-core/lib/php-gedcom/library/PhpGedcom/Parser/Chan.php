@@ -13,27 +13,27 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Chan extends \PhpGedcom\Parser\Component
+class Chan extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
         $parser->forward();
 
-        $chan = new \PhpGedcom\Record\Chan();
+        $chan = new \AncestorPress\Vendor\PhpGedcom\Record\Chan();
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
@@ -53,7 +53,7 @@ class Chan extends \PhpGedcom\Parser\Component
                     $chan->setTime(trim($record[2]));
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $chan->addNote($note);
                     }

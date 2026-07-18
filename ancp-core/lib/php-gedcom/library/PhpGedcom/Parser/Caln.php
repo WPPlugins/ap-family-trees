@@ -13,26 +13,26 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Caln extends \PhpGedcom\Parser\Component
+class Caln extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $identifier = $parser->normalizeIdentifier($record[2]);
         $depth = (int) $record[0];
 
-        $caln = new \PhpGedcom\Record\Caln();
+        $caln = new \AncestorPress\Vendor\PhpGedcom\Record\Caln();
         $caln->setCaln($identifier);
 
         $parser->forward();

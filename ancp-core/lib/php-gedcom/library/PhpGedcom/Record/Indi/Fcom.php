@@ -13,11 +13,11 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Indi;
 
 /**
  *
  */
-class Fcom extends \PhpGedcom\Record\Indi\Even
+class Fcom extends \AncestorPress\Vendor\PhpGedcom\Record\Indi\Even
 {
 }

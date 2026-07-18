@@ -13,10 +13,10 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom;
+namespace AncestorPress\Vendor\PhpGedcom;
 
-use \PhpGedcom\Gedcom;
-use \PhpGedcom\Writer\Head;
+use \AncestorPress\Vendor\PhpGedcom\Gedcom;
+use \AncestorPress\Vendor\PhpGedcom\Writer\Head;
 
 /**
  *
@@ -29,7 +29,7 @@ class Writer
 
     /**
      *
-     * @param \PhpGedcom\Gedcom $gedcom The GEDCOM object
+     * @param \AncestorPress\Vendor\PhpGedcom\Gedcom $gedcom The GEDCOM object
      * @param string $format The format to convert the GEDCOM object to
      * @return string The contents of the document in the converted format
      */

@@ -505,7 +505,7 @@ if ( !empty( $trees ) ) {
 			<?php 
     $apft_excl_gedcom = ( $edit_id && $chart ? $chart->gedcom ?? '' : '' );
     $apft_excl_current = ( isset( $apft_chart_settings['excluded_ids'] ) && is_array( $apft_chart_settings['excluded_ids'] ) ? array_map( 'absint', $apft_chart_settings['excluded_ids'] ) : array() );
-    $apft_excl_people = ( $apft_excl_gedcom ? ANFT_People_Table::get_by_tree( $apft_excl_gedcom, array(
+    $apft_excl_people = ( $apft_excl_gedcom ? \AncestorPress\Core\People_Table::get_by_tree( $apft_excl_gedcom, array(
         'include_living' => true,
     ) ) : array() );
     $apft_excl_js_ppl = array_map( static function ( $apft_q ) {

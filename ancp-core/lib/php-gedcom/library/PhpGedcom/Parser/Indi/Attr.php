@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Indi;
 
 /**
  *
  *
  */
-abstract class Attr extends \PhpGedcom\Parser\Component
+abstract class Attr extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $className = '\\PhpGedcom\\Record\\Indi\\' . ucfirst(strtolower(trim($record[1])));
+        $className = '\\AncestorPress\Vendor\PhpGedcom\\Record\\Indi\\' . ucfirst(strtolower(trim($record[1])));
         $attr = new $className();
 
         $attr->setType(trim($record[1]));
@@ -60,14 +60,14 @@ abstract class Attr extends \PhpGedcom\Parser\Component
                     $attr->setDate(trim($record[2]));
                     break;
                 case 'PLAC':
-                    $plac = \PhpGedcom\Parser\Indi\Even\Plac::parse($parser);
+                    $plac = \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Even\Plac::parse($parser);
                     $attr->setPlac($plac);
                     break;
                 case 'ADDR':
-                    $attr->setAddr(\PhpGedcom\Parser\Addr::parse($parser));
+                    $attr->setAddr(\AncestorPress\Vendor\PhpGedcom\Parser\Addr::parse($parser));
                     break;
                 case 'PHON':
-                    $phone = \PhpGedcom\Parser\Phon::parse($parser);
+                    $phone = \AncestorPress\Vendor\PhpGedcom\Parser\Phon::parse($parser);
                     $attr->addPhon($phone);
                     break;
                 case 'CAUS':
@@ -80,15 +80,15 @@ abstract class Attr extends \PhpGedcom\Parser\Component
                     $attr->setAgnc(trim($record[2]));
                     break;
                 case 'SOUR':
-                    $sour = \PhpGedcom\Parser\SourRef::parse($parser);
+                    $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);
                     $attr->addSour($sour);
                     break;
                 case 'OBJE':
-                    $obje = \PhpGedcom\Parser\ObjeRef::parse($parser);
+                    $obje = \AncestorPress\Vendor\PhpGedcom\Parser\ObjeRef::parse($parser);
                     $attr->addObje($obje);
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $attr->addNote($note);
                     }

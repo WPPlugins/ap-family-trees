@@ -13,7 +13,7 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Writer\Head;
+namespace AncestorPress\Vendor\PhpGedcom\Writer\Head;
 
 /**
  *
@@ -21,16 +21,16 @@ namespace PhpGedcom\Writer\Head;
 class Sour
 {
     /**
-     * @param \PhpGedcom\Record\Head\Sour $sour
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Head\Sour $sour
      * @param string $format
      * @param int $level
      * @return string
      */
-    public static function convert(\PhpGedcom\Record\Head\Sour &$sour, $format = self::GEDCOM55, $level = 0)
+    public static function convert(\AncestorPress\Vendor\PhpGedcom\Record\Head\Sour &$sour, $format = self::GEDCOM55, $level = 0)
     {
         $output = "1 SOUR " . $sour->sour . "\n" .
             "2 VERS " . $sour->vers . "\n" .
-            \PhpGedcom\Writer\Head\Sour\Corp::convert($sour->corp, $format, 2) .
+            \AncestorPress\Vendor\PhpGedcom\Writer\Head\Sour\Corp::convert($sour->corp, $format, 2) .
             // TODO DATA;
             "";
 

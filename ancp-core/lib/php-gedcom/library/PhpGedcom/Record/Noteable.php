@@ -13,7 +13,7 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record;
+namespace AncestorPress\Vendor\PhpGedcom\Record;
 
 /**
  *
@@ -23,5 +23,5 @@ interface Noteable
     /**
      *
      */
-    public function addNote(\PhpGedcom\Record\NoteRef $note);
+    public function addNote(\AncestorPress\Vendor\PhpGedcom\Record\NoteRef $note);
 }

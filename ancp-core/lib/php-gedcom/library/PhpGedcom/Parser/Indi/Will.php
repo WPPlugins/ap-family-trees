@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Indi;
 
 /**
  *
  *
  */
-class Will extends \PhpGedcom\Parser\Indi\Even
+class Will extends \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Even
 {
 }

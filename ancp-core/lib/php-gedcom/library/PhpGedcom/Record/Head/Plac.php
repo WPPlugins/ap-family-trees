@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Head;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Head;
 
 /**
  *
  */
-class Plac extends \PhpGedcom\Record
+class Plac extends \AncestorPress\Vendor\PhpGedcom\Record
 {
     /**
      *

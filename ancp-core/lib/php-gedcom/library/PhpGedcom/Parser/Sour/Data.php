@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Sour;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Sour;
 
 /**
  *
  *
  */
-class Data extends \PhpGedcom\Parser\Component
+class Data extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $data = new \PhpGedcom\Record\Sour\Data();
+        $data = new \AncestorPress\Vendor\PhpGedcom\Record\Sour\Data();
 
         $parser->forward();
 
@@ -47,7 +47,7 @@ class Data extends \PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'EVEN':
-                    $data->addEven(\PhpGedcom\Parser\Sour\Data\Even::parse($parser));
+                    $data->addEven(\AncestorPress\Vendor\PhpGedcom\Parser\Sour\Data\Even::parse($parser));
                     break;
                 case 'DATE':
                     $data->setDate(trim($record[2]));
@@ -56,7 +56,7 @@ class Data extends \PhpGedcom\Parser\Component
                     $data->setAgnc(trim($record[2]));
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $data->addNote($note);
                     }

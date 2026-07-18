@@ -13,13 +13,13 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Indi;
 
 /**
  *
  *
  */
-class Birt extends \PhpGedcom\Parser\Indi\Even
+class Birt extends \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Even
 {
     public static function parseFamc($parser, $even)
     {

@@ -13,7 +13,7 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom;
+namespace AncestorPress\Vendor\PhpGedcom;
 
 /**
  *
@@ -58,12 +58,12 @@ class Parser
     /**
      *
      */
-    public function __construct(\PhpGedcom\Gedcom $gedcom = null)
+    public function __construct(\AncestorPress\Vendor\PhpGedcom\Gedcom $gedcom = null)
     {
         if (!is_null($gedcom)) {
             $this->_gedcom = $gedcom;
         } else {
-            $this->_gedcom = new \PhpGedcom\Gedcom();
+            $this->_gedcom = new \AncestorPress\Vendor\PhpGedcom\Gedcom();
         }
     }
 

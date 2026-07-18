@@ -13,22 +13,22 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Indi;
 
-use PhpGedcom\Parser\Chan;
+use AncestorPress\Vendor\PhpGedcom\Parser\Chan;
 
 /**
  *
  *
  */
-class Even extends \PhpGedcom\Parser\Component
+class Even extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
@@ -36,10 +36,10 @@ class Even extends \PhpGedcom\Parser\Component
         $even = null;
 
         if (strtoupper(trim($record[1])) != 'EVEN') {
-            $className = '\\PhpGedcom\\Record\\Indi\\' . ucfirst(strtolower(trim($record[1])));
+            $className = '\\AncestorPress\Vendor\PhpGedcom\\Record\\Indi\\' . ucfirst(strtolower(trim($record[1])));
             $even = new $className();
         } else {
-            $even = new \PhpGedcom\Record\Indi\Even();
+            $even = new \AncestorPress\Vendor\PhpGedcom\Record\Indi\Even();
         }
 
         if (isset($record[1]) && strtoupper(trim($record[1])) != 'EVEN') {
@@ -66,14 +66,14 @@ class Even extends \PhpGedcom\Parser\Component
                     $even->setDate(trim($record[2]));
                     break;
                 case 'PLAC':
-                    $plac = \PhpGedcom\Parser\Indi\Even\Plac::parse($parser);
+                    $plac = \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Even\Plac::parse($parser);
                     $even->setPlac($plac);
                     break;
                 case 'ADDR':
-                    $even->setAddr(\PhpGedcom\Parser\Addr::parse($parser));
+                    $even->setAddr(\AncestorPress\Vendor\PhpGedcom\Parser\Addr::parse($parser));
                     break;
                 case 'PHON':
-                    $phone = \PhpGedcom\Parser\Phone::parse($parser);
+                    $phone = \AncestorPress\Vendor\PhpGedcom\Parser\Phone::parse($parser);
                     $even->addPhone($phone);
                     break;
                 case 'CAUS':
@@ -86,15 +86,15 @@ class Even extends \PhpGedcom\Parser\Component
                     $even->setAgnc(trim($record[2]));
                     break;
                 case 'SOUR':
-                    $sour = \PhpGedcom\Parser\SourRef::parse($parser);
+                    $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);
                     $even->addSour($sour);
                     break;
                 case 'OBJE':
-                    $obje = \PhpGedcom\Parser\ObjeRef::parse($parser);
+                    $obje = \AncestorPress\Vendor\PhpGedcom\Parser\ObjeRef::parse($parser);
                     $even->addObje($obje);
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $even->addNote($note);
                     }

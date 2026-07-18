@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Head;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Head;
 
 /**
  *
  *
  */
-class Date extends \PhpGedcom\Parser\Component
+class Date extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $date = new \PhpGedcom\Record\Head\Date();
+        $date = new \AncestorPress\Vendor\PhpGedcom\Record\Head\Date();
         $date->setDate(trim($record[2]));
 
         $parser->forward();

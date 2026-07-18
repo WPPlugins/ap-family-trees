@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Head\Sour;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Head\Sour;
 
 /**
  *
  */
-class Corp extends \PhpGedcom\Record
+class Corp extends \AncestorPress\Vendor\PhpGedcom\Record
 {
     protected $_corp = null;
     protected $_addr = null;

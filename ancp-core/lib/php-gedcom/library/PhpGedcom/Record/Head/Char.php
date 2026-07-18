@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Head;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Head;
 
 /**
  *
  */
-class Char extends \PhpGedcom\Record
+class Char extends \AncestorPress\Vendor\PhpGedcom\Record
 {
     protected $_char = null;
     protected $_vers = null;

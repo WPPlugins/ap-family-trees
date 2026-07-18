@@ -13,26 +13,26 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Addr extends \PhpGedcom\Parser\Component
+class Addr extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
         $line = isset($record[2]) ? trim($record[2]) : '';
 
-        $addr = new \PhpGedcom\Record\Addr();
+        $addr = new \AncestorPress\Vendor\PhpGedcom\Record\Addr();
         $addr->setAddr($line);
         $parser->forward();
 

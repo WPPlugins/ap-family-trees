@@ -13,7 +13,7 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Writer;
+namespace AncestorPress\Vendor\PhpGedcom\Writer;
 
 /**
  *
@@ -21,12 +21,12 @@ namespace PhpGedcom\Writer;
 class Addr
 {
     /**
-     * @param \PhpGedcom\Record\Addr $addr
+     * @param \AncestorPress\Vendor\PhpGedcom\Record\Addr $addr
      * @param string $format
      * @param int $level
      * @return string
      */
-    public static function convert(\PhpGedcom\Record\Addr &$addr, $format = self::GEDCOM55, $level = 1)
+    public static function convert(\AncestorPress\Vendor\PhpGedcom\Record\Addr &$addr, $format = self::GEDCOM55, $level = 1)
     {
         $addrs = explode("\n", $addr->addr);
 

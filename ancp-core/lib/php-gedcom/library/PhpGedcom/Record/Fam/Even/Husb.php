@@ -13,12 +13,12 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Record\Fam\Even;
+namespace AncestorPress\Vendor\PhpGedcom\Record\Fam\Even;
 
 /**
  *
  */
-class Husb extends \PhpGedcom\Record
+class Husb extends \AncestorPress\Vendor\PhpGedcom\Record
 {
     protected $_age = null;
 }

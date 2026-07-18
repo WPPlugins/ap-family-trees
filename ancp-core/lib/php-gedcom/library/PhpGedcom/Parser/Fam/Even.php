@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Fam;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Fam;
 
 /**
  *
  *
  */
-class Even extends \PhpGedcom\Parser\Component
+class Even extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $even = new \PhpGedcom\Record\Fam\Even();
+        $even = new \AncestorPress\Vendor\PhpGedcom\Record\Fam\Even();
 
         if (isset($record[1]) && strtoupper(trim($record[1])) != 'EVEN') {
             $even->setType(trim($record[1]));
@@ -57,15 +57,15 @@ class Even extends \PhpGedcom\Parser\Component
                     $even->setDate(trim($record[2]));
                     break;
                 case 'PLAC':
-                    $plac = \PhpGedcom\Parser\Indi\Even\Plac::parse($parser);
+                    $plac = \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Even\Plac::parse($parser);
                     $even->setPlac($plac);
                     break;
                 case 'ADDR':
-                    $addr = \PhpGedcom\Parser\Addr::parse($parser);
+                    $addr = \AncestorPress\Vendor\PhpGedcom\Parser\Addr::parse($parser);
                     $even->setAddr($addr);
                     break;
                 case 'PHON':
-                    $phone = \PhpGedcom\Parser\Phon::parse($parser);
+                    $phone = \AncestorPress\Vendor\PhpGedcom\Parser\Phon::parse($parser);
                     $even->addPhone($phone);
                     break;
                 case 'CAUS':
@@ -78,23 +78,23 @@ class Even extends \PhpGedcom\Parser\Component
                     $even->setAgnc(trim($record[2]));
                     break;
                 case 'HUSB':
-                    $husb = \PhpGedcom\Parser\Fam\Even\Husb::parse($parser);
+                    $husb = \AncestorPress\Vendor\PhpGedcom\Parser\Fam\Even\Husb::parse($parser);
                     $even->setHusb($husb);
                     break;
                 case 'WIFE':
-                    $wife = \PhpGedcom\Parser\Fam\Even\Wife::parse($parser);
+                    $wife = \AncestorPress\Vendor\PhpGedcom\Parser\Fam\Even\Wife::parse($parser);
                     $even->setWife($wife);
                     break;
                 case 'SOUR':
-                    $sour = \PhpGedcom\Parser\SourRef::parse($parser);
+                    $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);
                     $even->addSour($sour);
                     break;
                 case 'OBJE':
-                    $obje = \PhpGedcom\Parser\ObjeRef::parse($parser);
+                    $obje = \AncestorPress\Vendor\PhpGedcom\Parser\ObjeRef::parse($parser);
                     $even->addObje($obje);
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $even->addNote($note);
                     }

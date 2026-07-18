@@ -13,20 +13,20 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Indi;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Indi;
 
 /**
  *
  *
  */
-class Famc extends \PhpGedcom\Parser\Component
+class Famc extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
@@ -39,7 +39,7 @@ class Famc extends \PhpGedcom\Parser\Component
 
         $famc = $parser->normalizeIdentifier($record[2]);
 
-        $fam = new \PhpGedcom\Record\Indi\Famc();
+        $fam = new \AncestorPress\Vendor\PhpGedcom\Record\Indi\Famc();
         $fam->setFamc($famc);
 
         $parser->forward();
@@ -62,7 +62,7 @@ class Famc extends \PhpGedcom\Parser\Component
                         $fam->setPedi(trim($record[2]));
                         break;
                     case 'NOTE':
-                        $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                        $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                         if ($note) {
                             $fam->addNote($note);
                         }

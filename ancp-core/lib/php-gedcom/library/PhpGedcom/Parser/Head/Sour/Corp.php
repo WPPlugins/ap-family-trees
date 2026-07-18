@@ -13,25 +13,25 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser\Head\Sour;
+namespace AncestorPress\Vendor\PhpGedcom\Parser\Head\Sour;
 
 /**
  *
  *
  */
-class Corp extends \PhpGedcom\Parser\Component
+class Corp extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $corp = new \PhpGedcom\Record\Head\Sour\Corp();
+        $corp = new \AncestorPress\Vendor\PhpGedcom\Record\Head\Sour\Corp();
         $corp->setCorp(trim($record[2]));
 
         $parser->forward();
@@ -48,7 +48,7 @@ class Corp extends \PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'ADDR':
-                    $corp->setAddr(\PhpGedcom\Parser\Addr::parse($parser));
+                    $corp->setAddr(\AncestorPress\Vendor\PhpGedcom\Parser\Addr::parse($parser));
                     break;
                 case 'PHON':
                     $corp->addPhon(trim($record[2]));

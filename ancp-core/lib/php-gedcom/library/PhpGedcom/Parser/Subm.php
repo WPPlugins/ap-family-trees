@@ -13,26 +13,26 @@
  * @link            http://github.com/mrkrstphr/php-gedcom
  */
 
-namespace PhpGedcom\Parser;
+namespace AncestorPress\Vendor\PhpGedcom\Parser;
 
 /**
  *
  *
  */
-class Subm extends \PhpGedcom\Parser\Component
+class Subm extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 {
 
     /**
      *
      *
      */
-    public static function parse(\PhpGedcom\Parser $parser)
+    public static function parse(\AncestorPress\Vendor\PhpGedcom\Parser $parser)
     {
         $record = $parser->getCurrentLineRecord();
         $identifier = $parser->normalizeIdentifier($record[1]);
         $depth = (int) $record[0];
 
-        $subm = new \PhpGedcom\Record\Subm();
+        $subm = new \AncestorPress\Vendor\PhpGedcom\Record\Subm();
         $subm->setSubm($identifier);
 
         $parser->getGedcom()->addSubm($subm);
@@ -54,25 +54,25 @@ class Subm extends \PhpGedcom\Parser\Component
                     $subm->setName(isset($record[2]) ? trim($record[2]) : '');
                     break;
                 case 'ADDR':
-                    $addr = \PhpGedcom\Parser\Addr::parse($parser);
+                    $addr = \AncestorPress\Vendor\PhpGedcom\Parser\Addr::parse($parser);
                     $subm->setAddr($addr);
                     break;
                 case 'PHON':
-                    $phone = \PhpGedcom\Parser\Phon::parse($parser);
+                    $phone = \AncestorPress\Vendor\PhpGedcom\Parser\Phon::parse($parser);
                     $subm->addPhon($phone);
                     break;
                 case 'NOTE':
-                    $note = \PhpGedcom\Parser\NoteRef::parse($parser);
+                    $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);
                     if ($note) {
                         $subm->addNote($note);
                     }
                     break;
                 case 'OBJE':
-                    $obje = \PhpGedcom\Parser\ObjeRef::parse($parser);
+                    $obje = \AncestorPress\Vendor\PhpGedcom\Parser\ObjeRef::parse($parser);
                     $subm->addObje($obje);
                     break;
                 case 'CHAN':
-                    $chan = \PhpGedcom\Parser\Chan::parse($parser);
+                    $chan = \AncestorPress\Vendor\PhpGedcom\Parser\Chan::parse($parser);
                     $subm->setChan($chan);
                     break;
                 case 'RIN':
