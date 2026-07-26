@@ -57,17 +57,18 @@ class Table_Map {
 	 * @since 0.2.0
 	 * @var string
 	 */
-	const PREFIX_OPTION = 'ancestorpress_core_prefix';
+	const PREFIX_OPTION = 'ancestor_press_core_prefix';
 
 	/**
-	 * Pre-0.21 option name. Copied forward once by active_prefix(); the old
-	 * row is deliberately left in place so an older bundled core still finds
-	 * its value if a site is ever downgraded.
+	 * Earlier generations of the option name (newest first). The value is
+	 * copied forward once by active_prefix(); the old rows are deliberately
+	 * left in place so an older bundled core still finds its value if a site
+	 * is ever downgraded.
 	 *
 	 * @since 0.21.0
-	 * @var string
+	 * @var string[]
 	 */
-	const LEGACY_PREFIX_OPTION = 'ancp_core_prefix';
+	const LEGACY_PREFIX_OPTIONS = array( 'ancestorpress_core_prefix', 'ancp_core_prefix' );
 
 	/**
 	 * Per-request cache of the active prefix.
@@ -166,11 +167,14 @@ class Table_Map {
 		}
 		$stored = get_option( self::PREFIX_OPTION );
 		if ( false === $stored ) {
-			// One-time carry-forward from the pre-0.21 option name.
-			$legacy = get_option( self::LEGACY_PREFIX_OPTION );
-			if ( false !== $legacy ) {
-				update_option( self::PREFIX_OPTION, $legacy );
-				$stored = $legacy;
+			// One-time carry-forward from an earlier generation of the name.
+			foreach ( self::LEGACY_PREFIX_OPTIONS as $legacy_name ) {
+				$legacy = get_option( $legacy_name );
+				if ( false !== $legacy ) {
+					update_option( self::PREFIX_OPTION, $legacy );
+					$stored = $legacy;
+					break;
+				}
 			}
 		}
 		self::$active = ( self::TARGET_PREFIX === $stored || self::LEGACY_PREFIX === $stored )

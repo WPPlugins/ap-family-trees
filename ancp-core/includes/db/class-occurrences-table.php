@@ -40,14 +40,13 @@ class Occurrences_Table {
 	}
 
 	/**
-	 * The optional occurrence filters as individually prepared WHERE fragments.
+	 * Append the optional occurrence filters to a query under construction.
 	 *
 	 * One builder shared by get_by_tree(), count_by_tree() and the
 	 * aggregations, so paging, counting and analysis always agree on which
-	 * rows are in scope. Each active filter contributes one fixed literal
-	 * fragment passed through its own wpdb::prepare() call, so the returned
-	 * string is fully prepared; callers concatenate it between a prepared
-	 * query head and a prepared (or fixed literal) tail.
+	 * rows are in scope. Each active filter appends one fixed literal clause
+	 * containing only placeholders and pushes its value to $params; the
+	 * caller makes the single wpdb::prepare() call on the finished query.
 	 *
 	 * @since  0.4.0
 	 * @param  array  $args   {
@@ -71,64 +70,77 @@ class Occurrences_Table {
 	 *     @type bool   $unlinked_only Only occurrences with no person link.
 	 *     @type bool   $include_private Include private rows (default false).
 	 * }
-	 * @return string Prepared WHERE fragments (each individually passed
-	 *                through wpdb::prepare()), ready to concatenate onto a
-	 *                prepared query head. Every filter column exists only on
-	 *                the occurrences table, so the same fragments are
-	 *                unambiguous inside the joined county query too.
+	 * @param  string $sql    Query under construction, appended by reference.
+	 * @param  array  $params prepare() parameters, appended by reference in
+	 *                        placeholder order.
+	 * @return void Every filter column exists only on the occurrences table,
+	 *              so the same clauses are unambiguous inside the joined
+	 *              county query too.
 	 */
-	private static function filter_where( $args ) {
+	private static function append_filters( $args, &$sql, &$params ) {
 		global $wpdb;
-		$where = '';
 
 		if ( ! empty( $args['search'] ) ) {
-			$like   = '%' . $wpdb->esc_like( $args['search'] ) . '%';
-			$where .= $wpdb->prepare( ' AND ( name_recorded LIKE %s OR name_std LIKE %s OR forenames LIKE %s )', $like, $like, $like );
+			$like     = '%' . $wpdb->esc_like( $args['search'] ) . '%';
+			$sql     .= ' AND ( name_recorded LIKE %s OR name_std LIKE %s OR forenames LIKE %s )';
+			$params[] = $like;
+			$params[] = $like;
+			$params[] = $like;
 		}
 		if ( ! empty( $args['name_std'] ) ) {
-			$where .= $wpdb->prepare( ' AND name_std LIKE %s', '%' . $wpdb->esc_like( $args['name_std'] ) . '%' );
+			$sql     .= ' AND name_std LIKE %s';
+			$params[] = '%' . $wpdb->esc_like( $args['name_std'] ) . '%';
 		}
 		if ( ! empty( $args['surname'] ) ) {
-			$where .= $wpdb->prepare( ' AND surname_recorded = %s', $args['surname'] );
+			$sql     .= ' AND surname_recorded = %s';
+			$params[] = $args['surname'];
 		}
 		if ( ! empty( $args['name_group'] ) ) {
-			$where .= $wpdb->prepare( ' AND name_group = %s', $args['name_group'] );
+			$sql     .= ' AND name_group = %s';
+			$params[] = $args['name_group'];
 		}
 		if ( ! empty( $args['recordsetID'] ) ) {
-			$where .= $wpdb->prepare( ' AND recordsetID = %s', $args['recordsetID'] );
+			$sql     .= ' AND recordsetID = %s';
+			$params[] = $args['recordsetID'];
 		}
 		if ( ! empty( $args['placeID'] ) ) {
-			$where .= $wpdb->prepare( ' AND placeID = %s', $args['placeID'] );
+			$sql     .= ' AND placeID = %s';
+			$params[] = $args['placeID'];
 		}
 		if ( ! empty( $args['place_search'] ) ) {
-			$where .= $wpdb->prepare( ' AND place_recorded LIKE %s', '%' . $wpdb->esc_like( $args['place_search'] ) . '%' );
+			$sql     .= ' AND place_recorded LIKE %s';
+			$params[] = '%' . $wpdb->esc_like( $args['place_search'] ) . '%';
 		}
 		if ( ! empty( $args['personID'] ) ) {
-			$where .= $wpdb->prepare( ' AND personID = %s', $args['personID'] );
+			$sql     .= ' AND personID = %s';
+			$params[] = $args['personID'];
 		}
 		if ( ! empty( $args['household_ref'] ) ) {
-			$where .= $wpdb->prepare( ' AND household_ref = %s', $args['household_ref'] );
+			$sql     .= ' AND household_ref = %s';
+			$params[] = $args['household_ref'];
 		}
 		if ( ! empty( $args['recordtype'] ) ) {
-			$where .= $wpdb->prepare( ' AND recordtype = %s', $args['recordtype'] );
+			$sql     .= ' AND recordtype = %s';
+			$params[] = $args['recordtype'];
 		}
 		if ( ! empty( $args['role'] ) ) {
-			$where .= $wpdb->prepare( ' AND role = %s', $args['role'] );
+			$sql     .= ' AND role = %s';
+			$params[] = $args['role'];
 		}
 		if ( ! empty( $args['year_from'] ) ) {
-			$where .= $wpdb->prepare( ' AND eventdatetr >= %s', sprintf( '%04d-01-01', (int) $args['year_from'] ) );
+			$sql     .= ' AND eventdatetr >= %s';
+			$params[] = sprintf( '%04d-01-01', (int) $args['year_from'] );
 		}
 		if ( ! empty( $args['year_to'] ) ) {
-			$where .= $wpdb->prepare( ' AND eventdatetr <= %s', sprintf( '%04d-12-31', (int) $args['year_to'] ) );
+			$sql     .= ' AND eventdatetr <= %s';
+			$params[] = sprintf( '%04d-12-31', (int) $args['year_to'] );
 		}
 		if ( ! empty( $args['unlinked_only'] ) ) {
-			$where .= " AND ( personID IS NULL OR personID = '' )";
+			$sql .= " AND ( personID IS NULL OR personID = '' )";
 		}
 		if ( empty( $args['include_private'] ) ) {
-			$where .= ' AND private = 0';
+			$sql .= ' AND private = 0';
 		}
-
-		return $where;
 	}
 
 	/**
@@ -174,50 +186,33 @@ class Occurrences_Table {
 		$key    = isset( $args['orderby'] ) ? $args['orderby'] : 'name';
 		$desc   = ! empty( $args['order'] ) && 'DESC' === strtoupper( $args['order'] );
 
-		// The ORDER BY + LIMIT tail: one fixed literal per branch, values
-		// bound through prepare().
-		if ( 'eventdate' === $key ) {
-			if ( $desc ) {
-				$tail = $wpdb->prepare( ' ORDER BY eventdatetr DESC, id DESC LIMIT %d OFFSET %d', $limit, $offset );
-			} else {
-				$tail = $wpdb->prepare( ' ORDER BY eventdatetr ASC, id ASC LIMIT %d OFFSET %d', $limit, $offset );
-			}
-		} elseif ( 'recorddate' === $key ) {
-			if ( $desc ) {
-				$tail = $wpdb->prepare( ' ORDER BY recorddatetr DESC, id DESC LIMIT %d OFFSET %d', $limit, $offset );
-			} else {
-				$tail = $wpdb->prepare( ' ORDER BY recorddatetr ASC, id ASC LIMIT %d OFFSET %d', $limit, $offset );
-			}
-		} elseif ( 'name_recorded' === $key ) {
-			if ( $desc ) {
-				$tail = $wpdb->prepare( ' ORDER BY name_recorded DESC, id DESC LIMIT %d OFFSET %d', $limit, $offset );
-			} else {
-				$tail = $wpdb->prepare( ' ORDER BY name_recorded ASC, id ASC LIMIT %d OFFSET %d', $limit, $offset );
-			}
-		} elseif ( 'place' === $key ) {
-			if ( $desc ) {
-				$tail = $wpdb->prepare( ' ORDER BY place_recorded DESC, eventdatetr DESC, id DESC LIMIT %d OFFSET %d', $limit, $offset );
-			} else {
-				$tail = $wpdb->prepare( ' ORDER BY place_recorded ASC, eventdatetr ASC, id ASC LIMIT %d OFFSET %d', $limit, $offset );
-			}
-		} elseif ( 'id' === $key ) {
-			if ( $desc ) {
-				$tail = $wpdb->prepare( ' ORDER BY id DESC LIMIT %d OFFSET %d', $limit, $offset );
-			} else {
-				$tail = $wpdb->prepare( ' ORDER BY id ASC LIMIT %d OFFSET %d', $limit, $offset );
-			}
-		} elseif ( $desc ) {
-			$tail = $wpdb->prepare( ' ORDER BY name_std DESC, eventdatetr DESC, id DESC LIMIT %d OFFSET %d', $limit, $offset );
-		} else {
-			$tail = $wpdb->prepare( ' ORDER BY name_std ASC, eventdatetr ASC, id ASC LIMIT %d OFFSET %d', $limit, $offset );
-		}
+		// Whole query built as one placeholder string + params for a single
+		// wpdb::prepare() call: the table binds via %i, every value via its
+		// own placeholder, and the ORDER BY is one fixed literal per branch
+		// (a whitelist, never user input).
+		$sql    = 'SELECT * FROM %i WHERE gedcom = %s';
+		$params = array( self::table(), $gedcom );
+		self::append_filters( $args, $sql, $params );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- data-access layer; caller caches where appropriate.
-		return $wpdb->get_results(
-			$wpdb->prepare( 'SELECT * FROM %i WHERE gedcom = %s', self::table(), $gedcom )
-			. self::filter_where( $args )
-			. $tail
-		);
+		if ( 'eventdate' === $key ) {
+			$sql .= $desc ? ' ORDER BY eventdatetr DESC, id DESC' : ' ORDER BY eventdatetr ASC, id ASC';
+		} elseif ( 'recorddate' === $key ) {
+			$sql .= $desc ? ' ORDER BY recorddatetr DESC, id DESC' : ' ORDER BY recorddatetr ASC, id ASC';
+		} elseif ( 'name_recorded' === $key ) {
+			$sql .= $desc ? ' ORDER BY name_recorded DESC, id DESC' : ' ORDER BY name_recorded ASC, id ASC';
+		} elseif ( 'place' === $key ) {
+			$sql .= $desc ? ' ORDER BY place_recorded DESC, eventdatetr DESC, id DESC' : ' ORDER BY place_recorded ASC, eventdatetr ASC, id ASC';
+		} elseif ( 'id' === $key ) {
+			$sql .= $desc ? ' ORDER BY id DESC' : ' ORDER BY id ASC';
+		} else {
+			$sql .= $desc ? ' ORDER BY name_std DESC, eventdatetr DESC, id DESC' : ' ORDER BY name_std ASC, eventdatetr ASC, id ASC';
+		}
+		$sql     .= ' LIMIT %d OFFSET %d';
+		$params[] = $limit;
+		$params[] = $offset;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
+		return $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
 	}
 
 	/**
@@ -233,11 +228,12 @@ class Occurrences_Table {
 	public static function count_by_tree( $gedcom, $args = array() ) {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- data-access layer; caller caches where appropriate.
-		return (int) $wpdb->get_var(
-			$wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE gedcom = %s', self::table(), $gedcom )
-			. self::filter_where( $args )
-		);
+		$sql    = 'SELECT COUNT(*) FROM %i WHERE gedcom = %s';
+		$params = array( self::table(), $gedcom );
+		self::append_filters( $args, $sql, $params );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
+		return (int) $wpdb->get_var( $wpdb->prepare( $sql, $params ) );
 	}
 
 	/**
@@ -263,26 +259,21 @@ class Occurrences_Table {
 		// string ('~raw~' prefix prevents key/string collisions). Both output
 		// columns are constant within a group, so MIN() satisfies
 		// ONLY_FULL_GROUP_BY while returning the exact value.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- data-access layer; caller caches where appropriate.
-		return $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT
-					MIN( COALESCE( NULLIF( placeID, '' ), '' ) ) AS placeID,
-					MIN( COALESCE( place_recorded, '' ) ) AS place_recorded,
-					COUNT(*) AS total
-				FROM %i
-				WHERE gedcom = %s",
-				self::table(),
-				$gedcom
-			)
-			. self::filter_where( $args )
-			. $wpdb->prepare(
-				" GROUP BY COALESCE( NULLIF( placeID, '' ), CONCAT( '~raw~', COALESCE( place_recorded, '' ) ) )
-				ORDER BY total DESC
-				LIMIT %d",
-				$limit
-			)
-		);
+		$sql    = "SELECT
+				MIN( COALESCE( NULLIF( placeID, '' ), '' ) ) AS placeID,
+				MIN( COALESCE( place_recorded, '' ) ) AS place_recorded,
+				COUNT(*) AS total
+			FROM %i
+			WHERE gedcom = %s";
+		$params = array( self::table(), $gedcom );
+		self::append_filters( $args, $sql, $params );
+		$sql     .= " GROUP BY COALESCE( NULLIF( placeID, '' ), CONCAT( '~raw~', COALESCE( place_recorded, '' ) ) )
+			ORDER BY total DESC
+			LIMIT %d";
+		$params[] = $limit;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
+		return $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
 	}
 
 	/**
@@ -303,22 +294,17 @@ class Occurrences_Table {
 		global $wpdb;
 		$span = isset( $args['span'] ) ? max( 1, (int) $args['span'] ) : 10;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- data-access layer; caller caches where appropriate.
-		return $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT
-					IF( eventdatetr IS NULL, NULL, FLOOR( YEAR( eventdatetr ) / %d ) * %d ) AS period_start,
-					COUNT(*) AS total
-				FROM %i
-				WHERE gedcom = %s',
-				$span,
-				$span,
-				self::table(),
-				$gedcom
-			)
-			. self::filter_where( $args )
-			. ' GROUP BY period_start ORDER BY period_start IS NULL, period_start ASC'
-		);
+		$sql    = 'SELECT
+				IF( eventdatetr IS NULL, NULL, FLOOR( YEAR( eventdatetr ) / %d ) * %d ) AS period_start,
+				COUNT(*) AS total
+			FROM %i
+			WHERE gedcom = %s';
+		$params = array( $span, $span, self::table(), $gedcom );
+		self::append_filters( $args, $sql, $params );
+		$sql .= ' GROUP BY period_start ORDER BY period_start IS NULL, period_start ASC';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
+		return $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
 	}
 
 	/**
@@ -341,30 +327,23 @@ class Occurrences_Table {
 
 		// Same grouping semantics as counts_by_place(), with the period bucket
 		// as a second dimension (alias in GROUP BY is valid MySQL).
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- data-access layer; caller caches where appropriate.
-		return $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT
-					MIN( COALESCE( NULLIF( placeID, '' ), '' ) ) AS placeID,
-					MIN( COALESCE( place_recorded, '' ) ) AS place_recorded,
-					IF( eventdatetr IS NULL, NULL, FLOOR( YEAR( eventdatetr ) / %d ) * %d ) AS period_start,
-					COUNT(*) AS total
-				FROM %i
-				WHERE gedcom = %s",
-				$span,
-				$span,
-				self::table(),
-				$gedcom
-			)
-			. self::filter_where( $args )
-			. $wpdb->prepare(
-				" GROUP BY COALESCE( NULLIF( placeID, '' ), CONCAT( '~raw~', COALESCE( place_recorded, '' ) ) ),
-					period_start
-				ORDER BY total DESC
-				LIMIT %d",
-				$limit
-			)
-		);
+		$sql    = "SELECT
+				MIN( COALESCE( NULLIF( placeID, '' ), '' ) ) AS placeID,
+				MIN( COALESCE( place_recorded, '' ) ) AS place_recorded,
+				IF( eventdatetr IS NULL, NULL, FLOOR( YEAR( eventdatetr ) / %d ) * %d ) AS period_start,
+				COUNT(*) AS total
+			FROM %i
+			WHERE gedcom = %s";
+		$params = array( $span, $span, self::table(), $gedcom );
+		self::append_filters( $args, $sql, $params );
+		$sql     .= " GROUP BY COALESCE( NULLIF( placeID, '' ), CONCAT( '~raw~', COALESCE( place_recorded, '' ) ) ),
+				period_start
+			ORDER BY total DESC
+			LIMIT %d";
+		$params[] = $limit;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
+		return $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
 	}
 
 	/**
@@ -386,23 +365,19 @@ class Occurrences_Table {
 
 		// The filter fragments reference occurrences-only columns, so they
 		// are unambiguous inside this join without an alias prefix.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- data-access layer; caller caches where appropriate.
-		return $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT pl.chapman AS chapman, COUNT(*) AS total
-				FROM %i o
-				INNER JOIN %i pl
-					ON pl.gedcom = o.gedcom AND pl.id = CAST(o.placeID AS UNSIGNED)
-				WHERE o.placeID REGEXP '^[0-9]+\$'
-					AND pl.chapman IS NOT NULL AND pl.chapman <> ''
-					AND o.gedcom = %s",
-				self::table(),
-				Tables::places(),
-				$gedcom
-			)
-			. self::filter_where( $args )
-			. ' GROUP BY pl.chapman ORDER BY total DESC'
-		);
+		$sql    = "SELECT pl.chapman AS chapman, COUNT(*) AS total
+			FROM %i o
+			INNER JOIN %i pl
+				ON pl.gedcom = o.gedcom AND pl.id = CAST(o.placeID AS UNSIGNED)
+			WHERE o.placeID REGEXP '^[0-9]+\$'
+				AND pl.chapman IS NOT NULL AND pl.chapman <> ''
+				AND o.gedcom = %s";
+		$params = array( self::table(), Tables::places(), $gedcom );
+		self::append_filters( $args, $sql, $params );
+		$sql .= ' GROUP BY pl.chapman ORDER BY total DESC';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
+		return $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
 	}
 
 	/**
@@ -428,26 +403,21 @@ class Occurrences_Table {
 		$args['recordsetID'] = $recordsetID;
 		$limit               = isset( $args['limit'] ) ? max( 1, (int) $args['limit'] ) : 1000;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- data-access layer; caller caches where appropriate.
-		return $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT
-					COALESCE( household_ref, '' ) AS household_ref,
-					COUNT(*) AS total,
-					MAX( CASE WHEN role = 'householder' THEN name_recorded END ) AS householder
-				FROM %i
-				WHERE gedcom = %s",
-				self::table(),
-				$gedcom
-			)
-			. self::filter_where( $args )
-			. $wpdb->prepare(
-				" GROUP BY COALESCE( household_ref, '' )
-				ORDER BY CAST( COALESCE( household_ref, '' ) AS UNSIGNED ) ASC, household_ref ASC
-				LIMIT %d",
-				$limit
-			)
-		);
+		$sql    = "SELECT
+				COALESCE( household_ref, '' ) AS household_ref,
+				COUNT(*) AS total,
+				MAX( CASE WHEN role = 'householder' THEN name_recorded END ) AS householder
+			FROM %i
+			WHERE gedcom = %s";
+		$params = array( self::table(), $gedcom );
+		self::append_filters( $args, $sql, $params );
+		$sql     .= " GROUP BY COALESCE( household_ref, '' )
+			ORDER BY CAST( COALESCE( household_ref, '' ) AS UNSIGNED ) ASC, household_ref ASC
+			LIMIT %d";
+		$params[] = $limit;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
+		return $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
 	}
 
 	/**
@@ -479,27 +449,22 @@ class Occurrences_Table {
 		// surname spelling varies inside a multi-spelling group, so MIN() is
 		// one representative spelling and the full distinct list travels in
 		// `spellings`.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- data-access layer; caller caches where appropriate.
-		return $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT
-					MIN( COALESCE( NULLIF( name_group, '' ), '' ) ) AS name_group,
-					MIN( COALESCE( NULLIF( surname_recorded, '' ), COALESCE( NULLIF( name_std, '' ), name_recorded ) ) ) AS name,
-					GROUP_CONCAT( DISTINCT NULLIF( surname_recorded, '' ) ORDER BY surname_recorded SEPARATOR '|' ) AS spellings,
-					COUNT(*) AS total
-				FROM %i
-				WHERE gedcom = %s",
-				self::table(),
-				$gedcom
-			)
-			. self::filter_where( $args )
-			. $wpdb->prepare(
-				" GROUP BY COALESCE( NULLIF( name_group, '' ), CONCAT( '~s~', COALESCE( NULLIF( surname_recorded, '' ), COALESCE( name_std, '' ) ) ) )
-				ORDER BY total DESC
-				LIMIT %d",
-				$limit
-			)
-		);
+		$sql    = "SELECT
+				MIN( COALESCE( NULLIF( name_group, '' ), '' ) ) AS name_group,
+				MIN( COALESCE( NULLIF( surname_recorded, '' ), COALESCE( NULLIF( name_std, '' ), name_recorded ) ) ) AS name,
+				GROUP_CONCAT( DISTINCT NULLIF( surname_recorded, '' ) ORDER BY surname_recorded SEPARATOR '|' ) AS spellings,
+				COUNT(*) AS total
+			FROM %i
+			WHERE gedcom = %s";
+		$params = array( self::table(), $gedcom );
+		self::append_filters( $args, $sql, $params );
+		$sql     .= " GROUP BY COALESCE( NULLIF( name_group, '' ), CONCAT( '~s~', COALESCE( NULLIF( surname_recorded, '' ), COALESCE( name_std, '' ) ) ) )
+			ORDER BY total DESC
+			LIMIT %d";
+		$params[] = $limit;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
+		return $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
 	}
 
 	/**

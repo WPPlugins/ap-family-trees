@@ -11,7 +11,7 @@
  * Plugin Name:       AP Family Trees
  * Plugin URI:        https://ancestorpress.com/family-trees/
  * Description:       Display beautiful, interactive family trees on your WordPress site. Import a GEDCOM file and embed your tree anywhere with a simple shortcode.
- * Version:           1.2
+ * Version:           1.3
  * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            AncestorPress
@@ -30,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APFT_VERSION', '1.2' );
+define( 'APFT_VERSION', '1.3' );
 /**
  * Plugin directory path and URL constants.
  */
@@ -171,6 +171,15 @@ function apft_ft_deactivate() {
 
 register_deactivation_hook( __FILE__, 'apft_ft_deactivate' );
 // ── Load and run the plugin ───────────────────────────────────────────────────
+// ── Support Copilot ───────────────────────────────────────────────────────────
+// Ships in BOTH builds and is registered here at file scope, deliberately above
+// and outside every licence-gated block below. Freemius physically removes the
+// files it is told are paid-edition-only, so a require placed inside such a block
+// would be removed from the free build and fatal on every free install.
+// register() only requires the bundle so this copy joins the module's
+// newest-wins negotiation; the translated config is queued later, on init.
+require_once APFT_PATH . 'includes/class-apft-support-copilot-boot.php';
+APFT_Support_Copilot_Boot::register();
 require_once APFT_PATH . 'includes/class-apft.php';
 require_once APFT_PATH . 'includes/class-apft-activator.php';
 require_once APFT_PATH . 'includes/apft-chart-block.php';

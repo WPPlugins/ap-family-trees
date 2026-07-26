@@ -76,54 +76,56 @@ class People_Table {
 		);
 		$args     = wp_parse_args( $args, $defaults );
 
-		// Every dynamic piece is individually prepared (fixed literal + its
-		// own values) and concatenated onto the prepared query head; the
-		// no-value clauses are fixed literals.
-		$where = '';
+		// Whole query built as one placeholder string + params for a single
+		// wpdb::prepare() call: table via %i, every value via its own
+		// placeholder, ORDER BY from a fixed whitelist (never user input).
+		$sql    = 'SELECT * FROM %i WHERE gedcom = %s';
+		$params = array( self::table(), $gedcom );
+
 		if ( ! $args['include_living'] ) {
-			$where .= ' AND ( living = 0 OR living IS NULL )';
+			$sql .= ' AND ( living = 0 OR living IS NULL )';
 		}
 		if ( ! $args['include_private'] ) {
-			$where .= ' AND ( private = 0 OR private IS NULL )';
+			$sql .= ' AND ( private = 0 OR private IS NULL )';
 		}
 		if ( ! empty( $args['search'] ) ) {
 			$search = trim( $args['search'] );
 			if ( str_contains( $search, ' ' ) ) {
 				// Multi-word query: match against concatenated first+last name
 				// AND keep individual field matching so "Jo Sm" finds "John Smith".
-				$parts  = preg_split( '/\s+/', $search, 2 );
-				$where .= $wpdb->prepare(
-					' AND ( CONCAT( COALESCE(firstname,""), " ", COALESCE(lastname,"") ) LIKE %s OR ( firstname LIKE %s AND lastname LIKE %s ) )',
-					'%' . $wpdb->esc_like( $search ) . '%',
-					'%' . $wpdb->esc_like( $parts[0] ) . '%',
-					'%' . $wpdb->esc_like( $parts[1] ) . '%'
-				);
+				$parts    = preg_split( '/\s+/', $search, 2 );
+				$sql     .= ' AND ( CONCAT( COALESCE(firstname,""), " ", COALESCE(lastname,"") ) LIKE %s OR ( firstname LIKE %s AND lastname LIKE %s ) )';
+				$params[] = '%' . $wpdb->esc_like( $search ) . '%';
+				$params[] = '%' . $wpdb->esc_like( $parts[0] ) . '%';
+				$params[] = '%' . $wpdb->esc_like( $parts[1] ) . '%';
 			} else {
 				// Single word: match either field.
-				$like   = '%' . $wpdb->esc_like( $search ) . '%';
-				$where .= $wpdb->prepare( ' AND ( lastname LIKE %s OR firstname LIKE %s )', $like, $like );
+				$like     = '%' . $wpdb->esc_like( $search ) . '%';
+				$sql     .= ' AND ( lastname LIKE %s OR firstname LIKE %s )';
+				$params[] = $like;
+				$params[] = $like;
 			}
 		}
 
 		// ORDER BY: one fixed literal per whitelisted key.
 		if ( 'firstname' === $args['orderby'] ) {
-			$where .= ' ORDER BY firstname ASC';
+			$sql .= ' ORDER BY firstname ASC';
 		} elseif ( 'birthdatetr' === $args['orderby'] ) {
-			$where .= ' ORDER BY birthdatetr ASC';
+			$sql .= ' ORDER BY birthdatetr ASC';
 		} elseif ( 'id' === $args['orderby'] ) {
-			$where .= ' ORDER BY id ASC';
+			$sql .= ' ORDER BY id ASC';
 		} else {
-			$where .= ' ORDER BY lastname ASC';
+			$sql .= ' ORDER BY lastname ASC';
 		}
 
 		if ( $args['limit'] > 0 ) {
-			$where .= $wpdb->prepare( ' LIMIT %d OFFSET %d', absint( $args['limit'] ), absint( $args['offset'] ) );
+			$sql     .= ' LIMIT %d OFFSET %d';
+			$params[] = absint( $args['limit'] );
+			$params[] = absint( $args['offset'] );
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- data-access layer; caller caches where appropriate.
-		return $wpdb->get_results(
-			$wpdb->prepare( 'SELECT * FROM %i WHERE gedcom = %s', self::table(), $gedcom ) . $where
-		);
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
+		return $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
 	}
 
 	/**

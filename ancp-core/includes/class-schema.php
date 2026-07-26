@@ -42,17 +42,18 @@ class Schema {
 	 * @since 0.1.0
 	 * @var string
 	 */
-	const DB_VERSION_OPTION = 'ancestorpress_core_db_version';
+	const DB_VERSION_OPTION = 'ancestor_press_core_db_version';
 
 	/**
-	 * Pre-0.21 option name. Copied forward once by is_current(); the old row
-	 * is deliberately left in place so an older bundled core still finds its
-	 * value if a site is ever downgraded.
+	 * Earlier generations of the option name (newest first). The value is
+	 * copied forward once by is_current(); the old rows are deliberately left
+	 * in place so an older bundled core still finds its value if a site is
+	 * ever downgraded.
 	 *
 	 * @since 0.21.0
-	 * @var string
+	 * @var string[]
 	 */
-	const LEGACY_DB_VERSION_OPTION = 'ancp_db_version';
+	const LEGACY_DB_VERSION_OPTIONS = array( 'ancestorpress_core_db_version', 'ancp_db_version' );
 
 	/**
 	 * Create/upgrade all core tables via dbDelta, then stamp the DB version.
@@ -118,11 +119,14 @@ class Schema {
 	public static function is_current() {
 		$stored = get_option( self::DB_VERSION_OPTION );
 		if ( false === $stored ) {
-			// One-time carry-forward from the pre-0.21 option name.
-			$legacy = get_option( self::LEGACY_DB_VERSION_OPTION );
-			if ( false !== $legacy ) {
-				update_option( self::DB_VERSION_OPTION, $legacy );
-				$stored = $legacy;
+			// One-time carry-forward from an earlier generation of the name.
+			foreach ( self::LEGACY_DB_VERSION_OPTIONS as $legacy_name ) {
+				$legacy = get_option( $legacy_name );
+				if ( false !== $legacy ) {
+					update_option( self::DB_VERSION_OPTION, $legacy );
+					$stored = $legacy;
+					break;
+				}
 			}
 		}
 		return self::DB_VERSION === $stored;

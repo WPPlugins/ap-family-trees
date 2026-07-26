@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.2
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,9 +99,9 @@ This plugin bundles the following open-source libraries. All are GPL-compatible.
 
 = Privacy and data =
 
-This plugin does not collect or transmit any personal data from your site or your visitors. All family tree data is stored exclusively in your own WordPress database.
+All family tree data is stored exclusively in your own WordPress database. The plugin never transmits your family history data: no person, family, event, source or media record leaves your site, and neither does the name of any tree.
 
-If you activate a paid Pro or Pro Plus licence, the Freemius SDK is used to validate and manage that licence. Freemius may collect basic site and usage data as part of licence activation. This is subject to the [Freemius Privacy Policy](https://freemius.com/privacy/) and the [Freemius Terms of Service](https://freemius.com/terms/). No licence activation is required to use the free plan.
+Two optional services can send other, non-genealogical information, and only when you choose to use them: the Freemius SDK, if you connect an account or activate a paid licence, and the AncestorPress Support Service, if you open the support assistant and accept its privacy notice. Both are described in full in the **External services** section below, including exactly what is sent and what is never sent.
 
 == Installation ==
 
@@ -121,7 +121,7 @@ Yes. AP Family Trees imports standard GEDCOM 5.5 files, which is the export form
 
 = Is my family data stored on my own server? =
 
-Yes. All family tree data is stored in your WordPress database and never leaves your server. If you activate a paid Pro or Pro Plus licence, the Freemius SDK is used for licence validation and may collect basic site data as part of that process — see the Privacy and data section above for details. No data is collected on the free plan.
+Yes. All family tree data is stored in your WordPress database and never leaves your server, on every plan. If you activate a paid Pro or Pro Plus licence, the Freemius SDK is used for licence validation and may collect basic site data as part of that process. If you open the optional support assistant and accept its privacy notice, your question and a small snapshot of settings and totals are sent to the AncestorPress Support Service so it can answer you — never any person, family, event, source or media record, and never a tree name. Both services are documented in full in the External services section below.
 
 = Can I have more than one family tree? =
 
@@ -165,7 +165,44 @@ Yes. GEDCOM export is a free feature, so you can take your complete data back to
 6. The plugin lineages overview - multiple lineages available in the Pro version.
 7. Manually add family members in the Add Member screen - additional field options appear on saving.
 
+== External services ==
+
+= 1. Freemius (licensing, checkout and optional diagnostics) =
+
+AP Family Trees uses the Freemius SDK, from Freemius, Inc., for optional account connection, licence administration, checkout for the Pro and Pro Plus plans, and optional usage diagnostics.
+
+When data may be transmitted: when you opt in to the activation flow, connect or manage an account or licence, use checkout, or consent to optional usage diagnostics.
+
+What may be transmitted: broad account and installation information such as the site URL, the administrator email address you provide, plugin and WordPress version data, and licence identifiers. Opting in to the activation flow is optional - you can skip it and every free feature keeps working.
+
+Your family history data is never sent to Freemius. No person, family, event, source or media record leaves your site, and neither does the name of any tree.
+
+Terms of service: https://freemius.com/terms/
+Privacy policy: https://freemius.com/privacy/
+
+= 2. AncestorPress Support Service (optional support assistant) =
+
+The Help button on AP Family Trees admin screens opens an optional support assistant provided by the AncestorPress Support Service at bwtlsupport.com, operated by Black and White Trading Ltd. Nothing is sent until you open the assistant and accept the privacy notice shown inside it. Passwords, API keys and your family history data are never collected.
+
+Who answers your question. AP Family Trees has no AI service of its own, so every question is answered by the AncestorPress Support Service, using documentation matched to your installed plugin version.
+
+Identifying data. Every request carries your site address, and where available the Freemius licence installation identifier for this site. These are used to authorise the request and to apply the fair-use limit described below. On the free tier a value derived from your site address is stored against a monthly counter for that limit, and kept for the current and previous month only.
+
+Operational metadata. Each request also carries this plugin's version and those of installed sibling AncestorPress plugins, the identifier of the admin screen you are on, your support tier, the question category, and counts and response timings. It also carries a short whitelist of non-sensitive settings and totals: how many trees, people, families and charts exist on the site, whether a profile page has been set, and your thumbnail, privacy-default and living-person cutoff settings. These are totals and configuration labels only. No person, family, event, source or media record is included, and no tree name or tree identifier is included - a tree is normally named for a family, so its name is itself personal data. This metadata is retained only as aggregated operational statistics, in a non-identifying day, plugin and counter format. It is not retained as a per-site behavioural event log.
+
+Question content. This is the question you type and the chat history sent so the assistant can follow the conversation. It is transmitted in order to answer the request, processed transiently, and not retained after the response is returned. Because you control what you type, a question could contain information you consider personal - please avoid including anything sensitive, and in particular avoid pasting details of living relatives.
+
+Escalation payload. If, and only if, you click "Send to support", the full transcript, the diagnostic context and the contact email address you supply are sent and retained so that a support agent can answer you. Nothing is retained from an ordinary question that you do not escalate.
+
+Terms of service: https://ancestorpress.com/terms/
+Privacy policy: https://ancestorpress.com/privacy-policy/
+
 == Changelog ==
+
+= 1.3 =
+* New: a Support Copilot. Every AP Family Trees admin screen now has a Help button that opens a chat answering usage and setup questions instantly, from documentation matched to your installed version. It is read-only and can never change anything on your site. It sends no family history data - no person, family, event, source or media record, and no tree name. Nothing is sent until you open it and accept its privacy notice, and there is a new AP Family Trees > Support screen where you can review the settings or withdraw consent.
+* Fixed: PHP 8 fatal during Freemius opt-in on WordPress multisite - the bundled Freemius SDK now guards an unguarded count() when the plan list is not yet loaded. Network-admin activation could previously take down admin pages and, on some sites, the front end.
+* Added an "== External services ==" section to this readme, documenting exactly what Freemius and the support assistant receive, and what they never receive.
 
 = 1.2 =
 * The shared AncestorPress data library moved to proper PHP namespaces with descriptive class names throughout, and its bundled GEDCOM parser is now vendor-scoped, preventing any clash with other plugins on the same site. Companion release for AP One-Name Studies, which requires AP Family Trees 1.2 or newer when both are installed.
@@ -199,6 +236,9 @@ Yes. GEDCOM export is a free feature, so you can take your complete data back to
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.3 =
+Adds an optional support assistant and fixes a PHP 8 fatal that could occur when activating on WordPress multisite. Recommended for all users, and important if you run multisite.
 
 = 1.2 =
 Internal modernisation release; your data is untouched. Now requires WordPress 6.2 or newer. Required before installing AP One-Name Studies alongside this plugin.

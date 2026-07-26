@@ -334,6 +334,31 @@ class APFT_Admin {
             'apft-options',
             array($this, 'page_options')
         );
+        /**
+         * Submenu pages contributed by other components of this plugin.
+         *
+         * A FILTER, not an action: an action receives the array by value, so a
+         * listener could not add to it. Each entry is an associative array of
+         * page_title, menu_title, capability, menu_slug and callback. This is the
+         * seam the Support Copilot registers its Support screen through, so no
+         * knowledge of the copilot lives in this class.
+         *
+         * @param array $pages Submenu page definitions.
+         */
+        $apft_extra_pages = apply_filters( 'apft_admin_submenu_pages', array() );
+        foreach ( (array) $apft_extra_pages as $apft_extra_page ) {
+            if ( empty( $apft_extra_page['menu_slug'] ) || empty( $apft_extra_page['callback'] ) ) {
+                continue;
+            }
+            add_submenu_page(
+                'apft',
+                (string) ($apft_extra_page['page_title'] ?? ''),
+                (string) ($apft_extra_page['menu_title'] ?? ''),
+                (string) ($apft_extra_page['capability'] ?? 'manage_options'),
+                (string) $apft_extra_page['menu_slug'],
+                $apft_extra_page['callback']
+            );
+        }
         // NOTE: Account tab is provided by Freemius (slug: apft-account).
         // Do not register a second apft-account submenu or two Account entries appear.
     }

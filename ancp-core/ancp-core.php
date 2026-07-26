@@ -26,14 +26,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Bump on any core schema or API change. The loader compares this across all
  * bundling plugins with version_compare(); the highest wins.
  */
-$ancp_core_this_version = '0.21.0';
+$ancestorpress_core_version = '0.22.4';
 
 // The loader is a tiny, stable registry shared by all bundles. The first bundle
 // to load defines it; later bundles reuse it (class_exists guard inside).
 require_once __DIR__ . '/includes/class-loader.php';
 
 // Register this bundle: version => absolute path to this bundle's core root.
-AncestorPress\Core\Loader::register( $ancp_core_this_version, __DIR__ );
+AncestorPress\Core\Loader::register( $ancestorpress_core_version, __DIR__ );
 
 // Boot the winning version once every active plugin has registered its bundle.
 // All active plugin files are included before plugins_loaded fires, so by this
