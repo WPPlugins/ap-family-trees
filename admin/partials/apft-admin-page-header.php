@@ -65,16 +65,6 @@ if ( $apft_has_help ) {
 // This block will be auto-removed from the Free version.
 ?>
 		<?php 
-if ( apft_fs()->can_use_premium_code__premium_only() && $apft_is_pro_plan ) {
-    ?>
-		<?php 
-    $apft_plan_label = ( apft_is_pro_plus() ? __( 'Pro+', 'ap-family-trees' ) : __( 'Pro', 'ap-family-trees' ) );
-    ?>
-		<span class="apft-ph-plan-label apft-ph-plan-unlimited"><?php 
-    echo esc_html( $apft_plan_label );
-    ?></span>
-		<?php 
-}
 ?>
 	</div>
 </div>

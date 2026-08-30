@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.3
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,15 @@ AP Family Trees is designed for:
 Most genealogy plugins are either too simple (a basic chart widget with no data management) or too complex (requiring server configuration and database imports). AP Family Trees sits in the middle: a proper data-driven plugin that stores your family data cleanly in WordPress, imports from the standard GEDCOM format used by every major genealogy application, and renders interactive, publication-quality charts and profile pages.
 
 Your data stays on your server, stored in your own WordPress database - not uploaded to an external genealogy platform or locked behind someone else's service.
+
+---
+
+= More from AncestorPress =
+
+AP Family Trees is one of a small family of AncestorPress tools for publishing family history research. Each works on its own, and all are free on WordPress.org:
+
+* [AP Family Archive](https://wordpress.org/plugins/ap-family-archive/) - publish your family history as a complete website: a person page for every ancestor, family group pages, a surname index and full search, with living people protected automatically. Shares its data core with Family Trees - the same people appear in both with no re-import.
+* [AP One-Name Studies](https://wordpress.org/plugins/ap-one-name-studies/) - give a one-name study a home on your own site: surname variants and deviants, a searchable occurrence index, and historic-county distribution maps.
 
 ---
 
@@ -198,6 +207,9 @@ Terms of service: https://ancestorpress.com/terms/
 Privacy policy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
+
+= 1.3.2 =
+* Housekeeping for WordPress.org compliance: five internal licence checks were written in forms that WordPress.org's plugin scanner flags. They have been rewritten to the standard form. No behaviour changes - free and Pro installations both work exactly as before.
 
 = 1.3 =
 * New: a Support Copilot. Every AP Family Trees admin screen now has a Help button that opens a chat answering usage and setup questions instantly, from documentation matched to your installed version. It is read-only and can never change anything on your site. It sends no family history data - no person, family, event, source or media record, and no tree name. Nothing is sent until you open it and accept its privacy notice, and there is a new AP Family Trees > Support screen where you can review the settings or withdraw consent.

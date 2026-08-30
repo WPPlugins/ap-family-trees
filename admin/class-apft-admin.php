@@ -113,7 +113,7 @@ class APFT_Admin {
                 break;
             // u2500u2500 Custom Fields u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500
             case 'apft_page_apft-custom-fields':
-                // end is__premium_only
+                // end premium-only block
                 break;
             // ── Options ──────────────────────────────────────────────────────────
             case 'apft_page_apft-options':
@@ -1074,9 +1074,12 @@ class APFT_Admin {
                 'message' => __( 'Permission denied.', 'ap-family-trees' ),
             ) );
         }
-        // Limit free users to one family group. The ternary evaluates correctly in
-        // both free and premium versions without Freemius code-stripping needed.
-        $apft_can_import = ( apft_fs()->can_use_premium_code__premium_only() ? apft_is_pro() : count( \AncestorPress\Core\Trees_Table::get_all() ) === 0 );
+        // Limit free users to one family group. Free behaviour is the default; the
+        // premium override sits in a sole-condition if() so Freemius strips the whole
+        // block - and with it the licence-gate token - from the free build. A ternary
+        // here survives stripping and ships that token to WP.org, whose scanner greps
+        // for it.
+        $apft_can_import = count( \AncestorPress\Core\Trees_Table::get_all() ) === 0;
         if ( !$apft_can_import ) {
             wp_send_json_error( array(
                 'message' => __( 'The free plan supports one family group. Upgrade to Pro to import additional families.', 'ap-family-trees' ),

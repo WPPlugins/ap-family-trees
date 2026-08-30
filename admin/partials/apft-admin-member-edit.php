@@ -448,7 +448,7 @@ echo esc_attr( $person->confplace ?? '' );
 // This block will be auto-removed from the Free version.
 ?>
 		<?php 
-// end is__premium_only (Custom Fields)
+// end premium-only block (Custom Fields)
 ?>
 
 		<?php 

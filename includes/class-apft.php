@@ -136,7 +136,7 @@ class APFT {
         add_shortcode( 'apft-family-members', array($plugin_public, 'apft_family_members_shortcode') );
         add_shortcode( 'apft-members', array($plugin_public, 'apft_members_shortcode') );
         add_shortcode( 'APFTChart', array($plugin_public, 'chart_shortcode') );
-        // end is__premium_only (search block)
+        // end premium-only block (search block)
         add_action( 'init', function () use($plugin_public) {
             // Chart block.
             wp_register_script(
@@ -162,7 +162,7 @@ class APFT {
                 'render_callback' => 'apft_render_chart_block',
                 'editor_script'   => 'apft-chart-block',
             ) );
-            // end is__premium_only (member index block)
+            // end premium-only block (member index block)
         } );
         // Localise tree data for the block editor once scripts are being enqueued.
         add_action( 'enqueue_block_editor_assets', function () {
@@ -184,7 +184,7 @@ class APFT {
                     );
                 }, $charts ),
             ) );
-            // end is__premium_only (member index block localise)
+            // end premium-only block (member index block localise)
         } );
     }
 
