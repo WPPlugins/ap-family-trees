@@ -32,13 +32,13 @@ class Phon extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         $depth = (int) $record[0];
 
         $phone = new \AncestorPress\Vendor\PhpGedcom\Record\Phon();
-        $phone->setPhon(trim($record[2]));
+        $phone->setPhon(trim($record[2] ?? ''));
 
         $parser->forward();
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {

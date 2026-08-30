@@ -145,13 +145,13 @@ class Parser
         $record = $this->getCurrentLineRecord();
 
         $depth = (int) $record[0];
-        $data = isset($record[2]) ? trim($record[2]) : '';
+        $data = isset($record[2]) ? trim($record[2] ?? '') : '';
 
         $this->forward();
 
         while (!$this->eof()) {
             $record = $this->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -164,12 +164,12 @@ class Parser
                     $data .= "\n";
 
                     if (isset($record[2])) {
-                        $data .= trim($record[2]);
+                        $data .= trim($record[2] ?? '');
                     }
                     break;
                 case 'CONC':
                     if (isset($record[2])) {
-                        $data .= ' ' . trim($record[2]);
+                        $data .= ' ' . trim($record[2] ?? '');
                     }
                     break;
                 default:
@@ -292,11 +292,11 @@ class Parser
                     $identifier = $this->normalizeIdentifier($record[1]);
                 }
 
-                if (trim($record[1]) == 'HEAD') {
+                if (trim($record[1] ?? '') == 'HEAD') {
                     Parser\Head::parse($this);
-                } else if (isset($record[2]) && trim($record[2]) == 'SUBN') {
+                } else if (isset($record[2]) && trim($record[2] ?? '') == 'SUBN') {
                     Parser\Subn::parse($this);
-                } else if (isset($record[2]) && trim($record[2]) == 'SUBM') {
+                } else if (isset($record[2]) && trim($record[2] ?? '') == 'SUBM') {
                     Parser\Subm::parse($this);
                 } else if (isset($record[2]) && $record[2] == 'SOUR') {
                     Parser\Sour::parse($this);
@@ -304,13 +304,13 @@ class Parser
                     Parser\Indi::parse($this);
                 } else if (isset($record[2]) && $record[2] == 'FAM') {
                     Parser\Fam::parse($this);
-                } else if (isset($record[2]) && substr(trim($record[2]), 0, 4) == 'NOTE') {
+                } else if (isset($record[2]) && substr(trim($record[2] ?? ''), 0, 4) == 'NOTE') {
                     Parser\Note::parse($this);
                 } else if (isset($record[2]) && $record[2] == 'REPO') {
                     Parser\Repo::parse($this);
                 } else if (isset($record[2]) && $record[2] == 'OBJE') {
                     Parser\Obje::parse($this);
-                } else if (trim($record[1]) == 'TRLR') {
+                } else if (trim($record[1] ?? '') == 'TRLR') {
                     // EOF
                     break;
                 } else {

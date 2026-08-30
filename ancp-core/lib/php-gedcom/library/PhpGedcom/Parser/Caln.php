@@ -39,7 +39,7 @@ class Caln extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtolower(trim($record[1]));
+            $recordType = strtolower(trim($record[1] ?? ''));
             $lineDepth = (int) $record[0];
 
             if ($lineDepth <= $depth) {
@@ -48,7 +48,7 @@ class Caln extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
             }
 
             if ($caln->hasAttribute($recordType)) {
-                $caln->{'set' . $recordType}(trim($record[2]));
+                $caln->{'set' . $recordType}(trim($record[2] ?? ''));
             } else {
                 $parser->logUnhandledRecord(get_class() . ' @ ' . __LINE__);
             }

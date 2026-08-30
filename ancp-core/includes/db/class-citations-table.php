@@ -107,15 +107,25 @@ class Citations_Table {
 	}
 
 	/**
-	 * Delete a citation by row ID.
+	 * Delete a citation by row ID, optionally scoped to a tree (0.23.0).
 	 *
-	 * @param  int $id Row ID.
-	 * @return int|false
+	 * Pass $gedcom whenever the row ID came from a request: the delete then
+	 * only fires when the citation belongs to that tree, so a manipulated ID
+	 * cannot reach across trees. Omitting $gedcom keeps the old unscoped
+	 * behaviour for internal cascade paths that already own their rows.
+	 *
+	 * @param  int    $id     Row ID.
+	 * @param  string $gedcom Optional tree identifier to scope the delete to.
+	 * @return int|false Rows deleted (0 when scoped and not in that tree).
 	 */
-	public static function delete( $id ) {
+	public static function delete( $id, $gedcom = '' ) {
 		global $wpdb;
+		$where = array( 'id' => absint( $id ) );
+		if ( '' !== (string) $gedcom ) {
+			$where['gedcom'] = (string) $gedcom;
+		}
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- core table write.
-		return $wpdb->delete( self::table(), array( 'id' => absint( $id ) ) );
+		return $wpdb->delete( self::table(), $where );
 	}
 
 	/**

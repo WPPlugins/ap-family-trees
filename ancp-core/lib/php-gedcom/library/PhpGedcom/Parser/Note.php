@@ -50,7 +50,7 @@ class Note extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
             $currentDepth = (int) $record[0];
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
 
             if ($currentDepth <= $depth) {
                 $parser->back();
@@ -59,7 +59,7 @@ class Note extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'RIN':
-                    $note->setRin(trim($record[2]));
+                    $note->setRin(trim($record[2] ?? ''));
                     break;
                 case 'CONT':
                     $note->setNote($note->getNote() . "\n");

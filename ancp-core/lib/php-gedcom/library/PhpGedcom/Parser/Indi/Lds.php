@@ -31,14 +31,14 @@ abstract class Lds extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $className = '\\AncestorPress\Vendor\PhpGedcom\\Record\\Indi\\' . ucfirst(strtolower(trim($record[1])));
+        $className = '\\AncestorPress\Vendor\PhpGedcom\\Record\\Indi\\' . ucfirst(strtolower(trim($record[1] ?? '')));
         $lds = new $className();
 
         $parser->forward();
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -48,16 +48,16 @@ abstract class Lds extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'STAT':
-                    $lds->setStat(trim($record[2]));
+                    $lds->setStat(trim($record[2] ?? ''));
                     break;
                 case 'DATE':
-                    $lds->setDate(trim($record[2]));
+                    $lds->setDate(trim($record[2] ?? ''));
                     break;
                 case 'PLAC':
-                    $lds->setPlac(trim($record[2]));
+                    $lds->setPlac(trim($record[2] ?? ''));
                     break;
                 case 'TEMP':
-                    $lds->setTemp(trim($record[2]));
+                    $lds->setTemp(trim($record[2] ?? ''));
                     break;
                 case 'SOUR':
                     $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);

@@ -42,7 +42,7 @@ class Head extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
             $currentDepth = (int) $record[0];
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
 
             if ($currentDepth <= $depth) {
                 $parser->back();
@@ -55,7 +55,7 @@ class Head extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
                     $head->setSour($sour);
                     break;
                 case 'DEST':
-                    $head->setDest(trim($record[2]));
+                    $head->setDest(trim($record[2] ?? ''));
                     break;
                 case 'SUBM':
                     $head->setSubm($parser->normalizeIdentifier($record[2]));
@@ -64,16 +64,16 @@ class Head extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
                     $head->setSubn($parser->normalizeIdentifier($record[2]));
                     break;
                 case 'DEST':
-                    $head->setDest(trim($record[2]));
+                    $head->setDest(trim($record[2] ?? ''));
                     break;
                 case 'FILE':
-                    $head->setFile(trim($record[2]));
+                    $head->setFile(trim($record[2] ?? ''));
                     break;
                 case 'COPR':
-                    $head->setCopr(trim($record[2]));
+                    $head->setCopr(trim($record[2] ?? ''));
                     break;
                 case 'LANG':
-                    $head->setLang(trim($record[2]));
+                    $head->setLang(trim($record[2] ?? ''));
                     break;
                 case 'DATE':
                     $date = \AncestorPress\Vendor\PhpGedcom\Parser\Head\Date::parse($parser);

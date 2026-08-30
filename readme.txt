@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.3.2
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -207,6 +207,12 @@ Terms of service: https://ancestorpress.com/terms/
 Privacy policy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
+
+= 1.4.0 =
+* Support assistant: on sites with a WordPress AI provider configured (WordPress 7.0+), the Help chat now answers locally with no account, token or service connection needed - the optional support service is only required for service-answered questions and reaching human support. Its network and request security were also hardened: outbound hub requests now reject private and non-standard destinations, every AJAX request verifies its nonce and capability independently, and all global identifiers carry the full vendor prefix.
+* Security hardening: a citation or media link can now only be removed from the tree actually being edited - a manipulated row ID in an edit-screen request can no longer reach records in a different tree.
+* Fixed: importing real-world GEDCOM files no longer floods the debug log with PHP 8 warnings on blank or malformed lines.
+* The readme now introduces the other AncestorPress plugins.
 
 = 1.3.2 =
 * Housekeeping for WordPress.org compliance: five internal licence checks were written in forms that WordPress.org's plugin scanner flags. They have been rewritten to the standard form. No behaviour changes - free and Pro installations both work exactly as before.

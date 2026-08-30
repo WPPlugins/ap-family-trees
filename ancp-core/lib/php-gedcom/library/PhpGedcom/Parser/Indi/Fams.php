@@ -48,7 +48,7 @@ class Fams extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
             $record = $parser->getCurrentLineRecord();
             if (isset($record[1])) {
                 // code...
-                $recordType = strtoupper(trim($record[1]));
+                $recordType = strtoupper(trim($record[1] ?? ''));
                 $currentDepth = (int) $record[0];
 
                 if ($currentDepth <= $depth) {

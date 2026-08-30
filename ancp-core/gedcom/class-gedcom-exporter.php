@@ -108,7 +108,8 @@ class Gedcom_Exporter {
 	 * returns the complete file content as a string. No files are written to
 	 * the public filesystem.
 	 *
-	 * Subset option (0.10.0, additive - spec-02 P2 "download this branch"):
+	 * Subset option (0.10.0, additive): shared subset-export support used by
+	 * any suite consumer that exports a selected set of records.
 	 * $args['person_ids'] = array of personIDs to include. Families are kept
 	 * when any partner or child is in the set, with pointers to excluded
 	 * records stripped; events/notes/citations follow their record; sources,

@@ -42,7 +42,7 @@ class ObjeRef extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -52,13 +52,13 @@ class ObjeRef extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'TITL':
-                    $obje->setTitl(trim($record[2]));
+                    $obje->setTitl(trim($record[2] ?? ''));
                     break;
                 case 'FILE':
-                    $obje->setFile(trim($record[2]));
+                    $obje->setFile(trim($record[2] ?? ''));
                     break;
                 case 'FORM':
-                    $obje->setForm(trim($record[2]));
+                    $obje->setForm(trim($record[2] ?? ''));
                     break;
                 case 'NOTE':
                     $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);

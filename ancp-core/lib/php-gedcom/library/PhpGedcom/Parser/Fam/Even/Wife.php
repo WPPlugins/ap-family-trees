@@ -37,7 +37,7 @@ class Wife extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -47,7 +47,7 @@ class Wife extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'AGE':
-                    $wife->setAge(trim($record[2]));
+                    $wife->setAge(trim($record[2] ?? ''));
                     break;
                 default:
                     $parser->logUnhandledRecord(get_class() . ' @ ' . __LINE__);

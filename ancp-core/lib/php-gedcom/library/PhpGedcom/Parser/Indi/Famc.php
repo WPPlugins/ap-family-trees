@@ -49,7 +49,7 @@ class Famc extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             if(isset($record[1])){
 
-                $recordType = strtoupper(trim($record[1]));
+                $recordType = strtoupper(trim($record[1] ?? ''));
                 $currentDepth = (int) $record[0];
 
                 if ($currentDepth <= $depth) {
@@ -59,7 +59,7 @@ class Famc extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
                 switch ($recordType) {
                     case 'PEDI':
-                        $fam->setPedi(trim($record[2]));
+                        $fam->setPedi(trim($record[2] ?? ''));
                         break;
                     case 'NOTE':
                         $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);

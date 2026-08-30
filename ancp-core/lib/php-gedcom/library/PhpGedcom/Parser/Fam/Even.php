@@ -33,15 +33,15 @@ class Even extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         $even = new \AncestorPress\Vendor\PhpGedcom\Record\Fam\Even();
 
-        if (isset($record[1]) && strtoupper(trim($record[1])) != 'EVEN') {
-            $even->setType(trim($record[1]));
+        if (isset($record[1]) && strtoupper(trim($record[1] ?? '')) != 'EVEN') {
+            $even->setType(trim($record[1] ?? ''));
         }
 
         $parser->forward();
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -51,10 +51,10 @@ class Even extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'TYPE':
-                    $even->setType(trim($record[2]));
+                    $even->setType(trim($record[2] ?? ''));
                     break;
                 case 'DATE':
-                    $even->setDate(trim($record[2]));
+                    $even->setDate(trim($record[2] ?? ''));
                     break;
                 case 'PLAC':
                     $plac = \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Even\Plac::parse($parser);
@@ -69,13 +69,13 @@ class Even extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
                     $even->addPhone($phone);
                     break;
                 case 'CAUS':
-                    $even->setCaus(trim($record[2]));
+                    $even->setCaus(trim($record[2] ?? ''));
                     break;
                 case 'AGE':
-                    $even->setAge(trim($record[2]));
+                    $even->setAge(trim($record[2] ?? ''));
                     break;
                 case 'AGNC':
-                    $even->setAgnc(trim($record[2]));
+                    $even->setAgnc(trim($record[2] ?? ''));
                     break;
                 case 'HUSB':
                     $husb = \AncestorPress\Vendor\PhpGedcom\Parser\Fam\Even\Husb::parse($parser);

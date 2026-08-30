@@ -42,7 +42,7 @@ class Obje extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
             $currentDepth = (int) $record[0];
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
 
             if ($currentDepth <= $depth) {
                 $parser->back();
@@ -51,25 +51,25 @@ class Obje extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'FORM':
-                    $obje->setForm(trim($record[2]));
+                    $obje->setForm(trim($record[2] ?? ''));
                     break;
                 // ANCP patch: 5.5.1 multimedia records put the file reference in
                 // FILE (level 1) and the source media type in TYPE (level 3 under
                 // FORM); upstream never handled either and the path was dropped.
                 case 'FILE':
-                    $obje->setFile(isset($record[2]) ? trim($record[2]) : '');
+                    $obje->setFile(isset($record[2]) ? trim($record[2] ?? '') : '');
                     break;
                 case 'TYPE':
-                    $obje->setType(isset($record[2]) ? trim($record[2]) : '');
+                    $obje->setType(isset($record[2]) ? trim($record[2] ?? '') : '');
                     break;
                 case 'TITL':
-                    $obje->setTitl(trim($record[2]));
+                    $obje->setTitl(trim($record[2] ?? ''));
                     break;
                 case 'OBJE':
                     $obje->setForm($parser->normalizeIdentifier($record[2]));
                     break;
                 case 'RIN':
-                    $obje->setRin(trim($record[2]));
+                    $obje->setRin(trim($record[2] ?? ''));
                     break;
                 case 'REFN':
                     $refn = \AncestorPress\Vendor\PhpGedcom\Parser\Refn::parse($parser);

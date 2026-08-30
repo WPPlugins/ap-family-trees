@@ -32,13 +32,13 @@ class Corp extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         $depth = (int) $record[0];
 
         $corp = new \AncestorPress\Vendor\PhpGedcom\Record\Head\Sour\Corp();
-        $corp->setCorp(trim($record[2]));
+        $corp->setCorp(trim($record[2] ?? ''));
 
         $parser->forward();
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -51,7 +51,7 @@ class Corp extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
                     $corp->setAddr(\AncestorPress\Vendor\PhpGedcom\Parser\Addr::parse($parser));
                     break;
                 case 'PHON':
-                    $corp->addPhon(trim($record[2]));
+                    $corp->addPhon(trim($record[2] ?? ''));
                     break;
                 default:
                     $parser->logUnhandledRecord(get_class() . ' @ ' . __LINE__);

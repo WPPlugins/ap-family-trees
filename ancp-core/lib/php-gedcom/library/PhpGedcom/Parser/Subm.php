@@ -42,7 +42,7 @@ class Subm extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
             $currentDepth = (int) $record[0];
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
 
             if ($currentDepth <= $depth) {
                 $parser->back();
@@ -51,7 +51,7 @@ class Subm extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'NAME':
-                    $subm->setName(isset($record[2]) ? trim($record[2]) : '');
+                    $subm->setName(isset($record[2]) ? trim($record[2] ?? '') : '');
                     break;
                 case 'ADDR':
                     $addr = \AncestorPress\Vendor\PhpGedcom\Parser\Addr::parse($parser);
@@ -76,13 +76,13 @@ class Subm extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
                     $subm->setChan($chan);
                     break;
                 case 'RIN':
-                    $subm->setRin(isset($record[2]) ? trim($record[2]) : '');
+                    $subm->setRin(isset($record[2]) ? trim($record[2] ?? '') : '');
                     break;
                 case 'RFN':
-                    $subm->setRfn(isset($record[2]) ? trim($record[2]) : '');
+                    $subm->setRfn(isset($record[2]) ? trim($record[2] ?? '') : '');
                     break;
                 case 'LANG':
-                    $subm->addLang(isset($record[2]) ? trim($record[2]) : '');
+                    $subm->addLang(isset($record[2]) ? trim($record[2] ?? '') : '');
                     break;
                 default:
                     $parser->logUnhandledRecord(get_class() . ' @ ' . __LINE__);

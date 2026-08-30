@@ -36,7 +36,7 @@ class NoteRef extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
             return null;
         }
 
-        if (preg_match('/^@(.*)@$/', trim($record[2]))) {
+        if (preg_match('/^@(.*)@$/', trim($record[2] ?? ''))) {
             $note->setIsReference(true);
             $note->setNote($parser->normalizeIdentifier($record[2]));
         } else {
@@ -49,7 +49,7 @@ class NoteRef extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {

@@ -32,13 +32,13 @@ class Data extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         $depth = (int) $record[0];
 
         $data = new \AncestorPress\Vendor\PhpGedcom\Record\Head\Sour\Data();
-        $data->setData(trim($record[2]));
+        $data->setData(trim($record[2] ?? ''));
 
         $parser->forward();
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -48,10 +48,10 @@ class Data extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'DATE':
-                    $data->setDate(trim($record[2]));
+                    $data->setDate(trim($record[2] ?? ''));
                     break;
                 case 'COPR':
-                    $data->setCopr(trim($record[2]));
+                    $data->setCopr(trim($record[2] ?? ''));
                     break;
                 default:
                     $parser->logUnhandledRecord(get_class() . ' @ ' . __LINE__);

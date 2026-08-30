@@ -32,13 +32,13 @@ class Char extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         $depth = (int) $record[0];
 
         $char = new \AncestorPress\Vendor\PhpGedcom\Record\Head\Char();
-        $char->setChar(trim($record[2]));
+        $char->setChar(trim($record[2] ?? ''));
 
         $parser->forward();
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -48,7 +48,7 @@ class Char extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'VERS':
-                    $char->setVers(trim($record[2]));
+                    $char->setVers(trim($record[2] ?? ''));
                     break;
                 default:
                     $parser->logUnhandledRecord(get_class() . ' @ ' . __LINE__);

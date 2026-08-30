@@ -38,7 +38,7 @@ class Asso extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -48,7 +48,7 @@ class Asso extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'RELA':
-                    $asso->setRela(trim($record[2]));
+                    $asso->setRela(trim($record[2] ?? ''));
                     break;
                 case 'SOUR':
                     $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);

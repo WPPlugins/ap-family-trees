@@ -54,3 +54,14 @@ foreach ($gedcom->getIndi() as $individual) {
         ', ' . current($indi->$individual())->getGivn();
 }
 ```
+
+
+## BWD patch note (2026-08-14)
+
+Every `trim($record[1])` / `trim($record[2])` in the parsers now reads
+`trim($record[N] ?? '')`: real-world GEDCOM files contain blank and short
+lines whose split yields fewer than three parts, and PHP 8 logs an
+"Undefined array key" warning plus a trim(null) deprecation for each under
+WP_DEBUG. Behaviour is identical (unset always evaluated as ''); the change
+only removes the log noise. Applied library-wide, not just to observed
+sites, so any GEDCOM shape stays warning-free.

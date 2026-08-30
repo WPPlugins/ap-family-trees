@@ -435,10 +435,17 @@ class Media {
 	 * @param  int $link_id Link row ID.
 	 * @return int|false
 	 */
-	public static function unlink( $link_id ) {
+	public static function unlink( $link_id, $gedcom = '' ) {
 		global $wpdb;
+		// Scoped form (0.23.0): with $gedcom supplied the row only deletes
+		// when it belongs to that tree - request-supplied link IDs cannot
+		// reach across trees. Unscoped form kept for internal cascades.
+		$where = array( 'id' => absint( $link_id ) );
+		if ( '' !== (string) $gedcom ) {
+			$where['gedcom'] = (string) $gedcom;
+		}
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- core table write.
-		return $wpdb->delete( self::links_table(), array( 'id' => absint( $link_id ) ) );
+		return $wpdb->delete( self::links_table(), $where );
 	}
 
 	/**

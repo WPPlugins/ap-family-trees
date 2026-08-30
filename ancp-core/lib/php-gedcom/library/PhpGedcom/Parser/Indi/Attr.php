@@ -31,20 +31,20 @@ abstract class Attr extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
 
-        $className = '\\AncestorPress\Vendor\PhpGedcom\\Record\\Indi\\' . ucfirst(strtolower(trim($record[1])));
+        $className = '\\AncestorPress\Vendor\PhpGedcom\\Record\\Indi\\' . ucfirst(strtolower(trim($record[1] ?? '')));
         $attr = new $className();
 
-        $attr->setType(trim($record[1]));
+        $attr->setType(trim($record[1] ?? ''));
 
         if (isset($record[2])) {
-            $attr->setAttr(trim($record[2]));
+            $attr->setAttr(trim($record[2] ?? ''));
         }
 
         $parser->forward();
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -54,10 +54,10 @@ abstract class Attr extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'TYPE':
-                    $attr->setType(trim($record[2]));
+                    $attr->setType(trim($record[2] ?? ''));
                     break;
                 case 'DATE':
-                    $attr->setDate(trim($record[2]));
+                    $attr->setDate(trim($record[2] ?? ''));
                     break;
                 case 'PLAC':
                     $plac = \AncestorPress\Vendor\PhpGedcom\Parser\Indi\Even\Plac::parse($parser);
@@ -71,13 +71,13 @@ abstract class Attr extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
                     $attr->addPhon($phone);
                     break;
                 case 'CAUS':
-                    $attr->setCaus(trim($record[2]));
+                    $attr->setCaus(trim($record[2] ?? ''));
                     break;
                 case 'AGE':
-                    $attr->setAge(trim($record[2]));
+                    $attr->setAge(trim($record[2] ?? ''));
                     break;
                 case 'AGNC':
-                    $attr->setAgnc(trim($record[2]));
+                    $attr->setAgnc(trim($record[2] ?? ''));
                     break;
                 case 'SOUR':
                     $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);

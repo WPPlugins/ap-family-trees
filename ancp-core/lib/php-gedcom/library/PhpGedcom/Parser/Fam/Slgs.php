@@ -37,7 +37,7 @@ class Slgs extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -47,16 +47,16 @@ class Slgs extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'STAT':
-                    $slgs->setStat(trim($record[2]));
+                    $slgs->setStat(trim($record[2] ?? ''));
                     break;
                 case 'DATE':
-                    $slgs->setDate(trim($record[2]));
+                    $slgs->setDate(trim($record[2] ?? ''));
                     break;
                 case 'PLAC':
-                    $slgs->setPlac(trim($record[2]));
+                    $slgs->setPlac(trim($record[2] ?? ''));
                     break;
                 case 'TEMP':
-                    $slgs->setTemp(trim($record[2]));
+                    $slgs->setTemp(trim($record[2] ?? ''));
                     break;
                 case 'SOUR':
                     $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);

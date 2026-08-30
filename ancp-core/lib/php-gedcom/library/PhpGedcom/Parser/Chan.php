@@ -37,7 +37,7 @@ class Chan extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = trim($record[1]);
+            $recordType = trim($record[1] ?? '');
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -47,10 +47,10 @@ class Chan extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'DATE':
-                    $chan->setDate(trim($record[2]));
+                    $chan->setDate(trim($record[2] ?? ''));
                     break;
                 case 'TIME':
-                    $chan->setTime(trim($record[2]));
+                    $chan->setTime(trim($record[2] ?? ''));
                     break;
                 case 'NOTE':
                     $note = \AncestorPress\Vendor\PhpGedcom\Parser\NoteRef::parse($parser);

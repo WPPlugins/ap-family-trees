@@ -34,14 +34,14 @@ class Name extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         $name = new \AncestorPress\Vendor\PhpGedcom\Record\Indi\Name();
 
         if(isset($record[2])){
-            $name->setName(trim($record[2]));
+            $name->setName(trim($record[2] ?? ''));
         }
 
         $parser->forward();
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -51,22 +51,22 @@ class Name extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'NPFX':
-                    $name->setNpfx(trim($record[2]));
+                    $name->setNpfx(trim($record[2] ?? ''));
                     break;
                 case 'GIVN':
-                    $name->setGivn(trim($record[2]));
+                    $name->setGivn(trim($record[2] ?? ''));
                     break;
                 case 'NICK':
-                    $name->setNick(trim($record[2]));
+                    $name->setNick(trim($record[2] ?? ''));
                     break;
                 case 'SPFX':
-                    $name->setSpfx(trim($record[2]));
+                    $name->setSpfx(trim($record[2] ?? ''));
                     break;
                 case 'SURN':
-                    $name->setSurn(trim($record[2]));
+                    $name->setSurn(trim($record[2] ?? ''));
                     break;
                 case 'NSFX':
-                    $name->setNsfx(trim($record[2]));
+                    $name->setNsfx(trim($record[2] ?? ''));
                     break;
                 case 'SOUR':
                     $sour = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef::parse($parser);

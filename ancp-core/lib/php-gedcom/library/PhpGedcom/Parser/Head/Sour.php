@@ -32,13 +32,13 @@ class Sour extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         $depth = (int) $record[0];
 
         $source = new \AncestorPress\Vendor\PhpGedcom\Record\Head\Sour();
-        $source->setSour(trim($record[2]));
+        $source->setSour(trim($record[2] ?? ''));
 
         $parser->forward();
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -48,10 +48,10 @@ class Sour extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'VERS':
-                    $source->setVers(trim($record[2]));
+                    $source->setVers(trim($record[2] ?? ''));
                     break;
                 case 'NAME':
-                    $source->setName(trim($record[2]));
+                    $source->setName(trim($record[2] ?? ''));
                     break;
                 case 'CORP':
                     $corp = \AncestorPress\Vendor\PhpGedcom\Parser\Head\Sour\Corp::parse($parser);

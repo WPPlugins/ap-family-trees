@@ -30,7 +30,7 @@ class Addr extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
     {
         $record = $parser->getCurrentLineRecord();
         $depth = (int) $record[0];
-        $line = isset($record[2]) ? trim($record[2]) : '';
+        $line = isset($record[2]) ? trim($record[2] ?? '') : '';
 
         $addr = new \AncestorPress\Vendor\PhpGedcom\Record\Addr();
         $addr->setAddr($line);
@@ -38,7 +38,7 @@ class Addr extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtolower(trim($record[1]));
+            $recordType = strtolower(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -47,13 +47,13 @@ class Addr extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
             }
 
             if ($addr->hasAttribute($recordType)) {
-                $addr->{'set' . $recordType}(trim($record[2]));
+                $addr->{'set' . $recordType}(trim($record[2] ?? ''));
             } else {
                 if ($recordType == 'cont') {
                     // FIXME: Can have CONT on multiple attributes
                     $addr->setAddr($addr->getAddr() . "\n");
                     if (isset($record[2])) {
-                        $addr->setAddr($addr->getAddr() . trim($record[2]));
+                        $addr->setAddr($addr->getAddr() . trim($record[2] ?? ''));
                     }
                 } else {
                     $parser->logUnhandledRecord(get_class() . ' @ ' . __LINE__);

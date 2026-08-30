@@ -43,7 +43,7 @@ class Indi extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             if(isset($record[1])){
 
-                $recordType = strtoupper(trim($record[1]));
+                $recordType = strtoupper(trim($record[1] ?? ''));
                 $currentDepth = (int) $record[0];
 
                 if ($currentDepth <= $depth) {
@@ -61,20 +61,20 @@ class Indi extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
                         break;
                     case 'SEX':
                         if(isset($record[2])){
-                            $indi->setSex(trim($record[2]));
+                            $indi->setSex(trim($record[2] ?? ''));
                         }
                         break;
                     case 'RIN':
-                        $indi->setRin(trim($record[2]));
+                        $indi->setRin(trim($record[2] ?? ''));
                         break;
                     case 'RESN':
-                        $indi->setResn(trim($record[2]));
+                        $indi->setResn(trim($record[2] ?? ''));
                         break;
                     case 'RFN':
-                        $indi->setRfn(trim($record[2]));
+                        $indi->setRfn(trim($record[2] ?? ''));
                         break;
                     case 'AFN':
-                        $indi->setAfn(trim($record[2]));
+                        $indi->setAfn(trim($record[2] ?? ''));
                         break;
                     case 'CHAN':
                         $chan = \AncestorPress\Vendor\PhpGedcom\Parser\Chan::parse($parser);

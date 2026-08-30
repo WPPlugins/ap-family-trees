@@ -38,7 +38,7 @@ class SourRef extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -72,10 +72,10 @@ class SourRef extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
                     $sour->setData(\AncestorPress\Vendor\PhpGedcom\Parser\Sour\Data::parse($parser));
                     break;
                 case 'QUAY':
-                    $sour->setQuay(trim($record[2]));
+                    $sour->setQuay(trim($record[2] ?? ''));
                     break;
                 case 'PAGE':
-                    $sour->setPage(trim($record[2]));
+                    $sour->setPage(trim($record[2] ?? ''));
                     break;
                 case 'EVEN':
                     $even = \AncestorPress\Vendor\PhpGedcom\Parser\SourRef\Even::parse($parser);

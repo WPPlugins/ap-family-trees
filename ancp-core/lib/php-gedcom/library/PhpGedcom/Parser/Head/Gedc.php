@@ -37,7 +37,7 @@ class Gedc extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
@@ -47,10 +47,10 @@ class Gedc extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'VERS':
-                    $gedc->setVers(trim($record[2]));
+                    $gedc->setVers(trim($record[2] ?? ''));
                     break;
                 case 'FORM':
-                    $gedc->setForm(trim($record[2]));
+                    $gedc->setForm(trim($record[2] ?? ''));
                     break;
                 default:
                     $parser->logUnhandledRecord(get_class() . ' @ ' . __LINE__);

@@ -42,7 +42,7 @@ class Repo extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
             $currentDepth = (int) $record[0];
-            $recordType = strtoupper(trim($record[1]));
+            $recordType = strtoupper(trim($record[1] ?? ''));
 
             if ($currentDepth <= $depth) {
                 $parser->back();
@@ -51,7 +51,7 @@ class Repo extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
 
             switch ($recordType) {
                 case 'NAME':
-                    $repo->setName(trim($record[2]));
+                    $repo->setName(trim($record[2] ?? ''));
                     break;
                 case 'ADDR':
                     $addr = \AncestorPress\Vendor\PhpGedcom\Parser\Addr::parse($parser);
@@ -74,7 +74,7 @@ class Repo extends \AncestorPress\Vendor\PhpGedcom\Parser\Component
                     $repo->setChan($chan);
                     break;
                 case 'RIN':
-                    $repo->setRin(trim($record[2]));
+                    $repo->setRin(trim($record[2] ?? ''));
                     break;
                 default:
                     $parser->logUnhandledRecord(get_class() . ' @ ' . __LINE__);
