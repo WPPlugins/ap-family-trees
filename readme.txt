@@ -2,9 +2,9 @@
 Contributors: ancestorpress
 Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -208,6 +208,14 @@ Privacy policy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
 
+= 1.4.1 =
+* Fixed: burial, cremation, baptism and confirmation events are shown again on the public profile - they were stored and exported correctly but had stopped displaying.
+* Fixed: a person's nickname is now shown in their name (e.g. John "Jack" Smith) on profiles and member lists.
+* Fixed: marriage dates can now be entered and edited from the member edit screen, and the Add Family screen now saves the marriage date correctly.
+* Fixed: the "Year only" date option now takes effect in chart tree boxes.
+* Fixed: the [apft-family-members] list is now sorted by name even when everyone shares a surname.
+* Fixed: custom fields could not be added on sites with only one family tree.
+
 = 1.4.0 =
 * Support assistant: on sites with a WordPress AI provider configured (WordPress 7.0+), the Help chat now answers locally with no account, token or service connection needed - the optional support service is only required for service-answered questions and reaching human support. Its network and request security were also hardened: outbound hub requests now reject private and non-standard destinations, every AJAX request verifies its nonce and capability independently, and all global identifiers carry the full vendor prefix.
 * Security hardening: a citation or media link can now only be removed from the tree actually being edited - a manipulated row ID in an edit-screen request can no longer reach records in a different tree.
@@ -254,6 +262,9 @@ Privacy policy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Bug-fix release restoring burial/baptism/confirmation display, nicknames in names, marriage-date entry and editing, chart "year only" dates, member-list sorting, and custom fields on single-tree sites. Recommended for all users; no data changes.
 
 = 1.3 =
 Adds an optional support assistant and fixes a PHP 8 fatal that could occur when activating on WordPress multisite. Recommended for all users, and important if you run multisite.

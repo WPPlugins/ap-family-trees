@@ -727,12 +727,13 @@ class APFT_Admin {
                 $married_place = ( isset( $_POST['married_place'] ) ? sanitize_text_field( wp_unslash( $_POST['married_place'] ) ) : '' );
                 $family_id = \AncestorPress\Core\Families_Table::next_manual_id( $selected_tree );
                 $insert = \AncestorPress\Core\Families_Table::insert( array(
-                    'gedcom'        => $selected_tree,
-                    'familyID'      => $family_id,
-                    'husband'       => $husband,
-                    'wife'          => $wife,
-                    'married_date'  => $married_date,
-                    'married_place' => $married_place,
+                    'gedcom'     => $selected_tree,
+                    'familyID'   => $family_id,
+                    'husband'    => $husband,
+                    'wife'       => $wife,
+                    'marrdate'   => $married_date,
+                    'marrdatetr' => ( '' !== $married_date ? \AncestorPress\Core\Tables::normalise_date( $married_date ) : null ),
+                    'marrplace'  => $married_place,
                 ) );
                 if ( $insert ) {
                     wp_safe_redirect( admin_url( 'admin.php?page=apft-families&tree=' . rawurlencode( $selected_tree ) . '&added=1' ) );
@@ -1837,12 +1838,16 @@ class APFT_Admin {
             $husband_ref = $personID;
             $wife_ref = ( $spouse ? $spouse->personID : null );
         }
+        $married_date = ( isset( $_POST['married_date'] ) ? sanitize_text_field( wp_unslash( $_POST['married_date'] ) ) : '' );
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in apft_family_ajax_guard().
         $new_family_id = \AncestorPress\Core\Families_Table::next_manual_id( $gedcom );
         $fam_db_id = \AncestorPress\Core\Families_Table::insert( array(
-            'gedcom'   => $gedcom,
-            'familyID' => $new_family_id,
-            'husband'  => $husband_ref,
-            'wife'     => $wife_ref,
+            'gedcom'     => $gedcom,
+            'familyID'   => $new_family_id,
+            'husband'    => $husband_ref,
+            'wife'       => $wife_ref,
+            'marrdate'   => $married_date,
+            'marrdatetr' => ( '' !== $married_date ? \AncestorPress\Core\Tables::normalise_date( $married_date ) : null ),
         ) );
         if ( !$fam_db_id ) {
             wp_send_json_error( array(
@@ -1851,6 +1856,40 @@ class APFT_Admin {
         }
         wp_send_json_success( array(
             'message' => __( 'Marriage record created.', 'ap-family-trees' ),
+        ) );
+    }
+
+    /**
+     * AJAX: set/update the marriage date on an existing family record.
+     *
+     * @return void
+     */
+    public function ajax_family_set_marriage_date() {
+        $person = $this->apft_family_ajax_guard();
+        $family_db_id = absint( ( isset( $_POST['family_id'] ) ? $_POST['family_id'] : 0 ) );
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce verified in apft_family_ajax_guard().
+        $married_date = ( isset( $_POST['married_date'] ) ? sanitize_text_field( wp_unslash( $_POST['married_date'] ) ) : '' );
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in apft_family_ajax_guard().
+        $fam = \AncestorPress\Core\Families_Table::get( $family_db_id );
+        if ( !$fam || $fam->gedcom !== $person->gedcom ) {
+            wp_send_json_error( array(
+                'message' => __( 'Family not found.', 'ap-family-trees' ),
+            ), 404 );
+        }
+        // Only a spouse recorded in this family may edit its marriage date - mirrors
+        // the remove-spouse guard so a stale UI or crafted request cannot touch an
+        // unrelated family record.
+        if ( $fam->husband !== $person->personID && $fam->wife !== $person->personID ) {
+            wp_send_json_error( array(
+                'message' => __( 'This member is not a spouse in this family.', 'ap-family-trees' ),
+            ), 403 );
+        }
+        \AncestorPress\Core\Families_Table::update( $family_db_id, array(
+            'marrdate'   => $married_date,
+            'marrdatetr' => ( '' !== $married_date ? \AncestorPress\Core\Tables::normalise_date( $married_date ) : null ),
+        ) );
+        wp_send_json_success( array(
+            'message' => __( 'Marriage date saved.', 'ap-family-trees' ),
         ) );
     }
 

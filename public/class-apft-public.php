@@ -392,7 +392,9 @@ class APFT_Public {
             $person->title ?? '',
             $person->prefix ?? '',
             $person->firstname ?? '',
-            trim( ($person->lnprefix ?? '') . ' ' . ($person->lastname ?? '') )
+            // Nickname shown in the genealogy-standard position, e.g. John "Jack" Smith.
+            ( !empty( $person->nickname ) ? '"' . $person->nickname . '"' : '' ),
+            trim( ($person->lnprefix ?? '') . ' ' . ($person->lastname ?? '') ),
         ) );
         $name = implode( ' ', $parts );
         if ( !empty( $person->suffix ) ) {
@@ -1004,6 +1006,39 @@ class APFT_Public {
                 'eventplace'  => $person->deathplace ?? '',
             );
         }
+        // Person-direct events (burial/cremation, baptism, confirmation) are
+        // stored in people-table columns like BIRT/DEAT - the importer writes
+        // them to columns and the exporter reads them back (see
+        // Gedcom_Exporter::PERSON_DIRECT_TAGS), so they never appear in the
+        // events table. Synthesise them for display when a matching event row is
+        // not already present; without this they were stored and exported
+        // correctly but silently missing from the public profile.
+        $apft_have_event = array();
+        foreach ( $other as $apft_e ) {
+            $apft_have_event[strtoupper( $apft_e->eventtypeID )] = true;
+        }
+        // Burial and cremation share the burial* columns; burialtype 1 = cremation.
+        if ( (!empty( $person->burialdate ) || !empty( $person->burialplace )) && empty( $apft_have_event['BURI'] ) && empty( $apft_have_event['CREM'] ) ) {
+            $other[] = (object) array(
+                'eventtypeID' => ( 1 === (int) ($person->burialtype ?? 0) ? 'CREM' : 'BURI' ),
+                'eventdate'   => $person->burialdate ?? '',
+                'eventplace'  => $person->burialplace ?? '',
+            );
+        }
+        if ( (!empty( $person->baptdate ) || !empty( $person->baptplace )) && empty( $apft_have_event['BAPM'] ) ) {
+            $other[] = (object) array(
+                'eventtypeID' => 'BAPM',
+                'eventdate'   => $person->baptdate ?? '',
+                'eventplace'  => $person->baptplace ?? '',
+            );
+        }
+        if ( (!empty( $person->confdate ) || !empty( $person->confplace )) && empty( $apft_have_event['CONF'] ) ) {
+            $other[] = (object) array(
+                'eventtypeID' => 'CONF',
+                'eventdate'   => $person->confdate ?? '',
+                'eventplace'  => $person->confplace ?? '',
+            );
+        }
         // ── Notes ─────────────────────────────────────────────────────────────
         $note_links = \AncestorPress\Core\Note_Links_Table::get_by_person( $gedcom, $person->personID );
         $notes = array();
@@ -1605,9 +1640,33 @@ class APFT_Public {
      * @param  bool  $show_dates Whether to include dates.
      * @return array
      */
-    private function build_people_map( $ids, $show_dates = true ) {
+    /**
+     * Format a person's birth/death date for a chart box, honouring the chart's
+     * "Year dates" (date_format = year) setting. Year-only prefers the
+     * normalised *datetr column and falls back to the first 4-digit run in the
+     * raw date string.
+     *
+     * @param  object $person    People row.
+     * @param  string $which     'birth' or 'death'.
+     * @param  bool   $year_only Reduce to the year only.
+     * @return string
+     */
+    private function apft_box_date( $person, $which, $year_only ) {
+        $raw = (string) ($person->{$which . 'date'} ?? '');
+        if ( !$year_only || '' === $raw ) {
+            return $raw;
+        }
+        $tr = (string) ($person->{$which . 'datetr'} ?? '');
+        if ( '' !== $tr ) {
+            return substr( $tr, 0, 4 );
+        }
+        return ( preg_match( '/(\\d{4})/', $raw, $m ) ? $m[1] : $raw );
+    }
+
+    private function build_people_map( $ids, $show_dates = true, $date_format = 'full' ) {
         $people = array();
         $is_admin = current_user_can( 'manage_options' );
+        $year_only = 'year' === $date_format;
         foreach ( array_keys( $ids ) as $id ) {
             $person = $this->get_cached_person( (int) $id );
             if ( !$person ) {
@@ -1638,8 +1697,8 @@ class APFT_Public {
                 $name = trim( ($person->firstname ?? '') . ' ' . ($person->lastname ?? '') );
                 $people[$id] = array(
                     'name'       => ( $name ?: __( '(unknown)', 'ap-family-trees' ) ),
-                    'birth'      => ( $show_dates ? $person->birthdate ?? '' : '' ),
-                    'death'      => ( $show_dates ? $person->deathdate ?? '' : '' ),
+                    'birth'      => ( $show_dates ? $this->apft_box_date( $person, 'birth', $year_only ) : '' ),
+                    'death'      => ( $show_dates ? $this->apft_box_date( $person, 'death', $year_only ) : '' ),
                     'photo'      => $this->get_the_post_thumbnail_url_tree( $id ),
                     'private'    => false,
                     'gender'     => $person->sex ?? '',
@@ -1879,7 +1938,7 @@ class APFT_Public {
             );
             $c61_ids = array();
             $this->collect_ids_from_node( $c61_tree, $c61_ids );
-            $c61_people = $this->build_people_map( $c61_ids, $c61_show_dates );
+            $c61_people = $this->build_people_map( $c61_ids, $c61_show_dates, $meta['date_format'] ?? 'full' );
             ?>
 		<div class="apft-compact-wrapper">
 			<?php 
@@ -1953,7 +2012,7 @@ class APFT_Public {
             );
             $apft_ids = array();
             $this->collect_ids_from_node( $apft_json_tree, $apft_ids );
-            $apft_people_map = $this->build_people_map( $apft_ids, $apft_show_dates );
+            $apft_people_map = $this->build_people_map( $apft_ids, $apft_show_dates, $meta['date_format'] ?? 'full' );
             // Final privacy sweep: remove any private person that reached this point.
             if ( $apft_enforce_pv ) {
                 foreach ( array_keys( $apft_people_map ) as $apft_pid ) {
@@ -2033,7 +2092,7 @@ class APFT_Public {
             );
             $apft_ped_ids = array();
             $this->collect_ids_from_pedigree_node( $apft_ped_tree, $apft_ped_ids );
-            $apft_ped_people = $this->build_people_map( $apft_ped_ids, $apft_ped_show_dt );
+            $apft_ped_people = $this->build_people_map( $apft_ped_ids, $apft_ped_show_dt, $meta['date_format'] ?? 'full' );
             $apft_ped_json = wp_json_encode( array(
                 'tree'     => $apft_ped_tree,
                 'people'   => $apft_ped_people,
@@ -2110,7 +2169,7 @@ class APFT_Public {
             $hg_ids = array();
             $this->collect_ids_from_pedigree_node( $hg_anc_tree, $hg_ids );
             $this->collect_ids_from_node( $hg_desc_tree, $hg_ids );
-            $hg_people = $this->build_people_map( $hg_ids, $hg_show_dt );
+            $hg_people = $this->build_people_map( $hg_ids, $hg_show_dt, $meta['date_format'] ?? 'full' );
             $hg_json = wp_json_encode( array(
                 'ancestorTree'   => $hg_anc_tree,
                 'descendantTree' => $hg_desc_tree,
@@ -2422,6 +2481,13 @@ class APFT_Public {
         if ( empty( $people ) ) {
             return '<p>' . esc_html__( 'No members found.', 'ap-family-trees' ) . '</p>';
         }
+        // Sort by surname then given name. get_by_tree() orders by lastname only,
+        // so in a single-surname family tree everyone tied on surname fell back to
+        // import order and the list looked unsorted - the given-name tiebreak fixes that.
+        usort( $people, static function ( $a, $b ) {
+            $cmp = strcasecmp( (string) ($a->lastname ?? ''), (string) ($b->lastname ?? '') );
+            return ( 0 !== $cmp ? $cmp : strcasecmp( (string) ($a->firstname ?? ''), (string) ($b->firstname ?? '') ) );
+        } );
         $grouped = array();
         foreach ( $people as $p ) {
             $letter = strtoupper( substr( $p->lastname ?? '?', 0, 1 ) );

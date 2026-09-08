@@ -158,12 +158,14 @@ $apft_spouse_fams  = $apft_rel['spouse_families'];
 						<?php endif; ?>
 					</span>
 				</div>
-				<?php if ( ! empty( $apft_sf['marrdate'] ) ) : ?>
-				<div class="apft-rel-row">
+				<div class="apft-rel-row apft-marriage-date-row">
 					<span class="apft-rel-label"><?php esc_html_e( 'Married', 'ap-family-trees' ); ?></span>
-					<span class="apft-rel-value"><?php echo esc_html( $apft_sf['marrdate'] ); ?></span>
+					<span class="apft-rel-value apft-marriage-date-edit">
+						<input type="text" class="apft-marriage-date-input" value="<?php echo esc_attr( $apft_sf['marrdate'] ?? '' ); ?>" placeholder="<?php esc_attr_e( 'e.g. 10 Aug 1910', 'ap-family-trees' ); ?>" autocomplete="off">
+						<button type="button" class="button button-small apft-family-save-marriage-date" data-family-id="<?php echo esc_attr( (int) $apft_sf['id'] ); ?>"><?php esc_html_e( 'Save', 'ap-family-trees' ); ?></button>
+						<span class="apft-rel-msg" style="display:none"></span>
+					</span>
 				</div>
-				<?php endif; ?>
 				<?php if ( ! empty( $apft_sf['children'] ) ) : ?>
 				<div class="apft-rel-children">
 					<span class="apft-rel-label"><?php esc_html_e( 'Children', 'ap-family-trees' ); ?></span>
@@ -237,6 +239,10 @@ $apft_spouse_fams  = $apft_rel['spouse_families'];
 					<input type="hidden" class="apft-spouse-id" value="">
 					<div class="apft-rel-search-results"></div>
 				</div>
+			</div>
+			<div class="apft-rel-search-row">
+				<label><?php esc_html_e( 'Marriage Date', 'ap-family-trees' ); ?></label>
+				<input type="text" class="apft-marriage-date-new" placeholder="<?php esc_attr_e( 'e.g. 10 Aug 1910 (optional)', 'ap-family-trees' ); ?>" autocomplete="off">
 			</div>
 			<div class="apft-rel-form-actions">
 				<button type="button" class="button button-primary apft-family-add-marriage-confirm"><?php esc_html_e( 'Create Marriage Record', 'ap-family-trees' ); ?></button>

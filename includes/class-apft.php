@@ -109,6 +109,7 @@ class APFT {
         $this->loader->add_action( 'wp_ajax_apft_family_link_parents', $plugin_admin, 'ajax_family_link_parents' );
         $this->loader->add_action( 'wp_ajax_apft_family_unlink_parent', $plugin_admin, 'ajax_family_unlink_parent' );
         $this->loader->add_action( 'wp_ajax_apft_family_add_marriage', $plugin_admin, 'ajax_family_add_marriage' );
+        $this->loader->add_action( 'wp_ajax_apft_family_set_marriage_date', $plugin_admin, 'ajax_family_set_marriage_date' );
         $this->loader->add_action( 'wp_ajax_apft_family_remove_spouse', $plugin_admin, 'ajax_family_remove_spouse' );
         $this->loader->add_action( 'wp_ajax_apft_family_delete_marriage', $plugin_admin, 'ajax_family_delete_marriage' );
         $this->loader->add_action( 'wp_ajax_apft_family_add_child', $plugin_admin, 'ajax_family_add_child' );

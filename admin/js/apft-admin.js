@@ -846,9 +846,10 @@
             var marriageConfirm = addMarriageForm.querySelector( '.apft-family-add-marriage-confirm' );
             marriageConfirm.addEventListener( 'click', function () {
                 var spouseId = addMarriageForm.querySelector( '.apft-spouse-id' ).value;
+                var marrDateEl = addMarriageForm.querySelector( '.apft-marriage-date-new' );
                 var msgEl    = addMarriageForm.querySelector( '.apft-rel-msg' );
                 setLoading( marriageConfirm, true );
-                post( 'apft_family_add_marriage', { spouse_id: spouseId || 0 } )
+                post( 'apft_family_add_marriage', { spouse_id: spouseId || 0, married_date: marrDateEl ? marrDateEl.value : '' } )
                     .then( function ( resp ) {
                         setLoading( marriageConfirm, false );
                         if ( resp.success ) { refreshPanel(); }
@@ -856,6 +857,21 @@
                     } ).catch( function () { setLoading( marriageConfirm, false ); } );
             } );
         }
+
+        /* ── SAVE MARRIAGE DATE ────────────────────────── */
+        panel.querySelectorAll( '.apft-family-save-marriage-date' ).forEach( function ( btn ) {
+            btn.addEventListener( 'click', function () {
+                var wrap  = btn.closest( '.apft-marriage-date-edit' );
+                var input = wrap.querySelector( '.apft-marriage-date-input' );
+                var msgEl = wrap.querySelector( '.apft-rel-msg' );
+                setLoading( btn, true );
+                post( 'apft_family_set_marriage_date', { family_id: btn.getAttribute( 'data-family-id' ), married_date: input ? input.value : '' } )
+                    .then( function ( resp ) {
+                        setLoading( btn, false );
+                        showMsg( msgEl, ( resp.data && resp.data.message ) || ( resp.success ? 'Saved.' : 'Error.' ), ! resp.success );
+                    } ).catch( function () { setLoading( btn, false ); } );
+            } );
+        } );
 
         /* ── REMOVE SPOUSE ─────────────────────────────── */
         panel.querySelectorAll( '.apft-family-remove-spouse' ).forEach( function ( btn ) {
