@@ -54,9 +54,15 @@ class APFT_Admin {
         }
         // Shared help sidebar for all AncestorPress screens.
         $sidebar = '<p><strong>' . esc_html__( 'For more information:', 'ap-family-trees' ) . '</strong></p>' . '<p><a href="https://wordpress.org/support/plugin/ap-family-trees/" target="_blank">' . esc_html__( 'Support forums', 'ap-family-trees' ) . '</a></p>';
-        switch ( $screen->id ) {
+        // The screen-id prefix is the sanitised top-level MENU TITLE, which is
+        // locale-dependent (translated on non-English admins), so matching the
+        // full id like "apft_page_apft-..." silently never fired - no help tabs,
+        // and (below) the Custom Fields JS never enqueued, so its Add-Field modal
+        // never opened. Match on the stable page slug (after "_page_") instead.
+        $apft_page = ( false !== strpos( $screen->id, '_page_' ) ? substr( $screen->id, strpos( $screen->id, '_page_' ) + 6 ) : $screen->id );
+        switch ( $apft_page ) {
             // ── All Members ──────────────────────────────────────────────────────
-            case 'apft_page_apft-people':
+            case 'apft-people':
                 $screen->add_help_tab( array(
                     'id'      => 'apft_people_overview',
                     'title'   => __( 'Overview', 'ap-family-trees' ),
@@ -70,7 +76,7 @@ class APFT_Admin {
                 $screen->set_help_sidebar( $sidebar );
                 break;
             // ── All Families ─────────────────────────────────────────────────────
-            case 'apft_page_apft-families':
+            case 'apft-families':
                 $screen->add_help_tab( array(
                     'id'      => 'apft_families_overview',
                     'title'   => __( 'Overview', 'ap-family-trees' ),
@@ -84,7 +90,7 @@ class APFT_Admin {
                 $screen->set_help_sidebar( $sidebar );
                 break;
             // ── All Charts ───────────────────────────────────────────────────────
-            case 'apft_page_apft-charts':
+            case 'apft-charts':
                 $screen->add_help_tab( array(
                     'id'      => 'apft_charts_overview',
                     'title'   => __( 'Overview', 'ap-family-trees' ),
@@ -98,7 +104,7 @@ class APFT_Admin {
                 $screen->set_help_sidebar( $sidebar );
                 break;
             // ── Migration Tools ──────────────────────────────────────────────────
-            case 'apft_page_apft-migrate':
+            case 'apft-migrate':
                 $screen->add_help_tab( array(
                     'id'      => 'apft_migrate_overview',
                     'title'   => __( 'Overview', 'ap-family-trees' ),
@@ -112,11 +118,11 @@ class APFT_Admin {
                 $screen->set_help_sidebar( $sidebar );
                 break;
             // u2500u2500 Custom Fields u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500
-            case 'apft_page_apft-custom-fields':
+            case 'apft-custom-fields':
                 // end premium-only block
                 break;
             // ── Options ──────────────────────────────────────────────────────────
-            case 'apft_page_apft-options':
+            case 'apft-options':
                 $screen->add_help_tab( array(
                     'id'      => 'apft_options_overview',
                     'title'   => __( 'Overview', 'ap-family-trees' ),
@@ -146,8 +152,11 @@ class APFT_Admin {
         if ( !$screen ) {
             return;
         }
-        $apft_freemius_screens = array('apft_page_apft-account', 'apft_page_apft-contact', 'apft_page_apft-pricing');
-        if ( !in_array( $screen->id, $apft_freemius_screens, true ) ) {
+        // Match on the stable page slug, not the locale-dependent screen-id prefix
+        // (see register_help_tabs()) - otherwise this never fired on translated admins.
+        $apft_page = ( false !== strpos( $screen->id, '_page_' ) ? substr( $screen->id, strpos( $screen->id, '_page_' ) + 6 ) : $screen->id );
+        $apft_freemius_screens = array('apft-account', 'apft-contact', 'apft-pricing');
+        if ( !in_array( $apft_page, $apft_freemius_screens, true ) ) {
             return;
         }
         echo '<div class="apft-freemius-header">';

@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,7 @@ AP Family Trees is one of a small family of AncestorPress tools for publishing f
 
 * [AP Family Archive](https://wordpress.org/plugins/ap-family-archive/) - publish your family history as a complete website: a person page for every ancestor, family group pages, a surname index and full search, with living people protected automatically. Shares its data core with Family Trees - the same people appear in both with no re-import.
 * [AP One-Name Studies](https://wordpress.org/plugins/ap-one-name-studies/) - give a one-name study a home on your own site: surname variants and deviants, a searchable occurrence index, and historic-county distribution maps.
+* [AP One-Place Studies](https://wordpress.org/plugins/ap-one-place-studies/) - give a one-place study a home on your own site: the records of a parish, village, street or house as a searchable occurrence index, place and household pages, and full export.
 
 ---
 
@@ -208,6 +209,11 @@ Privacy policy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
 
+= 1.4.2 =
+* Fixed: the Custom Fields "Add Field" dialog would not open, so no custom fields could be added. This affected all sites and is now resolved.
+* Fixed: the chart "Name format - first name only" option now takes effect on the interactive charts.
+* Fixed: the built-in Help sidebars appear again on the plugin's admin screens.
+
 = 1.4.1 =
 * Fixed: burial, cremation, baptism and confirmation events are shown again on the public profile - they were stored and exported correctly but had stopped displaying.
 * Fixed: a person's nickname is now shown in their name (e.g. John "Jack" Smith) on profiles and member lists.
@@ -262,6 +268,9 @@ Privacy policy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+Fixes the Custom Fields "Add Field" dialog (which would not open), the chart "first name only" option, and the admin help sidebars. Recommended for all users; no data changes.
 
 = 1.4.1 =
 Bug-fix release restoring burial/baptism/confirmation display, nicknames in names, marriage-date entry and editing, chart "year only" dates, member-list sorting, and custom fields on single-tree sites. Recommended for all users; no data changes.

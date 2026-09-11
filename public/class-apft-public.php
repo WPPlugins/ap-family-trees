@@ -1663,7 +1663,27 @@ class APFT_Public {
         return ( preg_match( '/(\\d{4})/', $raw, $m ) ? $m[1] : $raw );
     }
 
-    private function build_people_map( $ids, $show_dates = true, $date_format = 'full' ) {
+    /**
+     * Format a person's chart-box name, honouring the chart's "Name format"
+     * setting ('first' = given name only, otherwise the full name).
+     *
+     * @param  object $person      People row.
+     * @param  string $name_format 'full' or 'first'.
+     * @return string
+     */
+    private function apft_box_name( $person, $name_format ) {
+        if ( 'first' === $name_format ) {
+            return trim( (string) ($person->firstname ?? '') );
+        }
+        return trim( ($person->firstname ?? '') . ' ' . ($person->lastname ?? '') );
+    }
+
+    private function build_people_map(
+        $ids,
+        $show_dates = true,
+        $date_format = 'full',
+        $name_format = 'full'
+    ) {
         $people = array();
         $is_admin = current_user_can( 'manage_options' );
         $year_only = 'year' === $date_format;
@@ -1685,7 +1705,7 @@ class APFT_Public {
                 );
             } elseif ( $is_living ) {
                 // Living persons: show name but suppress dates (unless chart setting overrides).
-                $name = trim( ($person->firstname ?? '') . ' ' . ($person->lastname ?? '') );
+                $name = $this->apft_box_name( $person, $name_format );
                 $people[$id] = array(
                     'name'    => ( $name ?: __( '(unknown)', 'ap-family-trees' ) ),
                     'birth'   => '',
@@ -1694,7 +1714,7 @@ class APFT_Public {
                     'private' => false,
                 );
             } else {
-                $name = trim( ($person->firstname ?? '') . ' ' . ($person->lastname ?? '') );
+                $name = $this->apft_box_name( $person, $name_format );
                 $people[$id] = array(
                     'name'       => ( $name ?: __( '(unknown)', 'ap-family-trees' ) ),
                     'birth'      => ( $show_dates ? $this->apft_box_date( $person, 'birth', $year_only ) : '' ),
@@ -1938,7 +1958,12 @@ class APFT_Public {
             );
             $c61_ids = array();
             $this->collect_ids_from_node( $c61_tree, $c61_ids );
-            $c61_people = $this->build_people_map( $c61_ids, $c61_show_dates, $meta['date_format'] ?? 'full' );
+            $c61_people = $this->build_people_map(
+                $c61_ids,
+                $c61_show_dates,
+                $meta['date_format'] ?? 'full',
+                $meta['name_format'] ?? 'full'
+            );
             ?>
 		<div class="apft-compact-wrapper">
 			<?php 
@@ -2012,7 +2037,12 @@ class APFT_Public {
             );
             $apft_ids = array();
             $this->collect_ids_from_node( $apft_json_tree, $apft_ids );
-            $apft_people_map = $this->build_people_map( $apft_ids, $apft_show_dates, $meta['date_format'] ?? 'full' );
+            $apft_people_map = $this->build_people_map(
+                $apft_ids,
+                $apft_show_dates,
+                $meta['date_format'] ?? 'full',
+                $meta['name_format'] ?? 'full'
+            );
             // Final privacy sweep: remove any private person that reached this point.
             if ( $apft_enforce_pv ) {
                 foreach ( array_keys( $apft_people_map ) as $apft_pid ) {
@@ -2092,7 +2122,12 @@ class APFT_Public {
             );
             $apft_ped_ids = array();
             $this->collect_ids_from_pedigree_node( $apft_ped_tree, $apft_ped_ids );
-            $apft_ped_people = $this->build_people_map( $apft_ped_ids, $apft_ped_show_dt, $meta['date_format'] ?? 'full' );
+            $apft_ped_people = $this->build_people_map(
+                $apft_ped_ids,
+                $apft_ped_show_dt,
+                $meta['date_format'] ?? 'full',
+                $meta['name_format'] ?? 'full'
+            );
             $apft_ped_json = wp_json_encode( array(
                 'tree'     => $apft_ped_tree,
                 'people'   => $apft_ped_people,
@@ -2169,7 +2204,12 @@ class APFT_Public {
             $hg_ids = array();
             $this->collect_ids_from_pedigree_node( $hg_anc_tree, $hg_ids );
             $this->collect_ids_from_node( $hg_desc_tree, $hg_ids );
-            $hg_people = $this->build_people_map( $hg_ids, $hg_show_dt, $meta['date_format'] ?? 'full' );
+            $hg_people = $this->build_people_map(
+                $hg_ids,
+                $hg_show_dt,
+                $meta['date_format'] ?? 'full',
+                $meta['name_format'] ?? 'full'
+            );
             $hg_json = wp_json_encode( array(
                 'ancestorTree'   => $hg_anc_tree,
                 'descendantTree' => $hg_desc_tree,
