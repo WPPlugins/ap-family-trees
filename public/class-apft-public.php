@@ -271,11 +271,21 @@ class APFT_Public {
                 'name' => '',
             );
         }
-        if ( !empty( $rel->private ) && !current_user_can( 'manage_options' ) ) {
-            return array(
-                'id'   => 0,
-                'name' => __( 'Private', 'ap-family-trees' ),
-            );
+        if ( !current_user_can( 'manage_options' ) ) {
+            // Redact private and living relatives (unlinked) - previously only
+            // private was checked, so living relatives leaked their real name.
+            if ( !empty( $rel->private ) ) {
+                return array(
+                    'id'   => 0,
+                    'name' => __( 'Private', 'ap-family-trees' ),
+                );
+            }
+            if ( !empty( $rel->living ) ) {
+                return array(
+                    'id'   => 0,
+                    'name' => __( 'Living', 'ap-family-trees' ),
+                );
+            }
         }
         return array(
             'id'   => (int) $related_id,
@@ -1704,10 +1714,10 @@ class APFT_Public {
                     'private' => true,
                 );
             } elseif ( $is_living ) {
-                // Living persons: show name but suppress dates (unless chart setting overrides).
-                $name = $this->apft_box_name( $person, $name_format );
+                // Living persons: redact the name to "Living" (TNG-style) and
+                // suppress dates/photo on public-facing charts.
                 $people[$id] = array(
-                    'name'    => ( $name ?: __( '(unknown)', 'ap-family-trees' ) ),
+                    'name'    => __( 'Living', 'ap-family-trees' ),
                     'birth'   => '',
                     'death'   => '',
                     'photo'   => '',

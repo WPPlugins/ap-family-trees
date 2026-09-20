@@ -1182,7 +1182,16 @@ class APFT_Admin {
                 __( 'Import complete. %1$d people and %2$d families imported.', 'ap-family-trees' ),
                 $result['people'],
                 $result['families']
-             ),
+             ) . (( !empty( $result['people_failed'] ) ? ' ' . sprintf( 
+                /* translators: %d: number of person records that could not be saved */
+                _n(
+                    '%d record could not be saved and was skipped.',
+                    '%d records could not be saved and were skipped.',
+                    (int) $result['people_failed'],
+                    'ap-family-trees'
+                ),
+                (int) $result['people_failed']
+             ) : '' )),
             'people'   => $result['people'],
             'families' => $result['families'],
             'gedcom'   => $result['gedcom'],
@@ -1893,10 +1902,17 @@ class APFT_Admin {
                 'message' => __( 'This member is not a spouse in this family.', 'ap-family-trees' ),
             ), 403 );
         }
-        \AncestorPress\Core\Families_Table::update( $family_db_id, array(
+        // Report success only after the write is accepted. update() returns false
+        // on a real DB error (0 means "no change", which is still success).
+        $apft_updated = \AncestorPress\Core\Families_Table::update( $family_db_id, array(
             'marrdate'   => $married_date,
             'marrdatetr' => ( '' !== $married_date ? \AncestorPress\Core\Tables::normalise_date( $married_date ) : null ),
         ) );
+        if ( false === $apft_updated ) {
+            wp_send_json_error( array(
+                'message' => __( 'Could not save the marriage date. Please try again.', 'ap-family-trees' ),
+            ) );
+        }
         wp_send_json_success( array(
             'message' => __( 'Marriage date saved.', 'ap-family-trees' ),
         ) );

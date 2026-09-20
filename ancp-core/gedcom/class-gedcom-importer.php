@@ -73,6 +73,9 @@ class Gedcom_Importer {
 	 */
 	private static $media_first = array();
 
+	/** @var int Person inserts that failed during the current run (F3 truthful reporting). */
+	private static $people_failed = 0;
+
 	/**
 	 * Run the GEDCOM import.
 	 *
@@ -152,12 +155,14 @@ class Gedcom_Importer {
 			self::$inline_media_seq = 1;
 			self::$media            = 0;
 			self::$media_first      = array();
+			self::$people_failed    = 0;
 			// Source records first so citations always have a target (0.7.0);
 			// media records likewise before the OBJE links that point at them (0.9.0).
 			$result['repositories'] = self::import_repositories( $gedcom_obj->getRepo(), $gedcom_slug );
 			$result['sources']      = self::import_sources( $gedcom_obj->getSour(), $gedcom_slug );
 			$result['media_records'] = self::import_media( $gedcom_obj->getObje(), $gedcom_slug );
 			$result['people']       = self::import_individuals( $gedcom_obj->getIndi(), $gedcom_slug, $top_notes );
+			$result['people_failed'] = self::$people_failed;
 			$result['families']     = self::import_families( $gedcom_obj->getFam(), $gedcom_slug );
 			$result['citations']    = self::$citations;
 			$result['media']        = self::$media;
@@ -484,6 +489,11 @@ class Gedcom_Importer {
 		// living and suppressed in public view.
 		$living_cutoff = (int) get_option( 'apft_ft_living_year_cutoff', 100 );
 
+		// Import-privacy default (Settings): when on, every imported person is
+		// marked private until explicitly made public. An explicit GEDCOM RESN
+		// confidential/privacy restriction always forces private regardless.
+		$private_default = (int) get_option( 'apft_ft_private_default', 0 );
+
 		foreach ( $individuals as $indi ) {
 
 			$personID = (string) $indi->getId();
@@ -622,6 +632,12 @@ class Gedcom_Importer {
 				}
 			}
 
+			// Privacy: honour an explicit GEDCOM restriction (RESN confidential or
+			// privacy) and the import-private default. 'locked' is an edit lock,
+			// not a display restriction, so it does not force private here.
+			$resn    = strtolower( trim( (string) $indi->getResn() ) );
+			$private = ( $private_default || in_array( $resn, array( 'confidential', 'privacy' ), true ) ) ? 1 : 0;
+
 			// Insert the person.
 			$person_id = People_Table::insert( array(
 				'gedcom'       => $gedcom,
@@ -652,9 +668,13 @@ class Gedcom_Importer {
 				'confplace'    => sanitize_text_field( $confplace ),
 				'metaphone'    => $lastname ? metaphone( $lastname ) : '',
 				'living'       => $living,
+				'private'      => $private,
 			) );
 
 			if ( ! $person_id ) {
+				// Do not silently drop the record: count the failure so the
+				// caller can report a truthful partial result (F3).
+				self::$people_failed++;
 				continue;
 			}
 

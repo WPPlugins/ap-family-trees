@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,7 +94,6 @@ AP Family Trees is one of a small family of AncestorPress tools for publishing f
 
 * [AP Family Archive](https://wordpress.org/plugins/ap-family-archive/) - publish your family history as a complete website: a person page for every ancestor, family group pages, a surname index and full search, with living people protected automatically. Shares its data core with Family Trees - the same people appear in both with no re-import.
 * [AP One-Name Studies](https://wordpress.org/plugins/ap-one-name-studies/) - give a one-name study a home on your own site: surname variants and deviants, a searchable occurrence index, and historic-county distribution maps.
-* [AP One-Place Studies](https://wordpress.org/plugins/ap-one-place-studies/) - give a one-place study a home on your own site: the records of a parish, village, street or house as a searchable occurrence index, place and household pages, and full export.
 
 ---
 
@@ -209,6 +208,12 @@ Privacy policy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
 
+= 1.4.3 =
+* Privacy: living people are now shown as "Living" (instead of their name) to non-administrators on the interactive charts, in the relatives shown on a profile, and in the [apft-family-members] index - matching how private people are already handled. Administrators still see full names.
+* Privacy: GEDCOM import now honours a record's "confidential" restriction, and the "Import people as private by default" setting now takes effect - both mark the imported person private. Previously neither was applied on import.
+* Import: if a person record cannot be saved during a GEDCOM import, the import summary now reports how many were skipped instead of reporting a clean success.
+* Fixed: saving a marriage date from the member edit screen now confirms the change was written, and reports an error if it was not, rather than always showing "saved".
+
 = 1.4.2 =
 * Fixed: the Custom Fields "Add Field" dialog would not open, so no custom fields could be added. This affected all sites and is now resolved.
 * Fixed: the chart "Name format - first name only" option now takes effect on the interactive charts.
@@ -268,6 +273,9 @@ Privacy policy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.4.3 =
+Privacy: living people now appear as Living, rather than their name, to non-administrators on charts, profiles and member lists; GEDCOM confidential records and the import-private-by-default setting are now honoured on import. Recommended for all users; no data changes.
 
 = 1.4.2 =
 Fixes the Custom Fields "Add Field" dialog (which would not open), the chart "first name only" option, and the admin help sidebars. Recommended for all users; no data changes.
