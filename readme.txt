@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4.3
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,7 +93,9 @@ Your data stays on your server, stored in your own WordPress database - not uplo
 AP Family Trees is one of a small family of AncestorPress tools for publishing family history research. Each works on its own, and all are free on WordPress.org:
 
 * [AP Family Archive](https://wordpress.org/plugins/ap-family-archive/) - publish your family history as a complete website: a person page for every ancestor, family group pages, a surname index and full search, with living people protected automatically. Shares its data core with Family Trees - the same people appear in both with no re-import.
+* [AP Family Research](https://wordpress.org/plugins/ap-family-research/) - the private workbench behind the published tree: capture certificates, photos and notes as artefacts, work your research questions, and log every search, including the ones that found nothing. Nothing it holds is ever published; a proven conclusion is promoted into the same shared data core with its citations attached, so it appears in your Family Trees charts.
 * [AP One-Name Studies](https://wordpress.org/plugins/ap-one-name-studies/) - give a one-name study a home on your own site: surname variants and deviants, a searchable occurrence index, and historic-county distribution maps.
+* [AP One-Place Studies](https://wordpress.org/plugins/ap-one-place-studies/) - give a one-place study a home on your own site: the records of a parish, village, street or house as a searchable occurrence index, place and household pages, and full export.
 
 ---
 
@@ -201,12 +203,16 @@ Operational metadata. Each request also carries this plugin's version and those 
 
 Question content. This is the question you type and the chat history sent so the assistant can follow the conversation. It is transmitted in order to answer the request, processed transiently, and not retained after the response is returned. Because you control what you type, a question could contain information you consider personal - please avoid including anything sensitive, and in particular avoid pasting details of living relatives.
 
-Escalation payload. If, and only if, you click "Send to support", the full transcript, the diagnostic context and the contact email address you supply are sent and retained so that a support agent can answer you. Nothing is retained from an ordinary question that you do not escalate.
+Escalation payload. Only if you open the ticket form in the assistant ("Send to support" or "Still need to raise a ticket?") and click "Create ticket" does the plugin send the conversation (up to its 20 most recent messages), the identifying data and operational metadata above, the question category, the contact email address you enter (pre-filled with your WordPress account email) and the first and last name from your WordPress user profile. These are retained so that a support agent can answer you. Nothing is retained from an ordinary question that you do not escalate.
 
 Terms of service: https://ancestorpress.com/terms/
 Privacy policy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
+
+= 1.5.0 =
+* Ancestor charts now stay compact at any depth. Previously the Ancestor Vertical, Ancestor Horizontal (pedigree) and Hourglass charts reserved space for every theoretical ancestor at each generation, so a deep tree with gaps (e.g. 10-12 generations) spread out into large empty areas with very long connecting lines. They now pack only the ancestors that actually exist, so deep trees stay readable. Complete trees are unchanged.
+* New "Chart density" setting (per chart, Pro): Comfortable (default, unchanged), Compact, or Ultra compact - tightens the spacing on the ancestor charts so deep trees fit on screen. Does not affect the descendant charts.
 
 = 1.4.3 =
 * Privacy: living people are now shown as "Living" (instead of their name) to non-administrators on the interactive charts, in the relatives shown on a profile, and in the [apft-family-members] index - matching how private people are already handled. Administrators still see full names.
@@ -273,6 +279,9 @@ Privacy policy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+The ancestor charts (pedigree, ancestor vertical and horizontal, hourglass) now stay compact at any depth instead of spreading deep trees into large empty areas, and there is a new per-chart density setting. Descendant charts and complete trees are unchanged.
 
 = 1.4.3 =
 Privacy: living people now appear as Living, rather than their name, to non-administrators on charts, profiles and member lists; GEDCOM confidential records and the import-private-by-default setting are now honoured on import. Recommended for all users; no data changes.

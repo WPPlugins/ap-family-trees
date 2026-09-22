@@ -1913,6 +1913,7 @@ class APFT_Public {
             'dateColor'  => $a['dateColor'] ?? '#6B6E6C',
             'genderM'    => $a['genderM'] ?? '#5b8fcf',
             'genderF'    => $a['genderF'] ?? '#c96a8a',
+            'compact'    => ( in_array( $a['compact'] ?? '', array('compact', 'ultra'), true ) ? $a['compact'] : 'comfortable' ),
         );
     }
 

@@ -118,6 +118,19 @@ class Record_Sets_Table {
 	}
 
 	/**
+	 * Delete every record set for a tree (dataset teardown).
+	 *
+	 * @since  0.24.1
+	 * @param  string $gedcom Tree identifier.
+	 * @return int|false
+	 */
+	public static function delete_by_gedcom( $gedcom ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- own table.
+		return $wpdb->delete( self::table(), array( 'gedcom' => $gedcom ) );
+	}
+
+	/**
 	 * Delete a record set row (the caller decides what happens to its
 	 * occurrences - see Occurrences_Table::delete_by_record_set()).
 	 * The manual set is never deleted.
@@ -152,17 +165,20 @@ class Record_Sets_Table {
 	 * @return string The manual recordsetID (self::MANUAL_REF).
 	 */
 	public static function ensure_manual( $gedcom ) {
-		if ( ! self::get_by_ref( $gedcom, self::MANUAL_REF ) ) {
-			self::insert(
-				array(
-					'gedcom'      => $gedcom,
-					'recordsetID' => self::MANUAL_REF,
-					'name'        => 'Manual entries',
-					'coverage'    => 'Hand-entered occurrences and rows predating record sets.',
-				)
-			);
+		if ( self::get_by_ref( $gedcom, self::MANUAL_REF ) ) {
+			return self::MANUAL_REF;
 		}
-		return self::MANUAL_REF;
+		$ok = self::insert(
+			array(
+				'gedcom'      => $gedcom,
+				'recordsetID' => self::MANUAL_REF,
+				'name'        => 'Manual entries',
+				'coverage'    => 'Hand-entered occurrences and rows predating record sets.',
+			)
+		);
+		// 0.24.2: the key is returned only when the row exists. Returning it
+		// after a failed insert handed callers a record-set pointer to nothing.
+		return false !== $ok ? self::MANUAL_REF : false;
 	}
 
 	/**
@@ -198,6 +214,12 @@ class Record_Sets_Table {
 		$gedcoms = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT gedcom FROM %i WHERE recordsetID IS NULL OR recordsetID = ''", $occurrences ) );
 		foreach ( $gedcoms as $gedcom ) {
 			$ref = self::ensure_manual( $gedcom );
+			if ( false === $ref ) {
+				// No manual set could be created for this dataset: leave its
+				// rows unfiled for the next install() pass rather than stamping
+				// them with an empty key (0.24.3).
+				continue;
+			}
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time backfill; identifier bound via %i.
 			$wpdb->query( $wpdb->prepare( "UPDATE %i SET recordsetID = %s WHERE gedcom = %s AND ( recordsetID IS NULL OR recordsetID = '' )", $occurrences, $ref, $gedcom ) );
 			self::refresh_row_count( $gedcom, $ref );

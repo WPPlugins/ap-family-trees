@@ -883,6 +883,9 @@ class APFT_Admin {
             // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized via sanitize_hex_colour().
             $appearance['dateColor'] = ( self::sanitize_hex_colour( wp_unslash( $_POST['apft_app_date_col'] ?? '' ) ) ?: '#6B6E6C' );
             // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized via sanitize_hex_colour().
+            $apft_compact = sanitize_key( wp_unslash( $_POST['apft_app_compact'] ?? '' ) );
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $appearance['compact'] = ( in_array( $apft_compact, array('compact', 'ultra'), true ) ? $apft_compact : 'comfortable' );
         }
         return $appearance;
     }

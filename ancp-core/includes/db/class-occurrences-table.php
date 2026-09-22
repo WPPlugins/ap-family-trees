@@ -69,15 +69,29 @@ class Occurrences_Table {
 	 *     @type int    $year_to       Maximum event year (eventdatetr).
 	 *     @type bool   $unlinked_only Only occurrences with no person link.
 	 *     @type bool   $include_private Include private rows (default false).
+	 *     @type int    $public_before_year The public-visibility rule, applied
+	 *                                 to the whole population so listings,
+	 *                                 totals and aggregations agree (0.24.2):
+	 *                                 a row is visible only when (a) it is
+	 *                                 unlinked, or linked to a person row that
+	 *                                 EXISTS and is NOT living (a missing
+	 *                                 person fails closed); and (b) its event
+	 *                                 year - else its record year - is at or
+	 *                                 before this year, or it is undated AND
+	 *                                 linked to such a person. Undated,
+	 *                                 unlinked rows are never visible. A value
+	 *                                 <= 0 makes nothing visible.
 	 * }
 	 * @param  string $sql    Query under construction, appended by reference.
 	 * @param  array  $params prepare() parameters, appended by reference in
 	 *                        placeholder order.
+	 * @param  string $gedcom Tree identifier (bound as a value by the
+	 *                        public-visibility subquery).
 	 * @return void Every filter column exists only on the occurrences table,
 	 *              so the same clauses are unambiguous inside the joined
 	 *              county query too.
 	 */
-	private static function append_filters( $args, &$sql, &$params ) {
+	private static function append_filters( $args, &$sql, &$params, $gedcom = '' ) {
 		global $wpdb;
 
 		if ( ! empty( $args['search'] ) ) {
@@ -141,6 +155,27 @@ class Occurrences_Table {
 		if ( empty( $args['include_private'] ) ) {
 			$sql .= ' AND private = 0';
 		}
+		if ( isset( $args['public_before_year'] ) ) {
+			$year = (int) $args['public_before_year'];
+			if ( $year <= 0 ) {
+				$sql .= ' AND 1 = 0';
+				return;
+			}
+			// (a) The living veto. The subquery is NOT correlated (the dataset
+			// key is bound as a value), so it needs no outer-table qualifier
+			// and reads the same whether the caller aliased the table or not.
+			$sql     .= " AND ( personID IS NULL OR personID = '' OR personID IN ( SELECT personID FROM %i WHERE gedcom = %s AND living = 0 ) )";
+			$params[] = Tables::people();
+			$params[] = (string) $gedcom;
+			// (b) The date rule: event year first, record year when the event is
+			// undated, and an undated row only when it carries a person link
+			// (which clause (a) has already vetted).
+			$sql     .= " AND ( ( eventdatetr IS NOT NULL AND eventdatetr <> '0000-00-00' AND eventdatetr <= %s )
+				OR ( ( eventdatetr IS NULL OR eventdatetr = '0000-00-00' ) AND recorddatetr IS NOT NULL AND recorddatetr <> '0000-00-00' AND recorddatetr <= %s )
+				OR ( ( eventdatetr IS NULL OR eventdatetr = '0000-00-00' ) AND ( recorddatetr IS NULL OR recorddatetr = '0000-00-00' ) AND personID IS NOT NULL AND personID <> '' ) )";
+			$params[] = sprintf( '%04d-12-31', $year );
+			$params[] = sprintf( '%04d-12-31', $year );
+		}
 	}
 
 	/**
@@ -192,7 +227,7 @@ class Occurrences_Table {
 		// (a whitelist, never user input).
 		$sql    = 'SELECT * FROM %i WHERE gedcom = %s';
 		$params = array( self::table(), $gedcom );
-		self::append_filters( $args, $sql, $params );
+		self::append_filters( $args, $sql, $params, $gedcom );
 
 		if ( 'eventdate' === $key ) {
 			$sql .= $desc ? ' ORDER BY eventdatetr DESC, id DESC' : ' ORDER BY eventdatetr ASC, id ASC';
@@ -230,7 +265,7 @@ class Occurrences_Table {
 
 		$sql    = 'SELECT COUNT(*) FROM %i WHERE gedcom = %s';
 		$params = array( self::table(), $gedcom );
-		self::append_filters( $args, $sql, $params );
+		self::append_filters( $args, $sql, $params, $gedcom );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
 		return (int) $wpdb->get_var( $wpdb->prepare( $sql, $params ) );
@@ -266,7 +301,7 @@ class Occurrences_Table {
 			FROM %i
 			WHERE gedcom = %s";
 		$params = array( self::table(), $gedcom );
-		self::append_filters( $args, $sql, $params );
+		self::append_filters( $args, $sql, $params, $gedcom );
 		$sql     .= " GROUP BY COALESCE( NULLIF( placeID, '' ), CONCAT( '~raw~', COALESCE( place_recorded, '' ) ) )
 			ORDER BY total DESC
 			LIMIT %d";
@@ -300,7 +335,7 @@ class Occurrences_Table {
 			FROM %i
 			WHERE gedcom = %s';
 		$params = array( $span, $span, self::table(), $gedcom );
-		self::append_filters( $args, $sql, $params );
+		self::append_filters( $args, $sql, $params, $gedcom );
 		$sql .= ' GROUP BY period_start ORDER BY period_start IS NULL, period_start ASC';
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
@@ -335,7 +370,7 @@ class Occurrences_Table {
 			FROM %i
 			WHERE gedcom = %s";
 		$params = array( $span, $span, self::table(), $gedcom );
-		self::append_filters( $args, $sql, $params );
+		self::append_filters( $args, $sql, $params, $gedcom );
 		$sql     .= " GROUP BY COALESCE( NULLIF( placeID, '' ), CONCAT( '~raw~', COALESCE( place_recorded, '' ) ) ),
 				period_start
 			ORDER BY total DESC
@@ -373,7 +408,7 @@ class Occurrences_Table {
 				AND pl.chapman IS NOT NULL AND pl.chapman <> ''
 				AND o.gedcom = %s";
 		$params = array( self::table(), Tables::places(), $gedcom );
-		self::append_filters( $args, $sql, $params );
+		self::append_filters( $args, $sql, $params, $gedcom );
 		$sql .= ' GROUP BY pl.chapman ORDER BY total DESC';
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
@@ -410,7 +445,7 @@ class Occurrences_Table {
 			FROM %i
 			WHERE gedcom = %s";
 		$params = array( self::table(), $gedcom );
-		self::append_filters( $args, $sql, $params );
+		self::append_filters( $args, $sql, $params, $gedcom );
 		$sql     .= " GROUP BY COALESCE( household_ref, '' )
 			ORDER BY CAST( COALESCE( household_ref, '' ) AS UNSIGNED ) ASC, household_ref ASC
 			LIMIT %d";
@@ -457,7 +492,7 @@ class Occurrences_Table {
 			FROM %i
 			WHERE gedcom = %s";
 		$params = array( self::table(), $gedcom );
-		self::append_filters( $args, $sql, $params );
+		self::append_filters( $args, $sql, $params, $gedcom );
 		$sql     .= " GROUP BY COALESCE( NULLIF( name_group, '' ), CONCAT( '~s~', COALESCE( NULLIF( surname_recorded, '' ), COALESCE( name_std, '' ) ) ) )
 			ORDER BY total DESC
 			LIMIT %d";
@@ -506,11 +541,19 @@ class Occurrences_Table {
 	 * @param  string $gedcom Tree identifier.
 	 * @return string[]
 	 */
-	public static function record_types( $gedcom ) {
+	public static function record_types( $gedcom, $args = array() ) {
 		global $wpdb;
-		$table = self::table();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- own table; identifier bound via %i.
-		return $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT recordtype FROM %i WHERE gedcom = %s AND recordtype IS NOT NULL AND recordtype <> '' ORDER BY recordtype ASC", $table, $gedcom ) );
+		$sql    = "SELECT DISTINCT recordtype FROM %i WHERE gedcom = %s AND recordtype IS NOT NULL AND recordtype <> ''";
+		$params = array( self::table(), $gedcom );
+		// Filters are applied only when asked for, so the unfiltered call keeps
+		// returning every type in the dataset (private rows included) as it
+		// always has; a public caller passes the same args as its listings.
+		if ( ! empty( $args ) ) {
+			self::append_filters( $args, $sql, $params, $gedcom );
+		}
+		$sql .= ' ORDER BY recordtype ASC';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the whole query is ONE prepare(): identifier via %i, every value placeholder-bound. NotPrepared is a false positive on a variable first argument.
+		return $wpdb->get_col( $wpdb->prepare( $sql, $params ) );
 	}
 
 	/**

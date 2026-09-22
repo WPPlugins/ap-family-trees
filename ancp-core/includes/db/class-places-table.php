@@ -149,6 +149,17 @@ class Places_Table {
 			$url                        = esc_url_raw( trim( (string) $data['external_map_url'] ) );
 			$update['external_map_url'] = ( '' === $url ) ? null : $url;
 		}
+		// 0.24.3: the county code and country reachable here too (the same
+		// normalisation as set_chapman()), so an archive restore can put back
+		// every field an archive carries through one call.
+		if ( array_key_exists( 'chapman', $data ) ) {
+			$code              = strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', (string) $data['chapman'] ), 0, 10 ) );
+			$update['chapman'] = ( '' === $code ) ? null : $code;
+		}
+		if ( array_key_exists( 'country', $data ) ) {
+			$country           = strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', (string) $data['country'] ), 0, 3 ) );
+			$update['country'] = ( '' === $country ) ? null : $country;
+		}
 		if ( empty( $update ) ) {
 			return 0;
 		}
@@ -192,6 +203,36 @@ class Places_Table {
 		return $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE gedcom = %s AND place_type = %s ORDER BY place ASC', self::table(), $gedcom, sanitize_key( $place_type ) ) );
 	}
 
+	public static function insert_node( $gedcom, $place_string, $parent_id = 0, $place_type = '' ) {
+		global $wpdb;
+		$place_string = trim( (string) $place_string );
+		if ( '' === $place_string ) {
+			return 0;
+		}
+		$row = array(
+			'gedcom'             => $gedcom,
+			'place'              => $place_string,
+			'parent_id'          => $parent_id > 0 ? absint( $parent_id ) : null,
+			'created_by_user_id' => get_current_user_id(),
+			'created_at'         => Tables::now(),
+			'updated_at'         => Tables::now(),
+		);
+		if ( '' !== $place_type ) {
+			$row['place_type'] = substr( sanitize_key( $place_type ), 0, 30 );
+		}
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- own table.
+		return $wpdb->insert( self::table(), $row ) ? (int) $wpdb->insert_id : 0;
+	}
+
+	/**
+	 * Find a place row by its exact recorded string, or create it. The
+	 * de-duplicating lookup imports rely on; hierarchy nodes with recurring
+	 * labels use insert_node() instead.
+	 *
+	 * @param  string $gedcom       Tree identifier.
+	 * @param  string $place_string Place exactly as recorded.
+	 * @return int Row id.
+	 */
 	public static function get_or_insert( $gedcom, $place_string ) {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
