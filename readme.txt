@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -209,6 +209,16 @@ Terms of service: https://ancestorpress.com/terms/
 Privacy policy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
+
+= 1.5.1 =
+* Privacy: on a free site, the support assistant no longer offers to raise a support ticket. It previously did, and creating one sent the chat transcript, the diagnostic snapshot, the contact email address you entered and your WordPress first and last name - which the support service then declined, because free-plugin support is handled on the WordPress.org forum. Nothing ticket-only now leaves a free site.
+* Privacy: a reply that carries no ticket number is no longer shown as a created ticket. The assistant shows the service's own message instead, and stops offering tickets on that page.
+* Security: the chat history is now sent to the support service as separate form fields and sanitised as each one is read, rather than being decoded from a single combined value.
+* Security: requests to the support service are now checked against private, loopback and link-local addresses and non-standard ports, with redirects checked the same way.
+* Security: each support-assistant request now proves its security token and your permission as two separate checks, each reporting its own failure.
+* Changed: the assistant's privacy notice and ticket form now state that the contact email address and your WordPress first and last name are sent with a ticket. Both were always sent; only the wording was incomplete. The readme already said so.
+* Changed: the assistant can now answer from your own AI provider without any support service account or licence - answering locally and using the support service are independent.
+* No change to family tree data, charts, GEDCOM import or export.
 
 = 1.5.0 =
 * Ancestor charts now stay compact at any depth. Previously the Ancestor Vertical, Ancestor Horizontal (pedigree) and Hourglass charts reserved space for every theoretical ancestor at each generation, so a deep tree with gaps (e.g. 10-12 generations) spread out into large empty areas with very long connecting lines. They now pack only the ancestors that actually exist, so deep trees stay readable. Complete trees are unchanged.
