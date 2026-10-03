@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,7 +106,7 @@ This plugin bundles the following open-source libraries. All are GPL-compatible.
 * [php-gedcom](https://github.com/mrkrstphr/php-gedcom) by Kristopher Wilson - MIT licence. Used for parsing GEDCOM files on import.
 * [Panzoom](https://github.com/anvaka/panzoom) by Andrei Kashcha - MIT licence. Used for interactive pan and zoom on family tree charts.
 * [Select2](https://select2.org/) by Kevin Brown, Igor Vaynberg, and contributors - MIT licence. Used for searchable dropdowns in the admin interface.
-* [Freemius WordPress SDK](https://github.com/Freemius/wordpress-sdk) by Freemius - MIT licence. Used for licence management on Pro and Pro Plus plans.
+* [Freemius WordPress SDK](https://github.com/Freemius/wordpress-sdk) by Freemius - GPLv3. Used for licence management on Pro and Pro Plus plans.
 
 = Privacy and data =
 
@@ -191,24 +191,33 @@ Your family history data is never sent to Freemius. No person, family, event, so
 Terms of service: https://freemius.com/terms/
 Privacy policy: https://freemius.com/privacy/
 
-= 2. AncestorPress Support Service (optional support assistant) =
+= 2. AncestorPress Support Service =
 
-The Help button on AP Family Trees admin screens opens an optional support assistant provided by the AncestorPress Support Service at bwtlsupport.com, operated by Black and White Trading Ltd. Nothing is sent until you open the assistant and accept the privacy notice shown inside it. Passwords, API keys and your family history data are never collected.
+Purpose: the optional Help assistant, the AncestorPress Support Copilot, answers questions about using the plugin. Where an AI provider is connected in WordPress (Settings > Connectors), that provider answers first, at your own cost, and the [AncestorPress Support Service](https://bwtlsupport.com/), provided by Black and White Trading Ltd, supplies the matching documentation; if that provider cannot answer and the site is connected to the service, the assistant automatically falls back to the service. Where none is connected, the service answers a few questions a month itself, free. The assistant is read-only.
 
-Who answers your question. AP Family Trees has no AI service of its own, so every question is answered by the AncestorPress Support Service, using documentation matched to your installed plugin version.
+When: nothing is sent until an administrator opens the assistant and accepts its privacy notice. The acceptance is recorded with who gave it and when, and can be withdrawn on the Support screen.
 
-Identifying data. Every request carries your site address, and where available the Freemius licence installation identifier for this site. These are used to authorise the request and to apply the fair-use limit described below. On the free tier a value derived from your site address is stored against a monthly counter for that limit, and kept for the current and previous month only.
+Answered by your own AI provider: your question and chat history go only to that provider. The service is asked only for documentation, and receives the site address, the plugin and its version, the admin screen, and any Freemius installation ID or support token - never your question.
 
-Operational metadata. Each request also carries this plugin's version and those of installed sibling AncestorPress plugins, the identifier of the admin screen you are on, your support tier, the question category, and counts and response timings. It also carries a short whitelist of non-sensitive settings and totals: how many trees, people, families and charts exist on the site, whether a profile page has been set, and your thumbnail, privacy-default and living-person cutoff settings. These are totals and configuration labels only. No person, family, event, source or media record is included, and no tree name or tree identifier is included - a tree is normally named for a family, so its name is itself personal data. This metadata is retained only as aggregated operational statistics, in a non-identifying day, plugin and counter format. It is not retained as a per-site behavioural event log.
+Answered by the service (no AI provider connected, or your AI provider's answer failed - in either case only when the site is connected through the Freemius opt-in or a support token on the Support screen): the question and up to 20 recent chat messages; the site address and any Freemius installation ID or support token, to authorise the request; this plugin's version, the versions of other active plugins whose folders begin "ap-" or "ancp-", the admin screen, and how many trees, people, families and charts exist, whether a profile page is set, and your thumbnail, privacy-default and living-person cutoff settings - never their contents. Your family history data is never sent: no person, family, event, source or media record leaves your site, and neither does the name of any tree. The free plan answers a limited number of questions a month.
 
-Question content. This is the question you type and the chat history sent so the assistant can follow the conversation. It is transmitted in order to answer the request, processed transiently, and not retained after the response is returned. Because you control what you type, a question could contain information you consider personal - please avoid including anything sensitive, and in particular avoid pasting details of living relatives.
+Tickets: with a licence or support token, only when you open the ticket form and click "Create ticket" does the plugin also send the conversation, the details above, the question category, the contact email you enter (pre-filled with your WordPress account email) and the first and last name from your WordPress profile; these are kept as a support ticket. On the free plan no ticket form is offered, so none of this is sent, and help from a person is on the WordPress.org support forum.
 
-Escalation payload. Only if you open the ticket form in the assistant ("Send to support" or "Still need to raise a ticket?") and click "Create ticket" does the plugin send the conversation (up to its 20 most recent messages), the identifying data and operational metadata above, the question category, the contact email address you enter (pre-filled with your WordPress account email) and the first and last name from your WordPress user profile. These are retained so that a support agent can answer you. Nothing is retained from an ordinary question that you do not escalate.
+Retention: questions are not stored, and the conversation stays in your browser until you leave the page. Authorisation checks are cached for up to 12 hours; rate-limit and free-plan counters are kept against a hash of your host name (monthly counts for about 40 days); daily usage counters with no site identifier are kept for up to 180 days. Please do not paste details of living people into a question.
 
-Terms of service: https://ancestorpress.com/terms/
-Privacy policy: https://ancestorpress.com/privacy-policy/
+Terms: https://ancestorpress.com/terms/
+Privacy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
+
+= 1.6.0 =
+* Fixed: importing a GEDCOM failed with "Sorry, you are not allowed to upload this file type" on servers running newer versions of PHP, whose file-type check labels GEDCOM files differently. GEDCOM files are now recognised by their contents.
+* Fixed: names in a GEDCOM written as "Given /Surname/" with no separate given-name and surname lines - the way Family Tree Maker and several other programs export them - now import with the surname in the Surname field, instead of the whole name in First/given names and an empty surname index. Names recorded surname first, such as "/Kovacs/ Janos", keep their given names. To correct a tree imported before this release, delete it and import the file again.
+* Fixed: GEDCOM export left out every person marked private - all of them on a site where new imports are set to private. Private people are now included, marked as private in the file.
+* Fixed: people who share a surname now always list in the same order, so paged people lists no longer skip or repeat anyone.
+* New: where an AI provider is connected in WordPress (Settings > Connectors), the Help assistant now answers on that provider, at your own cost, with the AncestorPress Support Service supplying the matching documentation. Previously every answer came from the service.
+* Changed: the Help assistant's privacy notice now states that if your own AI provider cannot answer and the site is connected to the support service, the question and recent chat history go to the service. The readme's External services section describes what is sent in each case.
+* Changed: the Freemius SDK is credited as GPLv3 in the readme (it was listed as MIT).
 
 = 1.5.1 =
 * Privacy: on a free site, the support assistant no longer offers to raise a support ticket. It previously did, and creating one sent the chat transcript, the diagnostic snapshot, the contact email address you entered and your WordPress first and last name - which the support service then declined, because free-plugin support is handled on the WordPress.org forum. Nothing ticket-only now leaves a free site.
@@ -289,6 +298,9 @@ Privacy policy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+GEDCOM import works again on newer PHP, Family Tree Maker surnames import correctly, and GEDCOM export no longer leaves out people marked private. Recommended for all users.
 
 = 1.5.0 =
 The ancestor charts (pedigree, ancestor vertical and horizontal, hourglass) now stay compact at any depth instead of spreading deep trees into large empty areas, and there is a new per-chart density setting. Descendant charts and complete trees are unchanged.

@@ -11,7 +11,7 @@
  * Plugin Name:       AP Family Trees
  * Plugin URI:        https://ancestorpress.com/ap-family-trees-wordpress-plugin/
  * Description:       Display beautiful, interactive family trees on your WordPress site. Import a GEDCOM file and embed your tree anywhere with a simple shortcode.
- * Version:           1.5.1
+ * Version:           1.6.0
  * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            AncestorPress
@@ -30,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APFT_VERSION', '1.5.1' );
+define( 'APFT_VERSION', '1.6.0' );
 /**
  * Plugin directory path and URL constants.
  */

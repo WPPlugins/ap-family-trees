@@ -1145,7 +1145,9 @@ class APFT_Admin {
             },
         );
         add_filter( 'upload_dir', $apft_dir_filter );
-        $uploaded = wp_handle_upload( $_FILES['gedcom_file'], $upload_overrides );
+        // Core helper, not bare wp_handle_upload(): it accepts a GEDCOM on its
+        // content where newer PHP's fileinfo reads it as a type WordPress refuses.
+        $uploaded = \AncestorPress\Core\Gedcom_Upload::handle_upload( $_FILES['gedcom_file'], $upload_overrides );
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wp_handle_upload handles sanitisation internally.
         remove_filter( 'upload_dir', $apft_dir_filter );
         if ( isset( $uploaded['error'] ) || !isset( $uploaded['file'] ) ) {
