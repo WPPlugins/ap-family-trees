@@ -2101,7 +2101,13 @@ class APFT_Public {
             ), JSON_HEX_TAG | JSON_HEX_AMP );
             $apft_svg_id = 'apft-svg-' . $rand;
             if ( false !== $apft_chart_json ) {
-                wp_add_inline_script( $this->plugin_name . '-svg-chart', 'window.apftChartQueue=window.apftChartQueue||[];window.apftChartQueue.push({"id":' . wp_json_encode( $apft_svg_id ) . ',"type":' . wp_json_encode( ( 41 === $chart_type ? 'horizontal' : 'descendant' ) ) . ',"data":' . $apft_chart_json . '});', 'before' );
+                // Emit the chart data as a direct inline script in the shortcode
+                // output so it is always present in the page, regardless of theme/
+                // builder script-print timing. wp_add_inline_script() is silently
+                // dropped if the target handle is already printed when the shortcode
+                // runs (some block builders / late-rendering themes), which left the
+                // chart stuck on "Building chart..." with no data. (1.6.2)
+                wp_print_inline_script_tag( 'window.apftChartQueue=window.apftChartQueue||[];window.apftChartQueue.push({"id":' . wp_json_encode( $apft_svg_id ) . ',"type":' . wp_json_encode( ( 41 === $chart_type ? 'horizontal' : 'descendant' ) ) . ',"data":' . $apft_chart_json . '});' );
             }
             ?>
 						<div class="apft-svg-chart" id="<?php 
@@ -2173,7 +2179,8 @@ class APFT_Public {
 						</div>
 							<?php 
             } elseif ( false !== $apft_ped_json ) {
-                wp_add_inline_script( $this->plugin_name . '-svg-chart', 'window.apftChartQueue=window.apftChartQueue||[];window.apftChartQueue.push({"id":' . wp_json_encode( $apft_ped_id ) . ',"type":' . wp_json_encode( ( 42 === $chart_type ? 'ancestor-horizontal' : (( 21 === $chart_type ? 'ancestor-vertical' : 'pedigree' )) ) ) . ',"data":' . $apft_ped_json . '});', 'before' );
+                // Direct inline script (see note above) - always present in the page. (1.6.2)
+                wp_print_inline_script_tag( 'window.apftChartQueue=window.apftChartQueue||[];window.apftChartQueue.push({"id":' . wp_json_encode( $apft_ped_id ) . ',"type":' . wp_json_encode( ( 42 === $chart_type ? 'ancestor-horizontal' : (( 21 === $chart_type ? 'ancestor-vertical' : 'pedigree' )) ) ) . ',"data":' . $apft_ped_json . '});' );
                 ?>
 						<div class="apft-svg-chart" id="<?php 
                 echo esc_attr( $apft_ped_id );
@@ -2242,7 +2249,8 @@ class APFT_Public {
             ), JSON_HEX_TAG | JSON_HEX_AMP );
             $hg_id = 'apft-hg-' . $rand;
             if ( false !== $hg_json ) {
-                wp_add_inline_script( $this->plugin_name . '-svg-chart', 'window.apftChartQueue=window.apftChartQueue||[];window.apftChartQueue.push({"id":' . wp_json_encode( $hg_id ) . ',"type":"hourglass","data":' . $hg_json . '});', 'before' );
+                // Direct inline script (see note above) - always present in the page. (1.6.2)
+                wp_print_inline_script_tag( 'window.apftChartQueue=window.apftChartQueue||[];window.apftChartQueue.push({"id":' . wp_json_encode( $hg_id ) . ',"type":"hourglass","data":' . $hg_json . '});' );
             }
             ?>
 						<div class="apft-svg-chart" id="<?php 

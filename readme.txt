@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,10 @@ Privacy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
 
+= 1.6.2 =
+* Fixed: on some themes and block builders, charts on the public page could stay stuck on "Building chart..." and never render, even though they displayed correctly in the admin preview. The chart's data is now written directly into the page, so it can no longer be lost to script-loading order.
+* Added: if a chart still cannot be displayed, it now shows a short explanation (and a caching/optimisation hint) after a few seconds instead of waiting indefinitely.
+
 = 1.6.1 =
 * Updated Freemius SDK to the latest version.
 * Changed: the plugin menu now shows a Support link instead of the Contact Us form. Pro customers are taken to the AncestorPress support desk; free users are taken to the plugin's WordPress.org support forum.
@@ -302,6 +306,9 @@ Privacy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.6.2 =
+Fixes public charts that could stay stuck on Building chart on some themes and page builders, and adds a clear message if a chart still cannot be displayed. Recommended for all users.
 
 = 1.6.1 =
 Updates the bundled Freemius SDK and adds a Support link to the plugin menu. Recommended for all users.

@@ -689,4 +689,20 @@
 	} else {
 		window.setTimeout( function () { window.APFT.processChartQueue( true ); }, 0 );
 	}
+
+	// Safety net: if any chart is still showing the loading placeholder several
+	// seconds after load - e.g. its data never reached the page, or the data
+	// built an empty tree - replace the placeholder with a short diagnostic
+	// message instead of spinning on "Building chart..." forever.
+	function flagStuckCharts() {
+		var nodes = document.querySelectorAll( '.apft-svg-chart' );
+		for ( var i = 0; i < nodes.length; i++ ) {
+			if ( nodes[ i ].querySelector( 'svg' ) ) { continue; } // rendered OK
+			var loading = nodes[ i ].querySelector( '.apft-svg-loading' );
+			if ( ! loading ) { continue; }
+			loading.textContent = ( window.apftChartStrings && window.apftChartStrings.failed ) ||
+				'This chart could not be displayed. If your site uses a caching or performance plugin, exclude apft-svg-chart.js and panzoom.min.js from JavaScript optimisation / defer, then clear the cache.';
+		}
+	}
+	window.setTimeout( flagStuckCharts, 8000 );
 } )();
