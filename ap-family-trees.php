@@ -11,7 +11,7 @@
  * Plugin Name:       AP Family Trees
  * Plugin URI:        https://ancestorpress.com/ap-family-trees-wordpress-plugin/
  * Description:       Display beautiful, interactive family trees on your WordPress site. Import a GEDCOM file and embed your tree anywhere with a simple shortcode.
- * Version:           1.6.0
+ * Version:           1.6.1
  * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            AncestorPress
@@ -30,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APFT_VERSION', '1.6.0' );
+define( 'APFT_VERSION', '1.6.1' );
 /**
  * Plugin directory path and URL constants.
  */
@@ -71,7 +71,8 @@ if ( function_exists( 'apft_fs' ) ) {
                     'menu'             => array(
                         'slug'           => 'apft',
                         'override_exact' => true,
-                        'support'        => false,
+                        'support'        => true,
+                        'contact'        => false,
                     ),
                     'is_live'          => true,
                 ) );
@@ -80,6 +81,13 @@ if ( function_exists( 'apft_fs' ) ) {
         }
 
         apft_fs();
+        // The SDK hardcodes the Support Forum link to WordPress.org and
+        // never reads the plan's support fields, so route it here.
+        apft_fs()->add_filter( 'support_forum_url', function ( $url ) {
+            // Paying customers get the support desk; everyone else gets
+            // the WordPress.org forum URL this filter is handed by default.
+            return ( apft_fs()->is_paying() ? 'https://bwtlsupport.com/ancestorpress-family-trees/' : $url );
+        } );
         do_action( 'apft_fs_loaded' );
     }
     // Keep Freemius screens within the plugin settings page.

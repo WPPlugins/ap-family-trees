@@ -4,7 +4,7 @@ Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,10 @@ Privacy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
 
+= 1.6.1 =
+* Updated Freemius SDK to the latest version.
+* Changed: the plugin menu now shows a Support link instead of the Contact Us form. Pro customers are taken to the AncestorPress support desk; free users are taken to the plugin's WordPress.org support forum.
+
 = 1.6.0 =
 * Fixed: importing a GEDCOM failed with "Sorry, you are not allowed to upload this file type" on servers running newer versions of PHP, whose file-type check labels GEDCOM files differently. GEDCOM files are now recognised by their contents.
 * Fixed: names in a GEDCOM written as "Given /Surname/" with no separate given-name and surname lines - the way Family Tree Maker and several other programs export them - now import with the surname in the Surname field, instead of the whole name in First/given names and an empty surname index. Names recorded surname first, such as "/Kovacs/ Janos", keep their given names. To correct a tree imported before this release, delete it and import the file again.
@@ -298,6 +302,9 @@ Privacy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Updates the bundled Freemius SDK and adds a Support link to the plugin menu. Recommended for all users.
 
 = 1.6.0 =
 GEDCOM import works again on newer PHP, Family Tree Maker surnames import correctly, and GEDCOM export no longer leaves out people marked private. Recommended for all users.
