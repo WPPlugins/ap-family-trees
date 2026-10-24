@@ -1,10 +1,10 @@
 === AP Family Trees ===
 Contributors: ancestorpress
-Tags: family tree, genealogy, GEDCOM, ancestors, pedigree chart
+Tags: genealogy, family history, family tree, GEDCOM, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -209,6 +209,9 @@ Terms: https://ancestorpress.com/terms/
 Privacy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
+
+= 1.6.3 =
+* Housekeeping: tidied the notes bundled with the Freemius SDK. No change to how the plugin works.
 
 = 1.6.2 =
 * Fixed: on some themes and block builders, charts on the public page could stay stuck on "Building chart..." and never render, even though they displayed correctly in the admin preview. The chart's data is now written directly into the page, so it can no longer be lost to script-loading order.
