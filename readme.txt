@@ -4,7 +4,7 @@ Tags: genealogy, family history, family tree, GEDCOM, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,9 @@ Privacy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
 
+= 1.6.4 =
+* Fixed: the plugin's Select2 library and other admin scripts/styles were loading on every wp-admin page instead of only AP Family Trees' own screens. This could conflict with other plugins that bundle their own Select2 (for example Advanced Custom Fields, whose field editor stopped responding). These assets now load only on AP Family Trees pages.
+
 = 1.6.3 =
 * Housekeeping: tidied the notes bundled with the Freemius SDK. No change to how the plugin works.
 
@@ -309,6 +312,9 @@ Privacy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.6.4 =
+Fixes a conflict where the plugin loaded its Select2 library on all wp-admin pages, which could break other plugins that bundle their own Select2 (such as Advanced Custom Fields). Recommended for all users.
 
 = 1.6.2 =
 Fixes public charts that could stay stuck on Building chart on some themes and page builders, and adds a clear message if a chart still cannot be displayed. Recommended for all users.

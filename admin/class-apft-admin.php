@@ -164,7 +164,24 @@ class APFT_Admin {
         echo '</div>';
     }
 
+    /**
+     * Is the current admin screen an AncestorPress page (or the dashboard)?
+     * Plugin admin assets (Select2, admin CSS/JS, media) are gated to these so
+     * they never load on other plugins' admin pages. Loading our Select2 copy
+     * globally clashed with plugins that bundle their own (e.g. Advanced Custom
+     * Fields - "No select2/compat/dropdownCss", breaking its field editor).
+     *
+     * @return bool
+     */
+    private function is_apft_admin_screen() {
+        $screen = get_current_screen();
+        return $screen && ('dashboard' === $screen->id || str_contains( $screen->id, 'apft' ));
+    }
+
     public function enqueue_styles() {
+        if ( !$this->is_apft_admin_screen() ) {
+            return;
+        }
         wp_enqueue_style(
             $this->plugin_name . '-select2',
             APFT_URL . 'admin/css/select2.min.css',
@@ -212,6 +229,9 @@ class APFT_Admin {
      * @return void
      */
     public function enqueue_scripts() {
+        if ( !$this->is_apft_admin_screen() ) {
+            return;
+        }
         wp_enqueue_script(
             $this->plugin_name . '-select2',
             APFT_URL . 'admin/js/select2.min.js',

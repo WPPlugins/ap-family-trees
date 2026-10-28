@@ -11,7 +11,7 @@
  * Plugin Name:       AP Family Trees
  * Plugin URI:        https://ancestorpress.com/ap-family-trees-wordpress-plugin/
  * Description:       Display beautiful, interactive family trees on your WordPress site. Import a GEDCOM file and embed your tree anywhere with a simple shortcode.
- * Version:           1.6.3
+ * Version:           1.6.4
  * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            AncestorPress
@@ -30,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APFT_VERSION', '1.6.3' );
+define( 'APFT_VERSION', '1.6.4' );
 /**
  * Plugin directory path and URL constants.
  */
@@ -142,6 +142,8 @@ if ( !function_exists( 'apft_is_pro_plus' ) ) {
 }
 // Cleanup on uninstall via Freemius hook.
 function apft_fs_uninstall_cleanup() {
+    // The review prompt's first-seen record and this plugin's own stored answers.
+    APFT_Review_Prompt_Boot::uninstall();
     delete_option( 'apft_ft_version' );
     delete_option( 'apft_ft_db_version' );
     delete_option( 'apft_ft_activation_time' );
@@ -185,6 +187,13 @@ register_deactivation_hook( __FILE__, 'apft_ft_deactivate' );
 // newest-wins negotiation; the translated config is queued later, on init.
 require_once APFT_PATH . 'includes/class-apft-support-copilot-boot.php';
 APFT_Support_Copilot_Boot::register();
+// WordPress.org review prompt (the shared BWD module, vendored in
+// includes/review-prompt/), in both editions and identical in each, required here
+// at file scope so it takes part in the module's newest-wins negotiation at
+// plugins_loaded. It asks once the user has had a real success, and every answer
+// is stored, so a dismissed ask never comes back.
+require_once APFT_PATH . 'includes/class-apft-review-prompt-boot.php';
+APFT_Review_Prompt_Boot::register();
 require_once APFT_PATH . 'includes/class-apft.php';
 require_once APFT_PATH . 'includes/class-apft-activator.php';
 require_once APFT_PATH . 'includes/apft-chart-block.php';
