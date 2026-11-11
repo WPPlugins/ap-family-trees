@@ -76,6 +76,9 @@ class Gedcom_Importer {
 	/** @var int Person inserts that failed during the current run (F3 truthful reporting). */
 	private static $people_failed = 0;
 
+	/** @var array personID => true for people flagged hidden by a GensDataPro `_HID Y` custom tag. */
+	private static $hid_map = array();
+
 	/**
 	 * Run the GEDCOM import.
 	 *
@@ -156,6 +159,7 @@ class Gedcom_Importer {
 			self::$media            = 0;
 			self::$media_first      = array();
 			self::$people_failed    = 0;
+			self::$hid_map          = self::scan_gensdatapro_privacy( $file_path );
 			// Source records first so citations always have a target (0.7.0);
 			// media records likewise before the OBJE links that point at them (0.9.0).
 			$result['repositories'] = self::import_repositories( $gedcom_obj->getRepo(), $gedcom_slug );
@@ -469,6 +473,46 @@ class Gedcom_Importer {
 	}
 
 	/**
+	 * Pre-scan the raw GEDCOM for GensDataPro per-person privacy tags.
+	 *
+	 * GensDataPro (and compatible programs) record individual privacy as custom
+	 * tags `1 _HID Y` (person restricted/hidden) and `1 _UNHID Y` (permission to
+	 * publish). These are non-standard, so the bundled php-gedcom parser drops
+	 * them - we read them straight from the file. Only `_HID Y` is returned (it
+	 * forces a person private); `_UNHID` is informational and intentionally not
+	 * acted on, so it never overrides the import-private default or living-person
+	 * detection.
+	 *
+	 * @param  string $file_path Absolute path to the uploaded GEDCOM file.
+	 * @return array             Map of personID (without @) => true for hidden people.
+	 */
+	private static function scan_gensdatapro_privacy( $file_path ) {
+		$map = array();
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- parsing an uploaded GEDCOM file; WP_Filesystem gives no line reader.
+		$fh = @fopen( $file_path, 'r' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.PHP.NoSilencedErrors.Discouraged
+		if ( ! $fh ) {
+			return $map;
+		}
+		$current = '';
+		while ( false !== ( $line = fgets( $fh ) ) ) {
+			$line = trim( $line );
+			if ( '' === $line ) {
+				continue;
+			}
+			if ( '0' === $line[0] ) {
+				// A new level-0 record ends the previous individual's scope.
+				$current = preg_match( '/^0\s+@([^@]+)@\s+INDI\b/', $line, $m ) ? $m[1] : '';
+				continue;
+			}
+			if ( '' !== $current && preg_match( '/^\d+\s+_HID\s+Y\b/i', $line ) ) {
+				$map[ $current ] = true;
+			}
+		}
+		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+		return $map;
+	}
+
+	/**
 	 * Import GEDCOM individuals into apft_people + apft_events + apft_notes.
 	 *
 	 * @since  2.0.0
@@ -683,10 +727,14 @@ class Gedcom_Importer {
 			}
 
 			// Privacy: honour an explicit GEDCOM restriction (RESN confidential or
-			// privacy) and the import-private default. 'locked' is an edit lock,
-			// not a display restriction, so it does not force private here.
+			// privacy), a GensDataPro `_HID Y` hidden flag, and the import-private
+			// default. 'locked' is an edit lock, not a display restriction, so it does
+			// not force private here. GensDataPro `_UNHID Y` is informational only - it
+			// marks "may be published" but does NOT override the import-private default
+			// or living-person detection, so it is intentionally not acted on here.
 			$resn    = strtolower( trim( (string) $indi->getResn() ) );
-			$private = ( $private_default || in_array( $resn, array( 'confidential', 'privacy' ), true ) ) ? 1 : 0;
+			$hid     = ! empty( self::$hid_map[ trim( $personID, '@ ' ) ] );
+			$private = ( $private_default || $hid || in_array( $resn, array( 'confidential', 'privacy' ), true ) ) ? 1 : 0;
 
 			// Insert the person.
 			$person_id = People_Table::insert( array(

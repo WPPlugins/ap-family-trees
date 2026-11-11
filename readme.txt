@@ -4,7 +4,7 @@ Tags: genealogy, family history, family tree, GEDCOM, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,10 @@ Privacy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
 
+= 1.6.5 =
+* Fixed: some GEDCOM files — notably recent Ancestry.com exports — failed to import with "Could not parse the GEDCOM file" because the importer rejected the whole file as soon as it met a single tag it did not recognise. Unrecognised tags are now skipped and the rest of the file imports normally.
+* Added: recognises the GensDataPro privacy tags on import. `_HID` marks a person as private/hidden, the same as a standard GEDCOM "confidential" restriction. (`_UNHID` is treated as "no restriction" and does not override your import-privacy or living-person settings.)
+
 = 1.6.4 =
 * Fixed: the plugin's Select2 library and other admin scripts/styles were loading on every wp-admin page instead of only AP Family Trees' own screens. This could conflict with other plugins that bundle their own Select2 (for example Advanced Custom Fields, whose field editor stopped responding). These assets now load only on AP Family Trees pages.
 
@@ -312,6 +316,9 @@ Privacy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.6.5 =
+Fixes GEDCOM imports that failed with Could not parse the GEDCOM file on some exports, including recent Ancestry.com files, and recognises GensDataPro privacy tags on import. Recommended for all users.
 
 = 1.6.4 =
 Fixes a conflict where the plugin loaded its Select2 library on all wp-admin pages, which could break other plugins that bundle their own Select2 (such as Advanced Custom Fields). Recommended for all users.
