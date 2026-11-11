@@ -4,7 +4,7 @@ Tags: genealogy, family history, family tree, GEDCOM, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.5
+Stable tag: 1.6.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,9 @@ Privacy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
 
+= 1.6.6 =
+* Fixed: some Ancestry.com GEDCOM files still failed to import with "Could not parse the GEDCOM file" after 1.6.5 - an empty source citation (a SOUR entry with no linked source) aborted the whole import. These empty or malformed records are now skipped and the rest of the file imports normally.
+
 = 1.6.5 =
 * Fixed: some GEDCOM files — notably recent Ancestry.com exports — failed to import with "Could not parse the GEDCOM file" because the importer rejected the whole file as soon as it met a single tag it did not recognise. Unrecognised tags are now skipped and the rest of the file imports normally.
 * Added: recognises the GensDataPro privacy tags on import. `_HID` marks a person as private/hidden, the same as a standard GEDCOM "confidential" restriction. (`_UNHID` is treated as "no restriction" and does not override your import-privacy or living-person settings.)
@@ -316,6 +319,9 @@ Privacy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.6.6 =
+Completes the 1.6.5 import fix: an empty source citation in some Ancestry.com GEDCOM files could still abort the import with Could not parse the GEDCOM file. Such records are now skipped. Recommended for all users.
 
 = 1.6.5 =
 Fixes GEDCOM imports that failed with Could not parse the GEDCOM file on some exports, including recent Ancestry.com files, and recognises GensDataPro privacy tags on import. Recommended for all users.

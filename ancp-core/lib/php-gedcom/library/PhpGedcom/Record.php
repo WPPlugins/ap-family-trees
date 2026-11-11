@@ -35,7 +35,9 @@ abstract class Record
             }
 
             if (!is_array($args) || !isset($args[0])) {
-                throw new \Exception('Incorrect arguments to ' . $method); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- third-party library; exception messages are not HTML output.
+                // Malformed/empty record (e.g. an Ancestry "SOUR" citation with no
+                // pointer value) - skip it rather than aborting the whole import.
+                return $this;
             }
 
             if (is_object($args[0])) {
@@ -58,7 +60,10 @@ abstract class Record
             }
 
             if (!is_array($args) || !isset($args[0])) {
-                throw new \Exception('Incorrect arguments to ' . $method); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- third-party library; exception messages are not HTML output.
+                // Malformed/empty record (e.g. an Ancestry "SOUR" citation with no
+                // pointer value, which threw "Incorrect arguments to setSour") - skip
+                // it rather than aborting the whole import.
+                return $this;
             }
 
             if (is_object($args[0])) {
