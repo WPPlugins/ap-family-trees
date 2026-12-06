@@ -94,6 +94,9 @@ class APFT {
         $this->loader->add_action( 'admin_menu', $plugin_admin, 'admin_menu' );
         $this->loader->add_action( 'current_screen', $plugin_admin, 'register_help_tabs' );
         $this->loader->add_action( 'admin_notices', $plugin_admin, 'add_freemius_brand_header' );
+        $this->loader->add_action( 'admin_notices', $plugin_admin, 'maybe_profile_page_notice' );
+        $this->loader->add_action( 'admin_post_apft_create_profile_page', $plugin_admin, 'handle_create_profile_page' );
+        $this->loader->add_action( 'admin_post_apft_dismiss_profile_notice', $plugin_admin, 'handle_dismiss_profile_notice' );
         $this->loader->add_action( 'wp_dashboard_setup', $plugin_admin, 'register_dashboard_widget' );
         $this->loader->add_action( 'wp_ajax_apft_import', $plugin_admin, 'apft_import' );
         // Basic GEDCOM export is a free core service (the user's own factual data

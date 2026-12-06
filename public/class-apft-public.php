@@ -166,7 +166,7 @@ class APFT_Public {
      *
      * @return int Page ID, or 0 if no profile page can be found.
      */
-    private static function resolve_profile_page_id() {
+    public static function resolve_profile_page_id() {
         static $apft_cached_id = -1;
         if ( -1 !== $apft_cached_id ) {
             return $apft_cached_id;

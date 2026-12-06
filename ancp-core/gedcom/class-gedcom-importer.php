@@ -76,6 +76,36 @@ class Gedcom_Importer {
 	/** @var int Person inserts that failed during the current run (F3 truthful reporting). */
 	private static $people_failed = 0;
 
+	/**
+	 * Per-import media-file index: lowercase basename => absolute path of a
+	 * file found in the uploaded archive's media folder. Empty unless the
+	 * import came from a zip/GEDZIP archive. When set, each GEDCOM media
+	 * reference is matched against it and the file is sideloaded into the WP
+	 * Media Library so photos display without manual re-linking (0.25.0).
+	 *
+	 * @since 0.25.0
+	 * @var array
+	 */
+	private static $media_index = array();
+
+	/**
+	 * Per-import count of media references resolved to a real WP attachment
+	 * from the uploaded archive (for the result array).
+	 *
+	 * @since 0.25.0
+	 * @var int
+	 */
+	private static $media_resolved = 0;
+
+	/**
+	 * Per-import cache: lowercase basename => attachment ID already sideloaded,
+	 * so repeated GEDCOM references to the same photo reuse one attachment.
+	 *
+	 * @since 0.25.0
+	 * @var array
+	 */
+	private static $media_sideloaded = array();
+
 	/** @var array personID => true for people flagged hidden by a GensDataPro `_HID Y` custom tag. */
 	private static $hid_map = array();
 
@@ -89,7 +119,7 @@ class Gedcom_Importer {
 	 * @param  string $original_filename Original uploaded file name, for display/record.
 	 * @return array { errors, people, families, gedcom }
 	 */
-	public static function run( $file_path, $tree_name, $gedcom_slug = '', $original_filename = '' ) {
+	public static function run( $file_path, $tree_name, $gedcom_slug = '', $original_filename = '', $media_base_dir = '' ) {
 		$result = array(
 			'errors'   => array(),
 			'people'   => 0,
@@ -158,6 +188,15 @@ class Gedcom_Importer {
 			self::$inline_media_seq = 1;
 			self::$media            = 0;
 			self::$media_first      = array();
+			self::$media_resolved   = 0;
+			self::$media_sideloaded = array();
+			// When the import came from a zip/GEDZIP archive, index its files by
+			// basename so each GEDCOM media reference can be matched and the
+			// photo sideloaded into the Media Library (0.25.0). Empty for a
+			// plain .ged upload, in which case media stays as external_url.
+			self::$media_index      = ( '' !== (string) $media_base_dir && class_exists( __NAMESPACE__ . '\\Gedcom_Zip' ) )
+				? Gedcom_Zip::index_files( $media_base_dir )
+				: array();
 			self::$people_failed    = 0;
 			self::$hid_map          = self::scan_gensdatapro_privacy( $file_path );
 			// Source records first so citations always have a target (0.7.0);
@@ -170,6 +209,7 @@ class Gedcom_Importer {
 			$result['families']     = self::import_families( $gedcom_obj->getFam(), $gedcom_slug );
 			$result['citations']    = self::$citations;
 			$result['media']        = self::$media;
+			$result['media_resolved'] = self::$media_resolved;
 		} catch ( \Throwable $e ) {
 			// PHP 7+ Throwable catches both Exception and Error (including TypeError, Error).
 			$result['errors'][] = sprintf(
@@ -366,13 +406,20 @@ class Gedcom_Importer {
 				}
 				$file  = (string) $obje->getFile();
 				$type  = strtolower( trim( (string) $obje->getType() ) );
-				$row_id = Media::insert_media( array(
+				$insert = array(
 					'gedcom'       => $gedcom,
 					'mediaID'      => $mediaID,
 					'mediatype'    => '' !== $type ? sanitize_key( $type ) : self::mediatype_from_file( $file ),
 					'external_url' => esc_url_raw( $file ),
 					'description'  => sanitize_text_field( (string) $obje->getTitl() ),
-				) );
+				);
+				// If the import carried a media folder (zip/GEDZIP), pull the
+				// referenced file into the Media Library and link it (0.25.0).
+				$att_id = self::resolve_media_attachment( $file );
+				if ( $att_id ) {
+					$insert['attachment_id'] = $att_id;
+				}
+				$row_id = Media::insert_media( $insert );
 				if ( $row_id ) {
 					$count++;
 					self::$media++;
@@ -403,6 +450,92 @@ class Gedcom_Importer {
 			return 'video';
 		}
 		return 'photo';
+	}
+
+	/**
+	 * Resolve a GEDCOM media FILE reference to a WP attachment, when the import
+	 * came from an archive that carried the media folder.
+	 *
+	 * Desktop genealogy programs write FILE as a local or relative path that
+	 * cannot exist on the server, so the match is by BASENAME (the stable part)
+	 * against the archive's file index. Real http(s) URLs and data URIs are
+	 * left to the external_url path - they already display. Each source file is
+	 * sideloaded once; repeat references reuse the first attachment.
+	 *
+	 * @since  0.25.0
+	 * @param  string $file Raw FILE value from the GEDCOM.
+	 * @return int          Attachment ID, or 0 if not resolved.
+	 */
+	private static function resolve_media_attachment( $file ) {
+		if ( empty( self::$media_index ) ) {
+			return 0;
+		}
+		$file = trim( (string) $file );
+		if ( '' === $file ) {
+			return 0;
+		}
+		// Leave real URLs / data URIs to external_url.
+		if ( (bool) preg_match( '#^(https?:)?//#i', $file ) || 0 === stripos( $file, 'data:' ) ) {
+			return 0;
+		}
+		$base = strtolower( basename( str_replace( '\\', '/', $file ) ) );
+		if ( '' === $base || ! isset( self::$media_index[ $base ] ) ) {
+			return 0;
+		}
+		if ( isset( self::$media_sideloaded[ $base ] ) ) {
+			return self::$media_sideloaded[ $base ];
+		}
+		$att = self::sideload_to_library( self::$media_index[ $base ] );
+		self::$media_sideloaded[ $base ] = $att;
+		if ( $att ) {
+			self::$media_resolved++;
+		}
+		return $att;
+	}
+
+	/**
+	 * Sideload a local file into the WP Media Library.
+	 *
+	 * Only types WordPress itself accepts are taken; anything else is skipped.
+	 * The source file is COPIED (never moved) so the caller can clean up the
+	 * extraction directory afterwards.
+	 *
+	 * @since  0.25.0
+	 * @param  string $path Absolute path to the extracted file.
+	 * @return int          Attachment ID, or 0 on failure / disallowed type.
+	 */
+	private static function sideload_to_library( $path ) {
+		if ( ! is_file( $path ) || ! is_readable( $path ) ) {
+			return 0;
+		}
+		$check = wp_check_filetype( basename( $path ) );
+		if ( empty( $check['type'] ) ) {
+			return 0; // Type WordPress will not accept - skip.
+		}
+		if ( ! function_exists( 'media_handle_sideload' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/media.php';
+		}
+		// media_handle_sideload() MOVES tmp_name into uploads, so give it a copy.
+		$tmp = wp_tempnam( basename( $path ) );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_copy -- copying a local extracted file into a WP temp file for sideload; WP_Filesystem has no equivalent that yields a tmp_name for media_handle_sideload.
+		if ( ! $tmp || ! @copy( $path, $tmp ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_copy
+			if ( $tmp ) {
+				wp_delete_file( $tmp );
+			}
+			return 0;
+		}
+		$file_array = array(
+			'name'     => basename( $path ),
+			'tmp_name' => $tmp,
+		);
+		$att = media_handle_sideload( $file_array, 0 );
+		if ( is_wp_error( $att ) ) {
+			wp_delete_file( $tmp );
+			return 0;
+		}
+		return (int) $att;
 	}
 
 	/**
@@ -445,13 +578,18 @@ class Gedcom_Importer {
 						continue;
 					}
 					$mediaID = 'MI' . self::$inline_media_seq;
-					$row_id  = Media::insert_media( array(
+					$inline  = array(
 						'gedcom'       => $gedcom,
 						'mediaID'      => $mediaID,
 						'mediatype'    => self::mediatype_from_file( $file ),
 						'external_url' => esc_url_raw( $file ),
 						'description'  => sanitize_text_field( $titl ),
-					) );
+					);
+					$att_id = self::resolve_media_attachment( $file );
+					if ( $att_id ) {
+						$inline['attachment_id'] = $att_id;
+					}
+					$row_id = Media::insert_media( $inline );
 					if ( ! $row_id ) {
 						continue;
 					}

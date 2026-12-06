@@ -718,6 +718,59 @@
 }
 
 /* ── Chart control panel ──────────────────────────────────────────────────── */
+/* ── Zoom / reset controls (all chart types, free + Pro) ────────────────────
+   Bottom-right so they clear the Pro control panel (top-right). */
+.apft-zoom-controls {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 20;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+/* When the Pro controls panel is present, drop the zoom cluster just below its
+   toggle button so the two sit in one top-right column (ticket #65). */
+.apft-chart-viewport.apft-has-ctrl-panel .apft-zoom-controls {
+	top: 58px;
+}
+
+.apft-zoom-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	cursor: pointer;
+	box-shadow: 0 1px 4px rgba(0,0,0,.12);
+	color: #555;
+	padding: 0;
+	transition: background 0.15s, box-shadow 0.15s;
+}
+
+.apft-zoom-btn:hover {
+	background: #f5f5f5;
+	box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+
+.apft-zoom-btn:focus-visible {
+	outline: 2px solid #1d6a75;
+	outline-offset: 2px;
+}
+
+/* Slight visual separation of Reset from the zoom pair. */
+.apft-zoom-reset {
+	margin-top: 2px;
+}
+
+@media print {
+	.apft-zoom-controls { display: none; }
+}
+
 .apft-ctrl-panel {
 	position: absolute;
 	top: 12px;

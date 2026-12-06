@@ -603,6 +603,10 @@
 		svg.appendChild( lyrLines );
 		svg.appendChild( lyrBoxes );
 
+		// Root person's box centre (root laid out at 0,0), for open-on-root.
+		svg.setAttribute( 'data-apft-root-cx', ox );
+		svg.setAttribute( 'data-apft-root-cy', oy + BOX_H / 2 );
+
 		container.innerHTML = '';
 		container.appendChild( svg );
 	};
@@ -634,6 +638,101 @@
 		'horizontal':          'renderSvgChartHorizontal'
 	};
 
+	/**
+	 * Pan the view so the root person sits in the centre of the viewport.
+	 *
+	 * Each renderer publishes the root box's centre, in SVG user units, on the
+	 * <svg> as data-apft-root-cx / -cy. We map that point to screen coordinates
+	 * through the SVG's current screen CTM (which includes the panzoom
+	 * transform) and shift the view by the delta to the viewport centre. If a
+	 * renderer has not published a root centre, the view is left untouched.
+	 *
+	 * @param {HTMLElement} container The panzoom target.
+	 * @param {Object}      pz        The panzoom instance.
+	 * @param {HTMLElement} viewport  The .apft-chart-viewport element.
+	 */
+	function focusRoot( container, pz, viewport ) {
+		if ( ! pz || typeof pz.moveBy !== 'function' || ! viewport ) { return; }
+		var svg = container.querySelector ? container.querySelector( 'svg' ) : null;
+		if ( ! svg || typeof svg.getScreenCTM !== 'function' ) { return; }
+		var cx = parseFloat( svg.getAttribute( 'data-apft-root-cx' ) );
+		var cy = parseFloat( svg.getAttribute( 'data-apft-root-cy' ) );
+		if ( isNaN( cx ) || isNaN( cy ) ) { return; }
+		var m = svg.getScreenCTM();
+		if ( ! m ) { return; }
+		var sx = m.a * cx + m.c * cy + m.e; // root centre → screen x
+		var sy = m.b * cx + m.d * cy + m.f; // root centre → screen y
+		var r  = viewport.getBoundingClientRect();
+		pz.moveBy( ( r.left + r.width / 2 ) - sx, ( r.top + r.height / 2 ) - sy, false );
+	}
+
+	/**
+	 * Add a small zoom-in / zoom-out / reset cluster to a chart viewport,
+	 * wired to the panzoom instance. Present on every chart type (free and
+	 * Pro) so wheel/trackpad is never the only way to control the view - and
+	 * Reset always restores the chart to the opening (root-focused) view.
+	 * Sits top-right, dropping below the Pro controls toggle when present.
+	 *
+	 * @param {HTMLElement} container The panzoom target (.apft-svg-chart div).
+	 * @param {Object}      pz        The panzoom instance.
+	 */
+	function addZoomControls( container, pz ) {
+		if ( ! pz || typeof pz.smoothZoom !== 'function' ) { return; }
+		var viewport = container.closest ? container.closest( '.apft-chart-viewport' ) : null;
+		if ( ! viewport ) { viewport = container.parentNode; }
+		if ( ! viewport ) { return; }
+		// Never add the cluster twice (e.g. if a chart is re-rendered).
+		if ( viewport.querySelector( '.apft-zoom-controls' ) ) { return; }
+
+		var s = window.apftChartStrings || {};
+		var ICON = {
+			'in':    '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+			'out':   '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+			'reset': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>'
+		};
+
+		function centre() {
+			var r = viewport.getBoundingClientRect();
+			return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+		}
+		function makeBtn( kind, label, onClick ) {
+			var b = document.createElement( 'button' );
+			b.type = 'button';
+			b.className = 'apft-zoom-btn apft-zoom-' + kind;
+			b.innerHTML = ICON[ kind ];
+			b.title = label;
+			b.setAttribute( 'aria-label', label );
+			// Stop the press reaching panzoom (it would start a drag/pan).
+			b.addEventListener( 'mousedown', function ( e ) { e.stopPropagation(); } );
+			b.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+				e.stopPropagation();
+				onClick();
+			} );
+			return b;
+		}
+
+		var wrap = document.createElement( 'div' );
+		wrap.className = 'apft-zoom-controls';
+
+		wrap.appendChild( makeBtn( 'in', s.zoomIn || 'Zoom in', function () {
+			var c = centre();
+			pz.smoothZoom( c.x, c.y, 1.3 );
+		} ) );
+		wrap.appendChild( makeBtn( 'out', s.zoomOut || 'Zoom out', function () {
+			var c = centre();
+			pz.smoothZoom( c.x, c.y, 0.75 );
+		} ) );
+		wrap.appendChild( makeBtn( 'reset', s.resetView || 'Reset view', function () {
+			// Restore the opening view: scale 1, re-centred on the root person.
+			if ( typeof pz.zoomAbs === 'function' ) { pz.zoomAbs( 0, 0, 1 ); }
+			else if ( typeof pz.moveTo === 'function' ) { pz.moveTo( 0, 0 ); }
+			window.requestAnimationFrame( function () { focusRoot( container, pz, viewport ); } );
+		} ) );
+
+		viewport.appendChild( wrap );
+	}
+
 	function renderItem( item, isFinal ) {
 		var fnName = TYPE_RENDERERS[ item.type ] || 'renderSvgChart';
 		if ( ! window.APFT[ fnName ] ) {
@@ -646,10 +745,50 @@
 			}
 		}
 		window.APFT[ fnName ]( item.id, item.data );
+		// If the Pro control panel will be shown, flag the viewport so the zoom
+		// cluster drops below the controls toggle instead of sitting top-right
+		// on its own (requested in ticket #65).
+		var willShowPanel = !! ( item.data.settings && item.data.settings.showControls
+			&& ( item.data.settings.isPro || item.data.settings.isProPlus ) );
 		if ( typeof panzoom === 'function' ) {
 			var container = document.getElementById( item.id );
 			if ( container ) {
-				panzoom( container, { onTouch: function () { return false; } } );
+				var viewport = ( container.closest && container.closest( '.apft-chart-viewport' ) ) || container.parentNode;
+				if ( willShowPanel && viewport && viewport.classList ) {
+					viewport.classList.add( 'apft-has-ctrl-panel' );
+				}
+				// Wheel PANS the chart (ticket #65): zoom is on the buttons and
+				// pinch/Ctrl+wheel. beforeWheel returns true on a plain wheel so
+				// panzoom ignores it; our own listener pans instead. Ctrl+wheel
+				// still zooms (browser-standard). min/maxZoom clamp the range so
+				// the chart can never be lost off either extreme.
+				var pz = panzoom( container, {
+					onTouch:      function () { return false; },
+					smoothScroll: false,
+					zoomSpeed:    0.05,
+					minZoom:      0.4,
+					maxZoom:      4,
+					beforeWheel:  function ( e ) { return ! e.ctrlKey; }
+				} );
+				container.addEventListener( 'wheel', function ( e ) {
+					if ( e.ctrlKey ) { return; } // Ctrl+wheel = zoom (panzoom handles it).
+					e.preventDefault();
+					var unit = ( e.deltaMode === 1 ) ? 16
+						: ( e.deltaMode === 2 ? ( viewport ? viewport.clientHeight : 400 ) : 1 );
+					var dx = e.deltaX * unit;
+					var dy = e.deltaY * unit;
+					if ( e.shiftKey && ! dx ) { dx = dy; dy = 0; } // Shift+wheel = horizontal pan.
+					if ( typeof pz.moveBy === 'function' ) { pz.moveBy( -dx, -dy, false ); }
+				}, { passive: false } );
+				// On-chart zoom-in / zoom-out / reset buttons, so the wheel is
+				// never the only way to change zoom.
+				addZoomControls( container, pz );
+				// Open focused on the root person, not the top-left corner
+				// (ticket #65: large horizontal charts opened mid-chart). rAF so
+				// layout + the panzoom transform have settled before we measure.
+				window.requestAnimationFrame( function () {
+					focusRoot( container, pz, viewport );
+				} );
 			}
 		}
 		// Floating controls panel - drawn by the renderer add-on file where present.

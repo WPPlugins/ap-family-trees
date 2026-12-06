@@ -4,7 +4,7 @@ Tags: genealogy, family history, family tree, GEDCOM, pedigree chart
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.6
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,27 @@ Privacy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
 
+= 1.7.0 =
+* Added (Pro): import photos with your tree. Upload a .zip or GEDCOM 7 .gdz archive containing your GEDCOM file and its media folder, and AP Family Trees imports each photo into your Media Library and attaches it to the right person automatically - no more linking images one by one. Plain .ged import is unchanged and still available on every plan.
+* Improved: charts now open centred on the starting person instead of mid-chart, so wide ancestor and descendant charts are readable straight away. Reset view re-centres on that person too.
+* Changed: the mouse wheel now pans the chart; hold Ctrl (or Cmd) and scroll to zoom, or use the on-chart zoom buttons. Shift + wheel pans sideways.
+* Changed: the zoom buttons have moved to the top-right of the chart, clear of the chart controls.
+
+= 1.6.11 =
+* Added: on-chart zoom controls - every chart now has Zoom in, Zoom out and Reset view buttons in the corner, so you can navigate without relying on the mouse wheel, and Reset always returns the chart to how it first loaded if you zoom or pan too far.
+
+= 1.6.10 =
+* Fixed: chart zoom with the mouse wheel or trackpad was far too sensitive - a single scroll could jump the chart from unreadably small to overwhelmingly large with no controllable middle ground. Zoom now steps smoothly and is held within a sensible range, so you can settle on a readable size.
+
+= 1.6.9 =
+* Fixed: the chart "Show chart control panel" options (and the generations/export sub-options) did not save - the tick box came back unchecked after saving, and the panel showed or hid based on your plan rather than your choice. These toggles now save and apply correctly.
+
+= 1.6.8 =
+* Added: if a chart is set to show the per-person Profile link but no member profile page has been set up, AP Family Trees now shows a notice with a one-click button to create that page for you (previously the Profile link had nowhere to go and clicking a person did nothing).
+
+= 1.6.7 =
+* Fixed: pedigree charts did not show the per-box toolbar, gender colours or profile links, even when those options were switched on. Pedigree charts now render them the same as the other chart types, so the Profile button appears on each person's box and opens their profile page.
+
 = 1.6.6 =
 * Fixed: some Ancestry.com GEDCOM files still failed to import with "Could not parse the GEDCOM file" after 1.6.5 - an empty source citation (a SOUR entry with no linked source) aborted the whole import. These empty or malformed records are now skipped and the rest of the file imports normally.
 
@@ -319,6 +340,24 @@ Privacy: https://ancestorpress.com/privacy-policy/
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Charts now open centred on the starting person, the mouse wheel pans (Ctrl/Cmd + wheel zooms), and the zoom buttons have moved to the top-right. Pro can also import photos with your tree from a .zip or .gdz archive, attaching each image to the right person automatically. Plain .ged import is unchanged on all plans.
+
+= 1.6.11 =
+Adds on-chart Zoom in / Zoom out / Reset view buttons so charts can be navigated without the mouse wheel. Recommended for everyone.
+
+= 1.6.10 =
+Fixes over-sensitive mouse-wheel/trackpad zoom on charts - zoom now steps smoothly and stays within a readable range. Recommended for anyone who found chart navigation hard to control.
+
+= 1.6.9 =
+Fixes the chart control-panel toggles, which did not save (the tick box reset after saving). Recommended for Pro users who use the on-chart control panel.
+
+= 1.6.8 =
+Adds a one-click prompt to create the member profile page when a chart uses the Profile link without one set up. Recommended for new Pro installs.
+
+= 1.6.7 =
+Fixes pedigree charts so the per-box toolbar, gender colours and profile links now appear when enabled, matching the other chart types. Recommended for anyone using pedigree charts.
 
 = 1.6.6 =
 Completes the 1.6.5 import fix: an empty source citation in some Ancestry.com GEDCOM files could still abort the import with Could not parse the GEDCOM file. Such records are now skipped. Recommended for all users.

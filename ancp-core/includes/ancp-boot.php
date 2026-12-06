@@ -61,5 +61,6 @@ require_once $ancestorpress_boot_dir . '/db/class-branches-table.php';
 require_once dirname( $ancestorpress_boot_dir ) . '/gedcom/class-gedcom-importer.php';
 require_once dirname( $ancestorpress_boot_dir ) . '/gedcom/class-gedcom-exporter.php';
 require_once dirname( $ancestorpress_boot_dir ) . '/gedcom/class-gedcom-upload.php';
+require_once dirname( $ancestorpress_boot_dir ) . '/gedcom/class-gedcom-zip.php';
 
 unset( $ancestorpress_boot_dir );

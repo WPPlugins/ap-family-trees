@@ -919,34 +919,34 @@ class APFT_Admin {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
         // Collect settings from $_POST and sanitise.
         $settings = array(
-            'chart_type'      => self::sanitize_chart_type( ( isset( $_POST['chart_type'] ) ? sanitize_key( wp_unslash( $_POST['chart_type'] ) ) : 'descendant' ) ),
-            'root_id'         => ( isset( $_POST['root_id'] ) ? absint( wp_unslash( $_POST['root_id'] ) ) : 0 ),
-            'group_id'        => ( isset( $_POST['group_id'] ) ? sanitize_text_field( wp_unslash( $_POST['group_id'] ) ) : '' ),
-            'name_format'     => ( isset( $_POST['name_format'] ) ? sanitize_key( wp_unslash( $_POST['name_format'] ) ) : 'full' ),
-            'date_format'     => ( isset( $_POST['date_format'] ) ? sanitize_key( wp_unslash( $_POST['date_format'] ) ) : 'full' ),
-            'align'           => ( isset( $_POST['align'] ) ? sanitize_key( wp_unslash( $_POST['align'] ) ) : 'off' ),
-            'thumb'           => array(
+            'chart_type'          => self::sanitize_chart_type( ( isset( $_POST['chart_type'] ) ? sanitize_key( wp_unslash( $_POST['chart_type'] ) ) : 'descendant' ) ),
+            'root_id'             => ( isset( $_POST['root_id'] ) ? absint( wp_unslash( $_POST['root_id'] ) ) : 0 ),
+            'group_id'            => ( isset( $_POST['group_id'] ) ? sanitize_text_field( wp_unslash( $_POST['group_id'] ) ) : '' ),
+            'name_format'         => ( isset( $_POST['name_format'] ) ? sanitize_key( wp_unslash( $_POST['name_format'] ) ) : 'full' ),
+            'date_format'         => ( isset( $_POST['date_format'] ) ? sanitize_key( wp_unslash( $_POST['date_format'] ) ) : 'full' ),
+            'align'               => ( isset( $_POST['align'] ) ? sanitize_key( wp_unslash( $_POST['align'] ) ) : 'off' ),
+            'thumb'               => array(
                 'show' => ( isset( $_POST['thumb_show'] ) ? 'on' : 'off' ),
             ),
-            'privacy'         => array(
+            'privacy'             => array(
                 'show_spouse'          => ( isset( $_POST['show_spouse'] ) ? 'on' : 'off' ),
                 'show_only_one_spouse' => ( isset( $_POST['show_only_one_spouse'] ) ? 'on' : 'off' ),
                 'show_living_dates'    => ( isset( $_POST['show_living_dates'] ) ? 'on' : 'off' ),
                 'preview_visitor'      => ( isset( $_POST['preview_visitor'] ) ? 'on' : '' ),
                 'show_gender'          => ( isset( $_POST['show_gender'] ) ? 'on' : 'off' ),
             ),
-            'box'             => array(
-                'enable_toolbar'      => ( isset( $_POST['enable_toolbar'] ) ? 'on' : 'off' ),
-                'show_controls'       => ( isset( $_POST['show_controls'] ) ? true : false ),
-                'show_gen_control'    => ( isset( $_POST['show_gen_control'] ) ? true : false ),
-                'show_export_control' => ( isset( $_POST['show_export_control'] ) ? true : false ),
-                'single_page_link'    => ( isset( $_POST['single_page_link'] ) ? 'on' : 'off' ),
-                'tree_nav_link'       => ( isset( $_POST['tree_nav_link'] ) ? 'on' : 'off' ),
+            'box'                 => array(
+                'enable_toolbar'   => ( isset( $_POST['enable_toolbar'] ) ? 'on' : 'off' ),
+                'single_page_link' => ( isset( $_POST['single_page_link'] ) ? 'on' : 'off' ),
+                'tree_nav_link'    => ( isset( $_POST['tree_nav_link'] ) ? 'on' : 'off' ),
             ),
-            'appearance'      => self::sanitize_appearance(),
-            'max_generations' => ( isset( $_POST['max_generations'] ) ? absint( wp_unslash( $_POST['max_generations'] ) ) : 0 ),
-            'excluded_ids'    => array_values( array_filter( array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( $_POST['apft_excluded_ids'] ?? '' ) ) ) ) ) ),
-            'chart_padding'   => ( isset( $_POST['chart_padding'] ) ? (string) max( 0.0, min( 25.0, (float) sanitize_text_field( wp_unslash( $_POST['chart_padding'] ) ) ) ) : '2.5' ),
+            'show_controls'       => ( isset( $_POST['show_controls'] ) ? true : false ),
+            'show_gen_control'    => ( isset( $_POST['show_gen_control'] ) ? true : false ),
+            'show_export_control' => ( isset( $_POST['show_export_control'] ) ? true : false ),
+            'appearance'          => self::sanitize_appearance(),
+            'max_generations'     => ( isset( $_POST['max_generations'] ) ? absint( wp_unslash( $_POST['max_generations'] ) ) : 0 ),
+            'excluded_ids'        => array_values( array_filter( array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( $_POST['apft_excluded_ids'] ?? '' ) ) ) ) ) ),
+            'chart_padding'       => ( isset( $_POST['chart_padding'] ) ? (string) max( 0.0, min( 25.0, (float) sanitize_text_field( wp_unslash( $_POST['chart_padding'] ) ) ) ) : '2.5' ),
         );
         $data = array(
             'gedcom'      => $gedcom,
@@ -967,6 +967,168 @@ class APFT_Admin {
         }
         // Return the insert ID for new charts (int > 0), true for updates, false on failure.
         return $result;
+    }
+
+    /**
+     * Does any saved chart ask for the per-box Profile link while no profile
+     * page is configured? If so the link has nowhere to go and visitors cannot
+     * open a member, which looks like a bug. Drives the onboarding notice.
+     *
+     * @return bool
+     */
+    private function profile_link_wanted_without_page() {
+        // A configured/published profile page (or an auto-detected [apft-profile]
+        // page) means the link resolves - nothing to warn about.
+        if ( \APFT_Public::resolve_profile_page_id() > 0 ) {
+            return false;
+        }
+        if ( !class_exists( 'APFT_Charts_Table' ) ) {
+            return false;
+        }
+        $charts = APFT_Charts_Table::get_all();
+        if ( empty( $charts ) ) {
+            return false;
+        }
+        foreach ( $charts as $chart ) {
+            $settings = json_decode( (string) ($chart->settings ?? ''), true );
+            if ( !is_array( $settings ) || empty( $settings['box'] ) || !is_array( $settings['box'] ) ) {
+                continue;
+            }
+            $box = $settings['box'];
+            if ( isset( $box['enable_toolbar'], $box['single_page_link'] ) && 'on' === (string) $box['enable_toolbar'] && 'on' === (string) $box['single_page_link'] ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Admin notice on AP Family Trees screens: a chart wants the per-box Profile
+     * link but no profile page exists, so clicking a member opens nothing. Offers
+     * a one-click action to create (or adopt) the profile page. Also shows a brief
+     * confirmation after that action. Hooked to admin_notices.
+     *
+     * @return void
+     */
+    public function maybe_profile_page_notice() {
+        if ( !current_user_can( 'manage_options' ) ) {
+            return;
+        }
+        $screen = get_current_screen();
+        if ( !$screen || !str_contains( $screen->id, 'apft' ) ) {
+            return;
+        }
+        // Confirmation after a create/adopt (read-only GET flag; no state change).
+        $done = ( isset( $_GET['apft_profile_notice'] ) ? sanitize_key( wp_unslash( $_GET['apft_profile_notice'] ) ) : '' );
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if ( 'created' === $done || 'adopted' === $done ) {
+            $page_id = (int) get_option( 'apft_profile_page_id', 0 );
+            $link = ( $page_id ? get_permalink( $page_id ) : '' );
+            ?>
+			<div class="notice notice-success is-dismissible">
+				<p>
+					<?php 
+            echo ( 'created' === $done ? esc_html__( 'Member profile page created and selected. The Profile links on your charts will now open it.', 'ap-family-trees' ) : esc_html__( 'Existing member profile page selected. The Profile links on your charts will now open it.', 'ap-family-trees' ) );
+            if ( $link ) {
+                echo ' <a href="' . esc_url( $link ) . '" target="_blank" rel="noopener">' . esc_html__( 'View the page', 'ap-family-trees' ) . '</a>';
+            }
+            ?>
+				</p>
+			</div>
+			<?php 
+            return;
+        }
+        if ( 'error' === $done ) {
+            ?>
+			<div class="notice notice-error is-dismissible"><p><?php 
+            esc_html_e( 'Could not create the profile page. Please create a page with the [apft-profile] shortcode manually under Pages, then select it in Options.', 'ap-family-trees' );
+            ?></p></div>
+			<?php 
+            return;
+        }
+        if ( get_user_meta( get_current_user_id(), 'apft_profile_notice_dismissed', true ) ) {
+            return;
+        }
+        if ( !$this->profile_link_wanted_without_page() ) {
+            return;
+        }
+        $create_url = wp_nonce_url( admin_url( 'admin-post.php?action=apft_create_profile_page' ), 'apft_create_profile_page' );
+        $dismiss_url = wp_nonce_url( admin_url( 'admin-post.php?action=apft_dismiss_profile_notice' ), 'apft_dismiss_profile_notice' );
+        ?>
+		<div class="notice notice-warning">
+			<p>
+				<strong><?php 
+        esc_html_e( 'AP Family Trees:', 'ap-family-trees' );
+        ?></strong>
+				<?php 
+        esc_html_e( 'One of your charts shows a "Profile" link on each person, but no member profile page has been set up yet — so clicking a person opens nothing. Create the profile page and the links will work.', 'ap-family-trees' );
+        ?>
+			</p>
+			<p>
+				<a class="button button-primary" href="<?php 
+        echo esc_url( $create_url );
+        ?>"><?php 
+        esc_html_e( 'Create the profile page for me', 'ap-family-trees' );
+        ?></a>
+				<a class="button" href="<?php 
+        echo esc_url( $dismiss_url );
+        ?>"><?php 
+        esc_html_e( 'Dismiss', 'ap-family-trees' );
+        ?></a>
+			</p>
+		</div>
+		<?php 
+    }
+
+    /**
+     * admin_post handler: create (or adopt an existing) member profile page and
+     * select it in Options. Hooked to admin_post_apft_create_profile_page.
+     *
+     * @return void
+     */
+    public function handle_create_profile_page() {
+        check_admin_referer( 'apft_create_profile_page' );
+        if ( !current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'Permission denied.', 'ap-family-trees' ) );
+        }
+        $notice = 'created';
+        $existing = \APFT_Public::resolve_profile_page_id();
+        if ( $existing > 0 ) {
+            // A profile page already exists (e.g. auto-detected) - adopt it.
+            update_option( 'apft_profile_page_id', $existing );
+            $notice = 'adopted';
+        } else {
+            $page_id = wp_insert_post( array(
+                'post_title'   => __( 'Family Member', 'ap-family-trees' ),
+                'post_content' => '[apft-profile]',
+                'post_status'  => 'publish',
+                'post_type'    => 'page',
+            ), true );
+            if ( !$page_id || is_wp_error( $page_id ) ) {
+                wp_safe_redirect( admin_url( 'admin.php?page=apft-options&apft_profile_notice=error' ) );
+                exit;
+            }
+            update_option( 'apft_profile_page_id', (int) $page_id );
+        }
+        wp_safe_redirect( admin_url( 'admin.php?page=apft-options&apft_profile_notice=' . $notice ) );
+        exit;
+    }
+
+    /**
+     * admin_post handler: dismiss the profile-page onboarding notice for the
+     * current user. Hooked to admin_post_apft_dismiss_profile_notice.
+     *
+     * @return void
+     */
+    public function handle_dismiss_profile_notice() {
+        check_admin_referer( 'apft_dismiss_profile_notice' );
+        if ( !current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'Permission denied.', 'ap-family-trees' ) );
+        }
+        update_user_meta( get_current_user_id(), 'apft_profile_notice_dismissed', 1 );
+        $back = wp_get_referer();
+        wp_safe_redirect( ( $back ? $back : admin_url( 'admin.php?page=apft' ) ) );
+        exit;
     }
 
     /**
@@ -1127,8 +1289,11 @@ class APFT_Admin {
         $uploaded_tmp = $_FILES['gedcom_file']['tmp_name'];
         $uploaded_name = ( isset( $_FILES['gedcom_file']['name'] ) ? sanitize_file_name( wp_unslash( $_FILES['gedcom_file']['name'] ) ) : 'upload.ged' );
         $ext = strtolower( pathinfo( $uploaded_name, PATHINFO_EXTENSION ) );
-        // Validate extension - only .ged and .gedcom files accepted.
-        if ( !in_array( $ext, array('ged', 'gedcom'), true ) ) {
+        // Accepted upload extensions. The default is plain GEDCOM.
+        $apft_allowed_ext = array('ged', 'gedcom');
+        $apft_archive_import = false;
+        // Validate extension.
+        if ( !in_array( $ext, $apft_allowed_ext, true ) ) {
             wp_send_json_error( array(
                 'message' => __( 'Please upload a GEDCOM file (.ged or .gedcom).', 'ap-family-trees' ),
             ) );
@@ -1153,30 +1318,43 @@ class APFT_Admin {
             $dirs['url'] = $dirs['baseurl'] . $sub;
             return $dirs;
         };
-        $upload_overrides = array(
-            'test_form'                => false,
-            'test_upload'              => true,
-            'mimes'                    => array(
-                'ged'    => 'text/plain',
-                'gedcom' => 'text/plain',
-            ),
-            'unique_filename_callback' => static function () {
-                return 'apft-gedcom-' . wp_generate_password( 12, false ) . '.ged';
-            },
-        );
-        add_filter( 'upload_dir', $apft_dir_filter );
-        // Core helper, not bare wp_handle_upload(): it accepts a GEDCOM on its
-        // content where newer PHP's fileinfo reads it as a type WordPress refuses.
-        $uploaded = \AncestorPress\Core\Gedcom_Upload::handle_upload( $_FILES['gedcom_file'], $upload_overrides );
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wp_handle_upload handles sanitisation internally.
-        remove_filter( 'upload_dir', $apft_dir_filter );
-        if ( isset( $uploaded['error'] ) || !isset( $uploaded['file'] ) ) {
-            $err = ( isset( $uploaded['error'] ) ? $uploaded['error'] : __( 'Upload failed.', 'ap-family-trees' ) );
-            wp_send_json_error( array(
-                'message' => sanitize_text_field( $err ),
-            ) );
+        // Where the importer finds media files for this run, and what to remove
+        // afterwards. Empty for a plain GEDCOM (no media, nothing extracted).
+        $media_base_dir = '';
+        $cleanup_dir = '';
+        // Resolve the GEDCOM path. Default (and free build) is the plain-upload
+        // branch below; $apft_archive stays null unless the archive branch runs.
+        $apft_archive = null;
+        if ( null !== $apft_archive ) {
+            $temp_path = $apft_archive['ged_path'];
+            $media_base_dir = $apft_archive['media_base_dir'];
+            $cleanup_dir = $apft_archive['cleanup_dir'];
+        } else {
+            $upload_overrides = array(
+                'test_form'                => false,
+                'test_upload'              => true,
+                'mimes'                    => array(
+                    'ged'    => 'text/plain',
+                    'gedcom' => 'text/plain',
+                ),
+                'unique_filename_callback' => static function () {
+                    return 'apft-gedcom-' . wp_generate_password( 12, false ) . '.ged';
+                },
+            );
+            add_filter( 'upload_dir', $apft_dir_filter );
+            // Core helper, not bare wp_handle_upload(): it accepts a GEDCOM on its
+            // content where newer PHP's fileinfo reads it as a type WordPress refuses.
+            $uploaded = \AncestorPress\Core\Gedcom_Upload::handle_upload( $_FILES['gedcom_file'], $upload_overrides );
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wp_handle_upload handles sanitisation internally.
+            remove_filter( 'upload_dir', $apft_dir_filter );
+            if ( isset( $uploaded['error'] ) || !isset( $uploaded['file'] ) ) {
+                $err = ( isset( $uploaded['error'] ) ? $uploaded['error'] : __( 'Upload failed.', 'ap-family-trees' ) );
+                wp_send_json_error( array(
+                    'message' => sanitize_text_field( $err ),
+                ) );
+            }
+            $temp_path = $uploaded['file'];
         }
-        $temp_path = $uploaded['file'];
         $tree_name = ( isset( $_POST['tree_name'] ) ? sanitize_text_field( wp_unslash( $_POST['tree_name'] ) ) : '' );
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
         $gedcom_slug = ( isset( $_POST['gedcom_slug'] ) ? sanitize_title( wp_unslash( $_POST['gedcom_slug'] ) ) : '' );
@@ -1185,9 +1363,12 @@ class APFT_Admin {
             $temp_path,
             $tree_name,
             $gedcom_slug,
-            $uploaded_name
+            $uploaded_name,
+            $media_base_dir
         );
-        // Delete the temporary file.
+        // Remove the import working files. For an archive this deletes the whole
+        // extraction tree (GEDCOM + media) and the uploaded archive; for a plain
+        // GEDCOM it deletes the single temp file.
         global $wp_filesystem;
         if ( !function_exists( 'WP_Filesystem' ) ) {
             require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -1195,6 +1376,9 @@ class APFT_Admin {
         WP_Filesystem();
         if ( $wp_filesystem && $wp_filesystem->exists( $temp_path ) ) {
             $wp_filesystem->delete( $temp_path );
+        }
+        if ( '' !== $cleanup_dir ) {
+            \AncestorPress\Core\Gedcom_Zip::cleanup( $cleanup_dir );
         }
         if ( !empty( $result['errors'] ) ) {
             wp_send_json_error( array(
@@ -1207,7 +1391,16 @@ class APFT_Admin {
                 __( 'Import complete. %1$d people and %2$d families imported.', 'ap-family-trees' ),
                 $result['people'],
                 $result['families']
-             ) . (( !empty( $result['people_failed'] ) ? ' ' . sprintf( 
+             ) . (( !empty( $result['media_resolved'] ) ? ' ' . sprintf( 
+                /* translators: %d: number of photos imported from the archive and attached */
+                _n(
+                    '%d photo was imported and attached.',
+                    '%d photos were imported and attached.',
+                    (int) $result['media_resolved'],
+                    'ap-family-trees'
+                ),
+                (int) $result['media_resolved']
+             ) : '' )) . (( !empty( $result['people_failed'] ) ? ' ' . sprintf( 
                 /* translators: %d: number of person records that could not be saved */
                 _n(
                     '%d record could not be saved and was skipped.',

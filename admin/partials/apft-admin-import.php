@@ -80,13 +80,30 @@ if ( !$apft_can_import_more ) {
 		</div>
 
 		<div class="apft-field-group">
-			<label class="apft-field-label" for="apft-gedcom-file"><?php 
-    esc_html_e( 'GEDCOM file (.ged)', 'ap-family-trees' );
-    ?></label>
-			<input type="file" id="apft-gedcom-file" class="apft-file-input" accept=".ged,.gedcom">
-			<p class="apft-field-desc"><?php 
+			<?php 
+    $apft_media_import = function_exists( 'apft_is_pro' ) && apft_is_pro();
+    ?>
+			<label class="apft-field-label" for="apft-gedcom-file">
+				<?php 
+    echo ( $apft_media_import ? esc_html__( 'GEDCOM file or archive (.ged, .zip, .gdz)', 'ap-family-trees' ) : esc_html__( 'GEDCOM file (.ged)', 'ap-family-trees' ) );
+    ?>
+			</label>
+			<input type="file" id="apft-gedcom-file" class="apft-file-input"
+			       accept="<?php 
+    echo esc_attr( ( $apft_media_import ? '.ged,.gedcom,.zip,.gdz' : '.ged,.gedcom' ) );
+    ?>">
+			<p class="apft-field-desc">
+				<?php 
     esc_html_e( 'Maximum file size: 32MB. GEDCOM 5.5 and 5.5.1 supported.', 'ap-family-trees' );
-    ?></p>
+    ?>
+				<?php 
+    if ( $apft_media_import ) {
+        esc_html_e( 'Upload a .zip or .gdz containing your GEDCOM and its media folder to import photos and attach them to each person.', 'ap-family-trees' );
+    } else {
+        esc_html_e( 'Pro imports photos too: upload a .zip or .gdz of your GEDCOM plus its media folder and each photo is attached to the right person.', 'ap-family-trees' );
+    }
+    ?>
+			</p>
 		</div>
 
 		<div style="margin-top:8px">
